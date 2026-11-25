@@ -1,3 +1,4 @@
+import os
 import subprocess
 import warnings
 from collections import Counter
@@ -27,6 +28,10 @@ def load_image(path):
                     or image.width * image.height > MAX_IMAGE_PIXELS
                 ):
                     raise ValueError("Unsupported image type or dimensions")
+                if os.getenv("VIGILON_LOW_MEMORY") == "1":
+                    # Request scaled JPEG decoding before pixel allocation.
+                    image.draft("RGB", (1280, 1280))
+                    image.thumbnail((1280, 1280))
                 rgb = np.array(ImageOps.exif_transpose(image).convert("RGB"))
     except (OSError, Image.DecompressionBombError, Image.DecompressionBombWarning) as exc:
         raise ValueError("Invalid image") from exc
