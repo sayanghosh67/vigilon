@@ -1,0 +1,42 @@
+name: Continuous integration
+on:
+  push:
+  pull_request:
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17.12-bookworm
+        env:
+          POSTGRES_USER: vigilon
+          POSTGRES_PASSWORD: ci_fixture_only
+          POSTGRES_DB: vigilon_test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U vigilon -d vigilon_test"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+      redis:
+        image: redis:8.12.0-alpine
+        ports: ["6379:6379"]
+        options: >-
+          --health-cmd "redis-cli ping" --health-interval 5s --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: npm ci
+      - run: npm run lint && npm run build && npm run typecheck && npm test
+      - run: pip install -r services/api/requirements-dev.txt -r ml/datasets/requirements.txt
+      - run: pip check && ruff check services tests ml/datasets/scripts
+      - run: pytest -q
+        env:
+          VIGILON_TEST_DATABASE_URL: postgresql://vigilon:ci_fixture_only@localhost:5432/vigilon_test
+          VIGILON_TEST_REDIS_URL: redis://localhost:6379/0
+      - run: docker compose --env-file .env.example --profile inference config --quiet

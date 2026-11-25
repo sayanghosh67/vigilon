@@ -11,3 +11,11 @@ VIGILON runs a Next.js frontend and a FastAPI backend backed by PostgreSQL and R
 - [Model registry](MODEL_REGISTRY.md)
 - [Development roadmap](DEVELOPMENT_ROADMAP.md)
 - [Project status](PROJECT_STATUS.md)
+
+## Local operation and delivery status
+
+- [Unified setup and shutdown](INSTALLATION.md)
+- [Operator guide](USER_GUIDE.md)
+- [Architecture and current API](ARCHITECTURE.md) · [API reference](API_DOCUMENTATION.md)
+- [Phase and page inventory](DELIVERY.md)
+- [Recorded test results](TEST_REPORT.md) · [Final audit and gaps](FINAL_AUDIT.md)

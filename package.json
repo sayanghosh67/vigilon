@@ -15,7 +15,9 @@
     "typecheck": "npm run typecheck -w @vigilon/web",
     "test": "npm run test -w @vigilon/web",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "stack:up": "node infrastructure/scripts/stack.mjs up",
+    "stack:down": "node infrastructure/scripts/stack.mjs down"
   },
   "devDependencies": {
     "prettier": "3.10.1"
