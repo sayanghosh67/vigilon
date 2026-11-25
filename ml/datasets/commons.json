@@ -1,0 +1,108 @@
+[
+  {
+    "id": "campfire",
+    "file": "Campfire Flames.jpg",
+    "author": "Free Nature Stock",
+    "license": "CC0-1.0",
+    "tasks": ["fire_smoke"],
+    "size": [5472, 3648],
+    "boxes": [[0, 0, 0, 4710, 3648]]
+  },
+  {
+    "id": "house-fire",
+    "file": "House Fire.jpg",
+    "author": "Stormingorman17",
+    "license": "CC-BY-SA-4.0",
+    "tasks": ["fire_smoke"],
+    "size": [960, 1280],
+    "boxes": [
+      [0, 416, 396, 668, 665],
+      [1, 375, 284, 848, 555]
+    ],
+    "thumb": 960
+  },
+  {
+    "id": "housefire",
+    "file": "Housefire.jpg",
+    "author": "Huxley402",
+    "license": "CC-BY-SA-3.0",
+    "tasks": ["fire_smoke"],
+    "exclude": "Scene does not visibly localize the target."
+  },
+  {
+    "id": "steam",
+    "file": "Steam mist on road.jpg",
+    "author": "掬茶",
+    "license": "CC-BY-SA-4.0",
+    "tasks": ["fire_smoke", "accident"],
+    "tags": ["steam"]
+  },
+  {
+    "id": "fog",
+    "file": "Car driving through fog (24364758341).jpg",
+    "author": "U.S. National Park Service",
+    "license": "PD-USGov-NPS",
+    "tasks": ["fire_smoke", "accident"],
+    "tags": ["fog", "normal_traffic"],
+    "thumb": 960
+  },
+  {
+    "id": "sunlight",
+    "file": "Road at sunset.jpg",
+    "author": "Luckytent",
+    "license": "CC-BY-4.0",
+    "tasks": ["fire_smoke", "accident"],
+    "tags": ["sunlight", "reflections"]
+  },
+  {
+    "id": "reflections",
+    "file": "Reflections Car Window 1.jpg",
+    "author": "Tomwsulcer",
+    "license": "CC0-1.0",
+    "tasks": ["fire_smoke", "accident"],
+    "tags": ["reflections"]
+  },
+  {
+    "id": "parked",
+    "file": "Parked cars on street.jpg",
+    "author": "Public Domain Images",
+    "license": "PD-author",
+    "tasks": ["accident"],
+    "tags": ["parked_vehicles"]
+  },
+  {
+    "id": "traffic",
+    "file": "Driving during a dramatic sunset in Oakland, California DSF2251.jpg",
+    "author": "Leviclancy",
+    "license": "CC0-1.0",
+    "tasks": ["accident", "fire_smoke"],
+    "tags": ["sunlight", "normal_traffic"],
+    "thumb": 330
+  },
+  {
+    "id": "crash",
+    "file": "Collision.jpg",
+    "author": "Tomo_suzuki",
+    "license": "CC-BY-SA-3.0",
+    "tasks": ["accident"],
+    "thumb": 330,
+    "size": [330, 247],
+    "boxes": [[0, 111, 59, 259, 193]]
+  },
+  {
+    "id": "crash-driveway",
+    "file": "Accident Scene (3606241104).jpg",
+    "author": "daryl_mitchell",
+    "license": "CC-BY-SA-2.0",
+    "tasks": ["accident"],
+    "exclude": "Scene does not visibly localize the target."
+  },
+  {
+    "id": "crash-patrol",
+    "file": "The accident scene - Flickr - Highway Patrol Images.jpg",
+    "author": "Highway Patrol Images",
+    "license": "CC-BY-2.0",
+    "tasks": ["accident"],
+    "thumb": 330
+  }
+]

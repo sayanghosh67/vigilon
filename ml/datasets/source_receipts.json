@@ -1,0 +1,116 @@
+{
+  "pyro": [
+    {
+      "path": "pyro-sdis/train-00000-of-00003.parquet",
+      "url": "https://huggingface.co/datasets/pyronear/pyro-sdis/resolve/ebfc02d0cba7f7dfe0623d13bcf0f0aa8a38e3ee/data/train-00000-of-00003.parquet?download=true",
+      "bytes": 366066784,
+      "sha256": "1a8fe9ce4fef6e47b323df3acea517c463a05a9e9640feed52b16786cb52475c"
+    },
+    {
+      "path": "pyro-sdis/train-00001-of-00003.parquet",
+      "url": "https://huggingface.co/datasets/pyronear/pyro-sdis/resolve/ebfc02d0cba7f7dfe0623d13bcf0f0aa8a38e3ee/data/train-00001-of-00003.parquet?download=true",
+      "bytes": 349068852,
+      "sha256": "89f3913fec64667847f2d843d8a80b1ec5df2eae9308afe0f79fe580b711ea97"
+    },
+    {
+      "path": "pyro-sdis/train-00002-of-00003.parquet",
+      "url": "https://huggingface.co/datasets/pyronear/pyro-sdis/resolve/ebfc02d0cba7f7dfe0623d13bcf0f0aa8a38e3ee/data/train-00002-of-00003.parquet?download=true",
+      "bytes": 481398764,
+      "sha256": "b21027d0f92b16f3e89469bc41e29556fcf96b1a1415ee08dceca7318413041f"
+    },
+    {
+      "path": "pyro-sdis/val-00000-of-00001.parquet",
+      "url": "https://huggingface.co/datasets/pyronear/pyro-sdis/resolve/ebfc02d0cba7f7dfe0623d13bcf0f0aa8a38e3ee/data/val-00000-of-00001.parquet?download=true",
+      "bytes": 121991632,
+      "sha256": "740ccbe5343d7019d417cb9020d9ac82d07902c0efcea3cb8f933760a4f1008a"
+    }
+  ],
+  "dota": [
+    {
+      "path": "dota/DoTA_annotations.zip",
+      "url": "https://raw.githubusercontent.com/MoonBlvd/Detection-of-Traffic-Anomaly/f8f603b8c06a946bc314752947ed480a4f33f82a/dataset/DoTA_annotations.zip",
+      "bytes": 10357806,
+      "sha256": "56209f87398cbf47b9eeee4b516461e71cd3f97f9dd8c4432773315db307ff15"
+    },
+    {
+      "path": "dota/metadata_train.json",
+      "url": "https://raw.githubusercontent.com/MoonBlvd/Detection-of-Traffic-Anomaly/f8f603b8c06a946bc314752947ed480a4f33f82a/dataset/metadata_train.json",
+      "bytes": 696987,
+      "sha256": "1d8a7a6b90a15992a962a3cdf0c24cec2b88e2add6829581aae604c3f599b5d1"
+    },
+    {
+      "path": "dota/metadata_val.json",
+      "url": "https://raw.githubusercontent.com/MoonBlvd/Detection-of-Traffic-Anomaly/f8f603b8c06a946bc314752947ed480a4f33f82a/dataset/metadata_val.json",
+      "bytes": 295463,
+      "sha256": "306ccc896ef6cc8a7c59ffe6dd668880153a7ee0b055c675f21c544c57748ea4"
+    }
+  ],
+  "commons": [
+    {
+      "path": "commons/campfire.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/1/17/Campfire_Flames.jpg",
+      "bytes": 7006506,
+      "sha256": "fce47a430403d6d516a86d835db25840174e44681a1bae2a8bdc211b42bd1fce"
+    },
+    {
+      "path": "commons/house-fire.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/House_Fire.jpg/960px-House_Fire.jpg",
+      "bytes": 215225,
+      "sha256": "19bf7b8109ff065e36fa98e8031649f5956fbbc2251373bfbca2cb80a58c7fb3"
+    },
+    {
+      "path": "commons/housefire.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/4/46/Housefire.jpg",
+      "bytes": 4057268,
+      "sha256": "b1033701e4247b0837d5be495afaad2bcba208c39d21b85e8971f2a0fd03074c"
+    },
+    {
+      "path": "commons/steam.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/6/61/Steam_mist_on_road.jpg",
+      "bytes": 5187403,
+      "sha256": "635c60d03c2c3465a34b41f8e9e9bbcc1f9a2815b92ebeafb055e802718c6d64"
+    },
+    {
+      "path": "commons/fog.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Car_driving_through_fog_%2824364758341%29.jpg/960px-Car_driving_through_fog_%2824364758341%29.jpg",
+      "bytes": 89557,
+      "sha256": "ba6961b9b803299042aba2f4f77e25229b1621a8c1a79a0503952f257462264e"
+    },
+    {
+      "path": "commons/sunlight.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/1/1a/Road_at_sunset.jpg",
+      "bytes": 1662506,
+      "sha256": "8b5e5383fa51b6689c6bb3985462ef09735b845d548d20ef426ecff7262b00e7"
+    },
+    {
+      "path": "commons/reflections.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/6/65/Reflections_Car_Window_1.jpg",
+      "bytes": 145012,
+      "sha256": "8a0266f7d9afafa2210a59026ee889c55eec6a949c948cc2aa135f944c7c565b"
+    },
+    {
+      "path": "commons/parked.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/1/13/Parked_cars_on_street.jpg",
+      "bytes": 267577,
+      "sha256": "696a1f7a6b683e68b47353f640cc9ca92701b347f6aff6baa63a0f5c660380ff"
+    },
+    {
+      "path": "commons/traffic.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Driving_during_a_dramatic_sunset_in_Oakland%2C_California_DSF2251.jpg/330px-Driving_during_a_dramatic_sunset_in_Oakland%2C_California_DSF2251.jpg",
+      "bytes": 15264,
+      "sha256": "ee183f6bd19fa24a9e18f86c8c05bdcc68969e10a4ce820e4ff611a6f66e07c7"
+    },
+    {
+      "path": "commons/crash.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Collision.jpg/330px-Collision.jpg",
+      "bytes": 34153,
+      "sha256": "d2751611bcd9923e9cda31566359e825254837d94195f4d8e5b3fb84b60941d7"
+    },
+    {
+      "path": "commons/crash-driveway.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Accident_Scene_%283606241104%29.jpg",
+      "bytes": 1156475,
+      "sha256": "6449e54d4c5c23918f29b7598d78cb2ef95d568310b7161fb2e145d219049cca"
+    }
+  ]
+}

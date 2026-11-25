@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "VIGILON model registry",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["models"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "models": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["model_key", "version", "artifact_uri", "artifact_sha256"],
+        "properties": {
+          "model_key": { "type": "string", "pattern": "\\S" },
+          "version": { "type": "string", "pattern": "\\S" },
+          "artifact_uri": { "type": "string", "format": "uri" },
+          "artifact_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+        }
+      }
+    }
+  }
+}

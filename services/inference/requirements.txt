@@ -1,0 +1,10 @@
+torch==2.10.0
+torchvision==0.25.0
+ultralytics==8.4.218
+onnxruntime==1.32.0
+lap==0.5.14
+fastapi==0.165.0
+uvicorn==0.54.0
+opencv-python==5.1.0.95
+numpy==2.4.6
+pillow==13.0.0

@@ -1,0 +1,5 @@
+train: ../prepared/accident/images/train
+val: ../prepared/accident/images/val
+test: ../prepared/accident/images/test
+names:
+  0: accident

@@ -1,0 +1,6 @@
+train: ../prepared/fire_smoke/images/train
+val: ../prepared/fire_smoke/images/val
+test: ../prepared/fire_smoke/images/test
+names:
+  0: fire
+  1: smoke
