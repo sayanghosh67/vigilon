@@ -53,3 +53,8 @@ Dataset preparation and audit tooling are in place. Optional custom training rem
 - Authenticated binary WebSocket feeds the private inference service. The browser Live Monitor requests webcam permission and overlays returned detections. The upload page streams authenticated image and video uploads and returns annotated JPEG or H.264 MP4.
 - Verified a real JPEG over the protected WebSocket and authorized uploads end to end, including CSRF, unauthenticated denial, and a recorded video encoded as H.264.
 - Physical webcam capture, registered CCTV networking, automatic camera reconnection, and pre/post-roll evidence capture remain unverified or unfinished.
+
+## Phase 7 · Operational workspace
+
+- Added Command Centre, Camera Management, Model Laboratory, and System Health views driven by authorized backend queries. Live Monitor and Video Investigation remain directly accessible.
+- The production frontend build and lint passed. Camera connection-state dashboards, multi-camera grids, administration consoles, and several requested workflow pages remain incomplete.

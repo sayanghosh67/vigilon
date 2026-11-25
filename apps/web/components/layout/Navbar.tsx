@@ -11,6 +11,7 @@ const NAV_LINKS = [
   { href: "/#architecture", label: "Architecture" },
   { href: "/#twin", label: "Digital Twin" },
   { href: "/#portals", label: "Portals" },
+  { href: "/command-centre", label: "Command Centre" },
 ];
 
 export function Navbar({ apiStatus }: { apiStatus?: string }) {
@@ -92,12 +93,20 @@ export function Navbar({ apiStatus }: { apiStatus?: string }) {
               </Link>
             ))}
             <div className="mt-2 flex gap-3 border-t border-white/10 pt-4">
-              <Link href="/login" className="flex-1" onClick={() => setOpen(false)}>
+              <Link
+                href="/login"
+                className="flex-1"
+                onClick={() => setOpen(false)}
+              >
                 <Button variant="glass" size="sm" className="w-full">
                   Log in
                 </Button>
               </Link>
-              <Link href="/register" className="flex-1" onClick={() => setOpen(false)}>
+              <Link
+                href="/register"
+                className="flex-1"
+                onClick={() => setOpen(false)}
+              >
                 <Button variant="cyan" size="sm" className="w-full">
                   Register
                 </Button>

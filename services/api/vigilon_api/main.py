@@ -11,7 +11,7 @@ from redis.backoff import NoBackoff
 from redis.exceptions import RedisError
 from redis.retry import Retry
 
-from . import administration, auth, cameras, monitor
+from . import administration, auth, cameras, monitor, workspace
 from .db import DEFAULT_DATABASE_URL, DEFAULT_REDIS_URL
 from .http_security import LimitApiBody
 
@@ -58,7 +58,13 @@ def check_redis() -> Literal["ok", "unavailable"]:
 
 app = FastAPI(title="VIGILON API", version="0.2.0")
 app.add_middleware(LimitApiBody)
-for router in (auth.router, administration.router, cameras.router, monitor.router):
+for router in (
+    auth.router,
+    administration.router,
+    cameras.router,
+    monitor.router,
+    workspace.router,
+):
     app.include_router(router, prefix="/api/v1")
 
 
