@@ -1,0 +1,40 @@
+services:
+  - type: web
+    name: vigilon-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./services/api/Dockerfile
+    dockerContext: .
+    dockerCommand: sh -c 'alembic upgrade head && exec python -m uvicorn vigilon_api.main:app --host 0.0.0.0 --port "$PORT" --ws-max-size 2097152 --no-proxy-headers'
+    healthCheckPath: /health/ready
+    envVars:
+      - key: VIGILON_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false
+      - key: REDIS_URL
+        sync: false
+      - key: WEB_ORIGINS
+        sync: false
+      - key: INFERENCE_BASE_URL
+        sync: false
+      - key: VIGILON_INFERENCE_TOKEN
+        sync: false
+
+  - type: web
+    name: vigilon-inference
+    runtime: docker
+    plan: free
+    dockerfilePath: ./services/inference/Dockerfile
+    dockerContext: .
+    dockerCommand: sh -c 'exec python -m uvicorn vigilon_inference.api:app --host 0.0.0.0 --port "$PORT" --ws-max-size 2097152 --no-proxy-headers'
+    healthCheckPath: /health/ready
+    envVars:
+      - key: FETCH_PRETRAINED
+        value: "1"
+      - key: VIGILON_DEVICE
+        value: cpu
+      - key: OMP_NUM_THREADS
+        value: "1"
+      - key: VIGILON_INFERENCE_TOKEN
+        sync: false
