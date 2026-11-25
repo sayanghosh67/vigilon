@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { authRequest } from "@/lib/auth";
 
 type Detection = {
   label: string;
@@ -12,6 +13,8 @@ type Detection = {
 type Frame = {
   width: number;
   height: number;
+  jpeg?: string;
+  status?: string;
   latency_ms: number;
   detections: Detection[];
   events: { type: string; timestamp_seconds: number }[];
@@ -27,6 +30,16 @@ export default function LiveMonitor() {
   const [frame, setFrame] = useState<Frame>();
   const [timeline, setTimeline] = useState<Frame["events"]>([]);
   const [confidence, setConfidence] = useState(0.25);
+  const [camera, setCamera] = useState("");
+  const [cameras, setCameras] = useState<{ id: string; code: string }[]>([]);
+  useEffect(() => {
+    fetch("/api/workspace/cameras")
+      .then((resp) => (resp.ok ? resp.json() : null))
+      .then((data) => {
+        if (data) setCameras(data.items);
+      })
+      .catch(() => {});
+  }, []);
 
   useEffect(
     () => () => {
@@ -46,11 +59,63 @@ export default function LiveMonitor() {
     connection?.close();
     media.current?.getTracks().forEach((track) => track.stop());
     media.current = null;
+    if (video.current) video.current.srcObject = null;
     setFrame(undefined);
     setState(message);
   }
 
+  function socketUrl() {
+    const protocol = location.protocol === "https:" ? "wss:" : "ws:";
+    const url = new URL(
+      process.env.NEXT_PUBLIC_MONITOR_WS_URL ??
+        `${protocol}//${location.hostname}:8000/api/v1/monitor/live`,
+      location.origin,
+    );
+    url.searchParams.set("options", JSON.stringify({ fps: 3, confidence }));
+    return url;
+  }
+
   async function start() {
+    if (camera) {
+      stop("Connecting to registered camera…");
+      setTimeline([]);
+      try {
+        const url = socketUrl();
+        url.pathname = url.pathname.replace(
+          /\/live$/,
+          `/cameras/${camera}/live`,
+        );
+        const connection = new WebSocket(url);
+        socket.current = connection;
+        connection.onmessage = ({ data }) => {
+          const result = JSON.parse(data) as Frame;
+          if (
+            result.status === "unconfigured" ||
+            result.status === "unavailable"
+          ) {
+            stop(
+              result.status === "unconfigured"
+                ? "No RTSP source configured."
+                : "Inference unavailable.",
+            );
+          } else if (result.status === "reconnecting") {
+            setFrame(undefined);
+            setState("Camera disconnected. Reconnecting…");
+          } else if (result.jpeg) {
+            setState("Monitoring");
+            setFrame(result);
+            setTimeline((prior) => [...result.events, ...prior].slice(0, 30));
+          }
+        };
+        connection.onclose = () => {
+          if (socket.current === connection)
+            stop("Registered camera session closed.");
+        };
+      } catch {
+        stop("Unable to start the registered camera.");
+      }
+      return;
+    }
     if (!navigator.mediaDevices?.getUserMedia) {
       setState("Camera access requires localhost or HTTPS.");
       return;
@@ -59,6 +124,11 @@ export default function LiveMonitor() {
     setTimeline([]);
     const token = generation.current;
     try {
+      const account = await authRequest<{ role: string }>("me");
+      if (!["admin", "manager", "operator"].includes(account.role)) {
+        throw new Error("This role cannot monitor cameras.");
+      }
+      if (generation.current !== token) return;
       const stream = await navigator.mediaDevices.getUserMedia({
         video: true,
         audio: false,
@@ -71,12 +141,7 @@ export default function LiveMonitor() {
       video.current.srcObject = stream;
       await video.current.play();
       stream.getVideoTracks()[0].onended = () => stop("Camera disconnected.");
-      const protocol = location.protocol === "https:" ? "wss:" : "ws:";
-      const url = new URL(
-        process.env.NEXT_PUBLIC_MONITOR_WS_URL ??
-          `${protocol}//${location.hostname}:8000/api/v1/monitor/live`,
-      );
-      url.searchParams.set("options", JSON.stringify({ fps: 3, confidence }));
+      const url = socketUrl();
       const connection = new WebSocket(url);
       socket.current = connection;
       const canvas = document.createElement("canvas");
@@ -136,12 +201,28 @@ export default function LiveMonitor() {
       </Link>
       <h1 className="text-4xl font-semibold">Live Monitor</h1>
       <div className="flex flex-wrap items-center gap-4">
+        <select
+          aria-label="Camera source"
+          className="rounded bg-[#151B26] p-2"
+          value={camera}
+          onChange={(event) => {
+            stop();
+            setCamera(event.target.value);
+          }}
+        >
+          <option value="">Browser webcam</option>
+          {cameras.map(({ id, code }) => (
+            <option key={id} value={id}>
+              {code}
+            </option>
+          ))}
+        </select>
         <button
           type="button"
           onClick={start}
           className="rounded-lg bg-[#36D6E7] px-4 py-2 text-[#080A0F]"
         >
-          Start webcam
+          {camera ? "Start camera" : "Start webcam"}
         </button>
         <button
           type="button"
@@ -174,7 +255,7 @@ export default function LiveMonitor() {
           playsInline
           className="block max-h-[65vh] max-w-full"
         />
-        {frame && (
+        {frame && !frame.jpeg && (
           <svg
             className="pointer-events-none absolute inset-0 size-full"
             viewBox={`0 0 ${frame.width} ${frame.height}`}
@@ -207,6 +288,16 @@ export default function LiveMonitor() {
           </svg>
         )}
       </div>
+      {frame?.jpeg && (
+        <div
+          role="img"
+          aria-label="Annotated registered camera frame"
+          className="aspect-video w-full rounded-xl bg-contain bg-center bg-no-repeat"
+          style={{
+            backgroundImage: `url("data:image/jpeg;base64,${frame.jpeg}")`,
+          }}
+        />
+      )}
       <h2 className="text-xl">Detection timeline</h2>
       {timeline.length ? (
         <ul>

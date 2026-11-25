@@ -18,7 +18,7 @@ PY=services/inference/.venv/bin/python
 For Linux CPU-only installations, install PyTorch and torchvision from the official CPU wheel index before the requirements command.
 
 ```sh
-services/inference/.venv/bin/python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.10.0 torchvision==0.25.0
+services/inference/.venv/bin/python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.13.0 torchvision==0.28.0
 ```
 
 For Compose, run the same registry acquisition command on the host, set a strong `VIGILON_INFERENCE_TOKEN` in the environment, and start the optional profile.
@@ -92,3 +92,9 @@ Zone entry uses the tracked box's bottom center. Road candidate inference is opt
 See [model registry](../../MODEL_REGISTRY.md), [verification](VERIFICATION.md), and [development roadmap](../../DEVELOPMENT_ROADMAP.md).
 
 For fixed road cameras, set `stopping_candidates` and `road_context` to true to observe vehicles that moved and then remained stationary. Tune `stop_seconds`, `stop_motion_window`, `movement_threshold`, and `stationary_threshold` for the camera view. Displacement uses normalized frame coordinates. A stop is a review candidate because normal congestion, signals, and parking can produce similar behavior.
+
+## Registered RTSP sources
+
+Set `VIGILON_CAMERA_CONFIG` on the inference process to the path of an operator-only JSON secret file. Keys use `PROPERTY_UUID/STREAM_REFERENCE`. Each value is the approved RTSP URL for that key. The runtime requires a numeric RFC 1918 IPv4 address and explicit port. Keep credentials out of source control and mount the file read-only. Apply a network egress firewall that allows only approved camera addresses and ports, including after RTSP redirects.
+
+Register a camera using the matching property and stream reference, then select it in Live Monitor. Unconfigured sources return an explicit status. The service retries disconnected sources with backoff and resets tracking after reconnection. The registered-source path has no verified physical camera run in this environment.

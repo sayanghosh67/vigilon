@@ -2,7 +2,7 @@ import base64
 import hmac
 import os
 import tempfile
-from asyncio import timeout
+from asyncio import sleep, timeout
 from contextlib import asynccontextmanager
 from io import BytesIO
 from ipaddress import ip_address
@@ -17,11 +17,13 @@ from fastapi.responses import FileResponse, JSONResponse
 from pydantic import ValidationError
 from starlette.background import BackgroundTask
 
+from .camera_stream import camera_target
 from .engine import Engine
 from .media import inspect_image, inspect_video, load_image, video_suffix
 from .stream import Options, Stream, annotate
 
 CAPACITY = BoundedSemaphore(1)
+CAMERA_CAPACITY = BoundedSemaphore(2)
 
 
 @asynccontextmanager
@@ -249,3 +251,73 @@ async def live_frames(socket: WebSocket):
         await socket.close(code=1003)
     finally:
         CAPACITY.release()
+
+
+@app.websocket("/v1/registered-camera")
+async def registered_camera(socket: WebSocket):
+    try:
+        require_token(socket)
+        config = options_from(socket.query_params.get("options", "{}"))
+    except HTTPException:
+        await socket.close(code=1008)
+        return
+    await socket.accept()
+    try:
+        url = camera_target(socket.query_params["property_id"], socket.query_params["reference"])
+    except (KeyError, ValueError):
+        await socket.send_json({"status": "unconfigured"})
+        await socket.close(code=1008)
+        return
+    engine = socket.app.state.engine
+    if not engine.ready or not CAMERA_CAPACITY.acquire(blocking=False):
+        await socket.send_json({"status": "unavailable"})
+        await socket.close(code=1013)
+        return
+    delay = 1.0
+    try:
+        async with timeout(900):
+            while True:
+                capture = await run_in_threadpool(
+                    cv2.VideoCapture,
+                    url,
+                    cv2.CAP_FFMPEG,
+                    [cv2.CAP_PROP_OPEN_TIMEOUT_MSEC, 4000, cv2.CAP_PROP_READ_TIMEOUT_MSEC, 4000],
+                )
+                try:
+                    if capture.isOpened():
+                        stream = Stream(engine, config)
+                        started = monotonic()
+                        last = float("-inf")
+                        while True:
+                            ok, frame = await run_in_threadpool(capture.read)
+                            if not ok or frame.shape[0] * frame.shape[1] > 8_300_000:
+                                break
+                            now = monotonic()
+                            if now - last < 1 / config.fps:
+                                continue
+                            last = now
+                            delay = 1.0
+                            payload = await run_in_threadpool(stream.process, frame, now - started)
+                            rendered = await run_in_threadpool(
+                                annotate, frame, payload, config.zones
+                            )
+                            if rendered.shape[1] > 800:
+                                rendered = cv2.resize(
+                                    rendered,
+                                    (800, round(rendered.shape[0] * 800 / rendered.shape[1])),
+                                )
+                            ok, encoded = cv2.imencode(
+                                ".jpg", rendered, [cv2.IMWRITE_JPEG_QUALITY, 67]
+                            )
+                            if ok:
+                                payload["jpeg"] = base64.b64encode(encoded).decode("ascii")
+                            await socket.send_json({"status": "monitoring", **payload})
+                    await socket.send_json({"status": "reconnecting"})
+                finally:
+                    await run_in_threadpool(capture.release)
+                await sleep(delay)
+                delay = min(delay * 2, 10)
+    except (WebSocketDisconnect, TimeoutError):
+        pass
+    finally:
+        CAMERA_CAPACITY.release()

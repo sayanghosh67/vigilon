@@ -242,7 +242,7 @@ class IncidentCandidate(Record, Base):
 class Incident(Record, Base):
     __tablename__ = "incidents"
     candidate_id: Mapped[UUID] = mapped_column(ForeignKey("incident_candidates.id"), unique=True)
-    status: Mapped[str] = mapped_column(String(16), server_default="open")
+    status: Mapped[str] = mapped_column(String(24), server_default="open")
     __table_args__ = (
         CheckConstraint(
             "status IN ('open', 'closed', 'notification_pending', "

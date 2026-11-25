@@ -356,3 +356,34 @@ def test_origin_rate_limits_and_invalid_input():
 def test_body_limit_rejects_oversized_request():
     response = Browser().request("POST", "/auth/register", json={"payload": "x" * 16_384})
     assert response.status_code == 413
+
+
+def test_verified_incident_with_no_recipients_is_retained(admin):
+    from vigilon_api.incidents import persist_observations
+    from vigilon_api.models import Camera
+    from vigilon_api.security import session_principal
+
+    property_id, _ = create_property(admin, jurisdiction=f"empty-{uuid4().hex}")
+    camera_id = accepted(admin.request("POST", "/cameras", json=camera_payload(property_id)))["id"]
+    # Workflow fixture only. Actual model and media transport are verified separately.
+    frames = {
+        "frames": [{"events": [{"type": "motion_incident_candidate", "timestamp_seconds": 2.0}]}]
+    }
+    raw = admin.cookies.get("__Host-vigilon_session")
+    with Session(engine(database_url()), expire_on_commit=False) as db:
+        principal = session_principal(raw, db)
+        camera = db.get(Camera, UUID(camera_id))
+        candidate = persist_observations(db, principal, camera, "a" * 64, frames, [])[0]
+    result = accepted(
+        admin.request(
+            "POST",
+            f"/incidents/candidates/{candidate}/review",
+            json={
+                "decision": "approve",
+                "reason": "Integration fixture review",
+            },
+        ),
+        200,
+    )
+    assert result["in_app_recipients"] == 0
+    assert result["status"] == "notification_pending"

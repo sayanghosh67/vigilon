@@ -70,6 +70,7 @@ export function TwinView({ properties }: { properties: Property[] }) {
         <label>
           Property{" "}
           <select
+            aria-label="Property"
             className="rounded bg-[#151B26] p-2"
             value={property.id}
             onChange={(e) => {

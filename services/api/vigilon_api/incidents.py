@@ -141,9 +141,14 @@ def scoped_candidates(principal):
 def candidates(principal: Auth, db: DB, limit: int = Query(50, ge=1, le=100)):
     require(db, principal, "camera.read")
     result = []
-    for context in db.scalars(
-        scoped_candidates(principal).order_by(CandidateContext.candidate_id.desc()).limit(limit)
-    ):
+    query = (
+        scoped_candidates(principal)
+        .join(IncidentCandidate, IncidentCandidate.id == CandidateContext.candidate_id)
+        .join(DetectionEvent, DetectionEvent.id == IncidentCandidate.detection_event_id)
+        .order_by(DetectionEvent.detected_at.desc(), CandidateContext.candidate_id)
+        .limit(limit)
+    )
+    for context in db.scalars(query):
         item = db.get(IncidentCandidate, context.candidate_id)
         event = db.get(DetectionEvent, item.detection_event_id)
         decision = db.scalar(
@@ -177,7 +182,7 @@ def recipients(db, context, event):
         return set(
             db.scalars(
                 select(AuthorityApplication.user_id)
-                .join(User)
+                .join(User, User.id == AuthorityApplication.user_id)
                 .where(
                     AuthorityApplication.status == "approved",
                     User.role == "authority",
@@ -203,7 +208,7 @@ def recipients(db, context, event):
         )
     managers = (
         select(PropertyGrant.user_id)
-        .join(User)
+        .join(User, User.id == PropertyGrant.user_id)
         .where(
             PropertyGrant.property_id == context.property_id,
             User.role == "manager",

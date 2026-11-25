@@ -4,6 +4,7 @@ from sqlalchemy import func, select
 
 from .cameras import property_scope
 from .models import (
+    AuditLog,
     Building,
     Camera,
     CandidateContext,
@@ -133,3 +134,38 @@ def twin(principal: Auth, db: DB):
             }
         )
     return result
+
+
+@router.get("/audit")
+def audit_history(principal: Auth, db: DB):
+    require(db, principal, "administration")
+    return [
+        {
+            "id": row.id,
+            "actor_id": row.actor_id,
+            "action": row.action,
+            "target_id": row.target_id,
+            "created_at": row.created_at,
+        }
+        for row in db.scalars(
+            select(AuditLog).order_by(AuditLog.created_at.desc(), AuditLog.id).limit(100)
+        )
+    ]
+
+
+@router.get("/analytics")
+def analytics(principal: Auth, db: DB):
+    require(db, principal, "camera.read")
+    day = func.date_trunc("day", func.timezone("UTC", DetectionEvent.detected_at))
+    rows = db.execute(
+        select(day, DetectionEvent.label, func.count())
+        .join(IncidentCandidate, IncidentCandidate.detection_event_id == DetectionEvent.id)
+        .join(CandidateContext, CandidateContext.candidate_id == IncidentCandidate.id)
+        .where(CandidateContext.property_id.in_(property_scope(principal)))
+        .group_by(day, DetectionEvent.label)
+        .order_by(day.desc(), DetectionEvent.label)
+        .limit(100)
+    )
+    return [
+        {"date": date.date(), "category": label, "candidates": count} for date, label, count in rows
+    ]

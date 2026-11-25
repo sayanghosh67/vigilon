@@ -70,3 +70,14 @@ Dataset preparation and audit tooling are in place. Optional custom training rem
 - Added a database-driven schematic twin with property and floor selection, camera markers, active incident highlighting, exploded view, orbit controls, and a 2D list. It refreshes every 15 seconds.
 - Verified that an actual inference candidate associated with a second-floor camera projects to that registered floor after review. This fixture used a pedestrian zone event rather than a smoke recording.
 - Evidence playback in the twin, WebSocket incident updates, accurate camera fields of view, and the complete cinematic redesign remain unfinished.
+
+## Phase 10 · Functional checks and security review
+
+- Verified Chrome sign-in and live workspace reads, real annotated image upload, registered second-floor selection, and no Command Centre overflow at 390, 768, 1024, 1440, 1920 and 3840 px.
+- Fixed the no-recipient incident-state length and verified it on the apartment fixture. Released pooled database connections during inference and rechecked the session and camera scope before persisting candidates.
+- Verified unconfigured RTSP status and private address validation. Successful physical camera connections, the full scenario matrix, protected evidence and a full independent security audit remain outstanding.
+
+## Phase 11 · Local runbooks and CI configuration
+
+- Added Compose startup/shutdown automation, CI configuration and delivery documentation. Verified the native macOS services, PostgreSQL migration alignment, Compose parsing and local app tests.
+- Docker Engine, Windows, GitHub Actions execution and cloud deployment remain unverified. The repository is suitable for a supervised media-upload demonstration. It is not production-ready.

@@ -50,6 +50,8 @@ async def media(
         raise HTTPException(422, "Camera candidate generation requires video JSON analysis")
     camera = get_camera(db, principal, camera_id) if camera_id else None
     media_hash = hashlib.sha256()
+    # Release the pooled connection during upload and inference.
+    db.commit()
 
     async def body():
         size = 0
@@ -92,6 +94,8 @@ async def media(
             payload = upstream.json()
             ready = await client.get(f"{inference_origin()}/health/ready")
             ready.raise_for_status()
+            principal = session_principal(principal.token, db)
+            get_camera(db, principal, camera.id)
             payload["candidate_ids"] = persist_observations(
                 db, principal, camera, media_hash.hexdigest(), payload, ready.json()["models"]
             )
@@ -163,4 +167,64 @@ async def live(socket: WebSocket):
     except HTTPException:
         await socket.close(code=1008)
     except (WebSocketException, OSError, TimeoutError):
+        await socket.close(code=1013)
+
+
+def camera_snapshot(raw, camera_id):
+    with Session(engine(database_url())) as db:
+        user = session_principal(raw, db)
+        if user.user.role not in {"admin", "manager", "operator"}:
+            raise HTTPException(403, "Camera monitoring access denied")
+        camera = get_camera(db, user, camera_id)
+        if camera.stream_protocol != "rtsp" or not camera.active:
+            raise HTTPException(409, "Camera must be enabled with a configured RTSP source")
+        return str(camera.property_id), camera.stream_secret_ref
+
+
+@router.websocket("/cameras/{camera_id}/live")
+async def registered_live(socket: WebSocket, camera_id: UUID):
+    raw = socket.cookies.get(cookie_name(), "")
+    try:
+        same_origin(socket)
+        property_id, reference = await run_in_threadpool(camera_snapshot, raw, camera_id)
+    except HTTPException:
+        await socket.close(code=1008)
+        return
+    parsed = urlsplit(inference_origin())
+    remote = urlunsplit(
+        (
+            "wss" if parsed.scheme == "https" else "ws",
+            parsed.netloc,
+            parsed.path + "/v1/registered-camera",
+            urlencode(
+                {
+                    "property_id": property_id,
+                    "reference": reference,
+                    "options": socket.query_params.get("options", "{}"),
+                }
+            ),
+            "",
+        )
+    )
+    await socket.accept()
+    try:
+        async with (
+            timeout(900),
+            connect(
+                remote,
+                additional_headers=inference_headers(),
+                open_timeout=5,
+                max_size=2 * 1024 * 1024,
+                proxy=None,
+            ) as upstream,
+        ):
+            async for message in upstream:
+                current = await run_in_threadpool(camera_snapshot, raw, camera_id)
+                if current != (property_id, reference):
+                    await socket.close(code=1008)
+                    return
+                await socket.send_text(message)
+    except (WebSocketDisconnect, RuntimeError):
+        pass
+    except (HTTPException, WebSocketException, OSError, TimeoutError):
         await socket.close(code=1013)

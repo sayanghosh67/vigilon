@@ -13,6 +13,9 @@ const links = [
   ["Emergency Response", "/emergency-response"],
   ["Model Laboratory", "/model-laboratory"],
   ["System Health", "/system-health"],
+  ["Analytics", "/analytics"],
+  ["Audit Logs", "/audit-logs"],
+
   ["Account", "/account"],
 ];
 
