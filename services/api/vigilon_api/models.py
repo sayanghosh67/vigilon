@@ -2,6 +2,7 @@ from datetime import datetime
 from uuid import UUID, uuid4
 
 from sqlalchemy import (
+    JSON,
     CheckConstraint,
     DateTime,
     ForeignKey,
@@ -48,6 +49,7 @@ class User(Record, Base):
     phone: Mapped[str | None] = mapped_column(String(32))
     role: Mapped[str] = mapped_column(ForeignKey("roles.name"))
     active: Mapped[bool] = mapped_column(server_default=text("true"))
+    residence_request: Mapped[dict | None] = mapped_column(JSON(none_as_null=True))
     __table_args__ = (CheckConstraint("email = lower(email)", name="ck_users_email_lower"),)
 
 

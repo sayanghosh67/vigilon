@@ -198,10 +198,13 @@ def test_apartment_membership_must_be_reviewed(admin):
         "apartment", building_name="Elm Tower", address=data["address"], floor="3", flat_number="3B"
     )
     browser = Browser()
-    assert (
-        browser.request("POST", "/auth/register", json=payload | {"flat_number": "9B"}).status_code
-        == 422
+    unmatched = registration(
+        "apartment", building_name="Elm Tower", address=data["address"], floor="3", flat_number="9B"
     )
+    pending = Browser()
+    accepted(pending.request("POST", "/auth/register", json=unmatched))
+    accepted(pending.login(unmatched["email"]), 200)
+    assert accepted(pending.request("GET", "/auth/me"), 200)["residence_matching_pending"]
     assert (
         browser.request("POST", "/auth/register", json=payload | {"role": "admin"}).status_code
         == 422
@@ -400,3 +403,29 @@ def test_monitor_ticket_scope_and_single_use(admin):
     path = "/monitor/video?camera_id=not-a-uuid"
     assert browser.request("POST", path, headers=headers).status_code == 422
     assert browser.request("POST", path, headers=headers).status_code == 401
+
+
+def test_unmatched_resident_can_sign_in_and_be_matched(admin):
+    browser = Browser()
+    identifier = f"unlisted-{uuid4().hex}"
+    payload = registration("house", property_identifier=identifier, address="24 Example Road")
+    user_id = accepted(browser.request("POST", "/auth/register", json=payload))["user_id"]
+    accepted(browser.login(payload["email"]), 200)
+    me = accepted(browser.request("GET", "/auth/me"), 200)
+    assert me["residence_matching_pending"] and not me["memberships"]
+    assert browser.request("GET", "/residence-requests").status_code == 403
+    assert any(
+        row["user_id"] == user_id
+        for row in accepted(admin.request("GET", "/residence-requests"), 200)
+    )
+    match = f"/residence-requests/{user_id}/match"
+    assert admin.request("POST", match).status_code == 409
+    record = {"identifier": identifier, "address": payload["address"], "kind": "house"}
+    property_id = accepted(
+        admin.request("POST", "/properties", json=record | {"jurisdiction": "north"})
+    )["id"]
+    accepted(admin.request("POST", match), 200)
+    assert admin.request("POST", match).status_code == 404
+    me = accepted(browser.request("GET", "/auth/me"), 200)
+    assert not me["residence_matching_pending"]
+    assert me["memberships"] == [{"property_id": property_id, "status": "pending"}]

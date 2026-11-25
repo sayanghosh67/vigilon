@@ -44,3 +44,10 @@ VIGILON_TEST_REDIS_URL=redis://127.0.0.1:6379/15 \
 ```
 
 On Windows, set the same two variables with `$env:VARIABLE_NAME = "value"` and run `.\.venv\Scripts\python.exe -m pytest -q`.
+
+Residents can sign in while their property is being verified. When a residence
+is missing from the property inventory, the submitted address and unit details
+are saved for administrator review. Administrators can list these records with
+`GET /api/v1/residence-requests` and match a record after adding the correct
+inventory with `POST /api/v1/residence-requests/{user_id}/match`. Matching creates
+a pending membership. The usual membership approval remains required for access.

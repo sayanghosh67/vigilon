@@ -61,7 +61,13 @@ export default function RegisterPage() {
       ]),
     );
     try {
-      await authRequest("register", data);
+      await authRequest("register", {
+        ...data,
+        kind,
+        ...(kind === "house" && {
+          property_identifier: data.property_identifier.trim().toLowerCase(),
+        }),
+      });
       setSubmitted(true);
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "Registration failed.");

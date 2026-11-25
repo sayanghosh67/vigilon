@@ -10,6 +10,7 @@ type Account = {
   full_name: string;
   email: string;
   role: string;
+  residence_matching_pending: boolean;
   authority_status: string | null;
   memberships: { property_id: string; status: string }[];
   csrf_token: string;
@@ -66,6 +67,12 @@ export default function AccountPage() {
           <p>{roleNames[account.role] ?? account.role}</p>
           {account.authority_status && (
             <p>Authority verification: {account.authority_status}</p>
+          )}
+          {account.residence_matching_pending && (
+            <p>
+              Property verification is pending. You can sign in and check this
+              status here.
+            </p>
           )}
           {account.memberships.map(({ property_id, status }) => (
             <p key={property_id}>Property membership: {status}</p>

@@ -16,9 +16,7 @@ from .models import (
     User,
 )
 from .schemas import (
-    ApartmentRegistration,
     AuthorityRegistration,
-    HouseRegistration,
     Login,
     RegistrationRequest,
 )
@@ -43,21 +41,18 @@ from .security import (
 router = APIRouter(prefix="/auth", tags=["authentication"])
 
 
-@router.post("/register", status_code=201)
-def register(data: RegistrationRequest, request: Request, db: DB):
-    same_origin(request)
-    rate_limit(f"register:{client_key(request)}", 30)
+def match_residence(db, residence):
     apartment = None
     property_id = None
-    if isinstance(data, HouseRegistration):
+    if residence["kind"] == "house":
         property_id = db.scalar(
             select(Property.id).where(
                 Property.kind == "house",
-                Property.identifier == data.property_identifier,
-                func.lower(Property.address) == data.address.lower(),
+                Property.identifier == residence["property_identifier"],
+                func.lower(Property.address) == residence["address"].lower(),
             )
         )
-    elif isinstance(data, ApartmentRegistration):
+    elif residence["kind"] == "apartment":
         matches = db.scalars(
             select(Apartment)
             .join(Floor, Apartment.floor_id == Floor.id)
@@ -65,19 +60,29 @@ def register(data: RegistrationRequest, request: Request, db: DB):
             .join(Property, Building.property_id == Property.id)
             .where(
                 Property.kind == "apartment",
-                func.lower(Property.address) == data.address.lower(),
-                func.lower(Building.name) == data.building_name.lower(),
-                func.lower(Floor.label) == data.floor.lower(),
-                func.lower(Apartment.flat_number) == data.flat_number.lower(),
+                func.lower(Property.address) == residence["address"].lower(),
+                func.lower(Building.name) == residence["building_name"].lower(),
+                func.lower(Floor.label) == residence["floor"].lower(),
+                func.lower(Apartment.flat_number) == residence["flat_number"].lower(),
             )
             .limit(2)
         ).all()
         if len(matches) == 1:
             apartment = matches[0]
             property_id = apartment.property_id
+    return property_id, apartment
+
+
+@router.post("/register", status_code=201)
+def register(data: RegistrationRequest, request: Request, db: DB):
+    same_origin(request)
+    rate_limit(f"register:{client_key(request)}", 30)
     authority = isinstance(data, AuthorityRegistration)
-    if not authority and property_id is None:
-        raise HTTPException(422, "Residence could not be matched to a registered property")
+    residence = None
+    property_id = apartment = None
+    if not authority:
+        residence = data.model_dump(exclude={"email", "password", "full_name", "phone"})
+        property_id, apartment = match_residence(db, residence)
 
     user = User(
         id=uuid4(),
@@ -86,6 +91,7 @@ def register(data: RegistrationRequest, request: Request, db: DB):
         phone=data.phone,
         password_hash=PASSWORDS.hash(data.password),
         role="applicant" if authority else "resident",
+        residence_request=residence if property_id is None else None,
     )
     db.add(user)
     flush(db)
@@ -99,7 +105,7 @@ def register(data: RegistrationRequest, request: Request, db: DB):
                 jurisdiction=data.jurisdiction.lower(),
             )
         )
-    else:
+    elif property_id is not None:
         db.add(
             PropertyMembership(
                 user_id=user.id,
@@ -164,6 +170,7 @@ def me(principal: Auth, db: DB):
         "full_name": user.full_name,
         "role": user.role,
         "authority_status": authority,
+        "residence_matching_pending": user.residence_request is not None,
         "memberships": [
             {"property_id": row.property_id, "status": row.status} for row in memberships
         ],

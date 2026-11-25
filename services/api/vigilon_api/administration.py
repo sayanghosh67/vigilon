@@ -3,6 +3,7 @@ from uuid import UUID, uuid4
 from fastapi import APIRouter, HTTPException, Query
 from sqlalchemy import select
 
+from .auth import match_residence
 from .models import (
     Apartment,
     AuthorityApplication,
@@ -34,6 +35,46 @@ def save(db, principal, record, action):
     audit(db, principal.user, action, record.id)
     commit(db)
     return {"id": record.id}
+
+
+@router.get("/residence-requests")
+def list_residence_requests(
+    principal: Auth, db: DB, limit: int = Query(50, ge=1, le=100), offset: int = Query(0, ge=0)
+):
+    require(db, principal, "administration")
+    users = db.scalars(
+        select(User)
+        .where(User.residence_request.is_not(None))
+        .order_by(User.created_at, User.id)
+        .offset(offset)
+        .limit(limit)
+    )
+    return [
+        {"user_id": user.id, "full_name": user.full_name, "residence": user.residence_request}
+        for user in users
+    ]
+
+
+@router.post("/residence-requests/{user_id}/match")
+def match_residence_request(user_id: UUID, principal: Auth, db: DB):
+    require(db, principal, "administration")
+    user = db.get(User, user_id, with_for_update=True)
+    if user is None or user.residence_request is None:
+        raise HTTPException(404, "Pending residence request not found")
+    property_id, apartment = match_residence(db, user.residence_request)
+    if property_id is None:
+        raise HTTPException(409, "Residence is not in the property inventory")
+    user.residence_request = None
+    return save(
+        db,
+        principal,
+        PropertyMembership(
+            user_id=user_id,
+            property_id=property_id,
+            apartment_id=apartment.id if apartment else None,
+        ),
+        "membership.matched",
+    )
 
 
 @router.post("/properties", status_code=201)

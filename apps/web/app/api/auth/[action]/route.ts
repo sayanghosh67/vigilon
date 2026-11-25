@@ -1,5 +1,7 @@
 import type { NextRequest } from "next/server";
 
+export const maxDuration = 60;
+
 const maxBody = 16 * 1024;
 
 async function readBody(body: ReadableStream<Uint8Array> | null) {
@@ -51,7 +53,7 @@ async function proxy(request: NextRequest, { params }: Context) {
       body: request.method === "POST" ? body || undefined : undefined,
       cache: "no-store",
       redirect: "error",
-      signal: AbortSignal.timeout(8000),
+      signal: AbortSignal.timeout(55000),
     });
     const outgoing = new Headers({ "Cache-Control": "no-store" });
     for (const name of ["content-type", "retry-after"]) {
