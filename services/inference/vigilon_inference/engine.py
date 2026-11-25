@@ -1,5 +1,6 @@
 import ast
 import logging
+import os
 from dataclasses import dataclass
 from threading import RLock
 from time import perf_counter
@@ -79,6 +80,11 @@ class FixedONNX:
         options = ort.SessionOptions()
         options.intra_op_num_threads = 2
         options.inter_op_num_threads = 1
+        if os.getenv("VIGILON_LOW_MEMORY") == "1":
+            options.intra_op_num_threads = 1
+            options.enable_cpu_mem_arena = False
+            options.enable_mem_pattern = False
+            options.add_session_config_entry("session.disable_prepacking", "1")
         providers = ["CPUExecutionProvider"]
         if cuda and "CUDAExecutionProvider" in ort.get_available_providers():
             providers.insert(0, "CUDAExecutionProvider")

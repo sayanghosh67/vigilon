@@ -28,6 +28,12 @@ CAMERA_CAPACITY = BoundedSemaphore(2)
 
 @asynccontextmanager
 async def lifespan(app):
+    if os.getenv("VIGILON_LOW_MEMORY") == "1":
+        import torch
+
+        torch.set_num_threads(1)
+        torch.backends.mkldnn.enabled = False
+        cv2.setNumThreads(1)
     app.state.engine = Engine(
         os.getenv("VIGILON_DEVICE", "auto"), accident=os.getenv("VIGILON_ACCIDENT", "1") != "0"
     )

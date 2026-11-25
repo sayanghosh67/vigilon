@@ -36,6 +36,10 @@ services:
         value: "1"
       - key: VIGILON_DEVICE
         value: cpu
+      - key: VIGILON_LOW_MEMORY
+        value: "1"
+      - key: MALLOC_ARENA_MAX
+        value: "2"
       - key: OMP_NUM_THREADS
         value: "1"
       - key: VIGILON_INFERENCE_TOKEN
