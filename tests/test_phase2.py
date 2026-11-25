@@ -446,3 +446,20 @@ def test_public_signup_starts_a_session_without_verification():
     assert browser.request("POST", "/auth/register", json=payload).status_code == 409
     assert browser.request("POST", "/auth/logout", csrf=me["csrf_token"]).status_code == 204
     accepted(browser.login(payload["email"]), 200)
+
+
+def test_resident_webcam_ticket_cannot_open_registered_camera_or_upload():
+    from fastapi import HTTPException
+    from vigilon_api.monitor import authorize_socket, redeem_ticket
+
+    browser = Browser()
+    payload = registration("public")
+    del payload["phone"]
+    accepted(browser.request("POST", "/auth/register", json=payload))
+    browser.csrf = accepted(browser.request("GET", "/auth/me"), 200)["csrf_token"]
+    for purpose in ("live", "image", "video"):
+        assert browser.request("POST", f"/monitor/ticket/{purpose}").status_code == 403
+    ticket = accepted(browser.request("POST", "/monitor/ticket/webcam"), 200)["ticket"]
+    with pytest.raises(HTTPException, match="Invalid or expired monitoring ticket"):
+        redeem_ticket(ticket, "live")
+    authorize_socket(redeem_ticket(ticket, "webcam"))

@@ -87,7 +87,7 @@ export default function LiveMonitor() {
           /\/live$/,
           `/cameras/${camera}/live`,
         );
-        const connection = await openMonitorSocket(url);
+        const connection = await openMonitorSocket(url, "live");
         if (generation.current !== token) {
           connection.close();
           return;
@@ -131,8 +131,10 @@ export default function LiveMonitor() {
     const token = generation.current;
     try {
       const account = await authRequest<{ role: string }>("me");
-      if (!["admin", "manager", "operator"].includes(account.role)) {
-        throw new Error("This role cannot monitor cameras.");
+      if (
+        !["resident", "admin", "manager", "operator"].includes(account.role)
+      ) {
+        throw new Error("This account cannot start a webcam session.");
       }
       if (generation.current !== token) return;
       const stream = await navigator.mediaDevices.getUserMedia({
@@ -148,7 +150,7 @@ export default function LiveMonitor() {
       await video.current.play();
       stream.getVideoTracks()[0].onended = () => stop("Camera disconnected.");
       const url = socketUrl();
-      const connection = await openMonitorSocket(url);
+      const connection = await openMonitorSocket(url, "webcam");
       if (generation.current !== token) {
         connection.close();
         return;

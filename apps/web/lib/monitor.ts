@@ -1,7 +1,7 @@
 import { authRequest } from "./auth";
 
 export async function monitorTicket(
-  purpose: "image" | "video" | "live",
+  purpose: "image" | "video" | "live" | "webcam",
   csrfToken?: string,
 ): Promise<string> {
   const csrf =
@@ -18,9 +18,15 @@ export async function monitorTicket(
   return result.ticket;
 }
 
-export async function openMonitorSocket(url: URL): Promise<WebSocket> {
+export async function openMonitorSocket(
+  url: URL,
+  purpose: "webcam" | "live",
+): Promise<WebSocket> {
   if (process.env.NEXT_PUBLIC_MONITOR_WS_URL) {
-    return new WebSocket(url, ["vigilon-monitor", await monitorTicket("live")]);
+    return new WebSocket(url, [
+      "vigilon-monitor",
+      await monitorTicket(purpose),
+    ]);
   }
   return new WebSocket(url);
 }

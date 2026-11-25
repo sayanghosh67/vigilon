@@ -61,13 +61,16 @@ def ticket_store():
 
 @router.post("/ticket/{purpose}")
 def issue_ticket(
-    purpose: Literal["image", "video", "live"],
+    purpose: Literal["image", "video", "live", "webcam"],
     principal: Auth,
     db: DB,
 ):
-    require(db, principal, "camera.read")
-    if principal.user.role not in {"admin", "manager", "operator"}:
-        raise HTTPException(403, "Monitoring access denied")
+    if purpose == "webcam":
+        require_webcam_role(principal)
+    else:
+        require(db, principal, "camera.read")
+        if principal.user.role not in {"admin", "manager", "operator"}:
+            raise HTTPException(403, "Monitoring access denied")
     ticket = token_urlsafe(32)
     try:
         ticket_store().set(f"vigilon:monitor:{purpose}:{digest(ticket)}", principal.token, ex=60)
@@ -99,13 +102,13 @@ def media_principal(mode: str, request: Request, response: Response, db: DB):
     return session_principal(redeem_ticket(ticket, mode), db)
 
 
-def socket_credentials(socket):
+def socket_credentials(socket, purpose):
     same_origin(socket)
     protocols = socket.scope.get("subprotocols", [])
     if protocols:
         if len(protocols) != 2 or protocols[0] != "vigilon-monitor":
             raise HTTPException(401, "Invalid monitoring authorization")
-        return redeem_ticket(protocols[1], "live"), protocols[0]
+        return redeem_ticket(protocols[1], purpose), protocols[0]
     return socket.cookies.get(cookie_name(), ""), None
 
 
@@ -195,18 +198,20 @@ async def media(
     )
 
 
+def require_webcam_role(principal):
+    if principal.user.role not in {"resident", "admin", "manager", "operator"}:
+        raise HTTPException(403, "Webcam access denied")
+
+
 def authorize_socket(raw):
     with Session(engine(database_url())) as db:
-        principal = session_principal(raw, db)
-        require(db, principal, "camera.read")
-        if principal.user.role not in {"admin", "manager", "operator"}:
-            raise HTTPException(403, "Monitoring access denied")
+        require_webcam_role(session_principal(raw, db))
 
 
 @router.websocket("/live")
 async def live(socket: WebSocket):
     try:
-        raw, protocol = await run_in_threadpool(socket_credentials, socket)
+        raw, protocol = await run_in_threadpool(socket_credentials, socket, "webcam")
         await run_in_threadpool(authorize_socket, raw)
     except HTTPException:
         await socket.close(code=1008)
@@ -259,7 +264,7 @@ def camera_snapshot(raw, camera_id):
 @router.websocket("/cameras/{camera_id}/live")
 async def registered_live(socket: WebSocket, camera_id: UUID):
     try:
-        raw, protocol = await run_in_threadpool(socket_credentials, socket)
+        raw, protocol = await run_in_threadpool(socket_credentials, socket, "live")
         property_id, reference = await run_in_threadpool(camera_snapshot, raw, camera_id)
     except HTTPException:
         await socket.close(code=1008)

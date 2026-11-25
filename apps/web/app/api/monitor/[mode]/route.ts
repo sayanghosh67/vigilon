@@ -11,7 +11,7 @@ export async function POST(
   const purpose = request.nextUrl.searchParams.get("purpose");
   if (
     mode === "ticket" &&
-    !["image", "video", "live"].includes(purpose ?? "")
+    !["image", "video", "live", "webcam"].includes(purpose ?? "")
   ) {
     return new Response(null, { status: 404 });
   }
