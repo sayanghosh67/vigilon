@@ -11,7 +11,7 @@ from redis.backoff import NoBackoff
 from redis.exceptions import RedisError
 from redis.retry import Retry
 
-from . import administration, auth, cameras, monitor, workspace
+from . import administration, auth, cameras, incidents, monitor, workspace
 from .db import DEFAULT_DATABASE_URL, DEFAULT_REDIS_URL
 from .http_security import LimitApiBody
 
@@ -62,6 +62,7 @@ for router in (
     auth.router,
     administration.router,
     cameras.router,
+    incidents.router,
     monitor.router,
     workspace.router,
 ):

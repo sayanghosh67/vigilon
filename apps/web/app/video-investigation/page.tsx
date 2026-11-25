@@ -12,6 +12,18 @@ export default function VideoInvestigation() {
   const [url, setUrl] = useState("");
   const [isVideo, setIsVideo] = useState(false);
   const [running, setRunning] = useState(false);
+  const [cameras, setCameras] = useState<{ id: string; code: string }[]>([]);
+  const [camera, setCamera] = useState("");
+  const [road, setRoad] = useState(false);
+  const [created, setCreated] = useState<string[]>([]);
+  useEffect(() => {
+    fetch("/api/workspace/cameras")
+      .then((response) => (response.ok ? response.json() : null))
+      .then((data) => {
+        if (data) setCameras(data.items);
+      })
+      .catch(() => {});
+  }, []);
   useEffect(
     () => () => {
       request.current?.abort();
@@ -28,12 +40,19 @@ export default function VideoInvestigation() {
       const movie =
         file.type.startsWith("video/") ||
         /\.(mp4|mov|avi|webm|mkv|ogv)$/i.test(file.name);
+      const register = movie && Boolean(camera);
+      const query = new URLSearchParams({ annotated: String(!register) });
+      if (register) {
+        query.set("camera_id", camera);
+        query.set(
+          "options",
+          JSON.stringify({ road_context: road, stopping_candidates: road }),
+        );
+      }
+      setCreated([]);
       const xhr = new XMLHttpRequest();
       request.current = xhr;
-      xhr.open(
-        "POST",
-        `/api/monitor/${movie ? "video" : "image"}?annotated=true`,
-      );
+      xhr.open("POST", `/api/monitor/${movie ? "video" : "image"}?${query}`);
       xhr.setRequestHeader("Content-Type", "application/octet-stream");
       xhr.setRequestHeader("X-CSRF-Token", csrf_token);
       xhr.responseType = "blob";
@@ -62,6 +81,14 @@ export default function VideoInvestigation() {
                 ? message.detail
                 : "Media request failed.",
             );
+          }
+          if (register) {
+            const result = JSON.parse(await xhr.response.text());
+            setCreated(result.candidate_ids);
+            setStatus(
+              `Processed ${result.frames_processed} samples. ${result.candidate_ids.length} new review candidates.`,
+            );
+            return;
           }
           const source = movie
             ? URL.createObjectURL(xhr.response)
@@ -114,6 +141,44 @@ export default function VideoInvestigation() {
         />
         {file && <span className="mt-2 block text-sm">{file.name}</span>}
       </label>
+      {cameras.length > 0 && (
+        <div className="flex flex-wrap items-center gap-3">
+          <label>
+            Associate a video with a camera{" "}
+            <select
+              aria-label="Camera"
+              value={camera}
+              onChange={(event) => setCamera(event.target.value)}
+              className="rounded bg-[#151B26] p-2"
+            >
+              <option value="">Annotation only</option>
+              {cameras.map(({ id, code }) => (
+                <option key={id} value={id}>
+                  {code}
+                </option>
+              ))}
+            </select>
+          </label>
+          {camera && (
+            <label>
+              <input
+                type="checkbox"
+                checked={road}
+                onChange={(event) => setRoad(event.target.checked)}
+              />{" "}
+              Analyze road context
+            </label>
+          )}
+        </div>
+      )}
+      {created.length > 0 && (
+        <Link
+          href="/incident-management"
+          className="block text-[#36D6E7] underline"
+        >
+          Review the new candidates
+        </Link>
+      )}
       <button
         type="button"
         disabled={!file || running}

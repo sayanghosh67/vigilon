@@ -1,8 +1,10 @@
 """Authenticated transport to the private inference service."""
 
+import hashlib
 import os
 from asyncio import timeout
 from urllib.parse import urlencode, urlsplit, urlunsplit
+from uuid import UUID
 
 import httpx
 from fastapi import APIRouter, HTTPException, Request, WebSocket, WebSocketDisconnect
@@ -13,7 +15,9 @@ from starlette.background import BackgroundTask
 from websockets.asyncio.client import connect
 from websockets.exceptions import WebSocketException
 
+from .cameras import get_camera
 from .db import database_url, engine
+from .incidents import persist_observations
 from .security import DB, Auth, cookie_name, require, same_origin, session_principal
 
 router = APIRouter(prefix="/monitor", tags=["monitoring"])
@@ -30,10 +34,22 @@ def inference_headers():
 
 
 @router.post("/{mode}")
-async def media(mode: str, request: Request, principal: Auth, db: DB):
+async def media(
+    mode: str,
+    request: Request,
+    principal: Auth,
+    db: DB,
+    camera_id: UUID | None = None,
+    annotated: bool = False,
+):
     require(db, principal, "camera.write" if principal.user.role == "manager" else "camera.read")
     if principal.user.role not in {"admin", "manager", "operator"} or mode not in MODES:
         raise HTTPException(403, "Monitoring access denied")
+
+    if camera_id is not None and (mode != "video" or annotated):
+        raise HTTPException(422, "Camera candidate generation requires video JSON analysis")
+    camera = get_camera(db, principal, camera_id) if camera_id else None
+    media_hash = hashlib.sha256()
 
     async def body():
         size = 0
@@ -41,6 +57,7 @@ async def media(mode: str, request: Request, principal: Auth, db: DB):
             size += len(chunk)
             if size > MODES[mode]:
                 raise HTTPException(413, "Media upload too large")
+            media_hash.update(chunk)
             yield chunk
 
     client = httpx.AsyncClient(timeout=httpx.Timeout(600, connect=5), trust_env=False)
@@ -66,6 +83,25 @@ async def media(mode: str, request: Request, principal: Auth, db: DB):
     async def cleanup():
         await upstream.aclose()
         await client.aclose()
+
+    if camera is not None and upstream.status_code == 200:
+        from fastapi.responses import JSONResponse
+
+        try:
+            await upstream.aread()
+            payload = upstream.json()
+            ready = await client.get(f"{inference_origin()}/health/ready")
+            ready.raise_for_status()
+            payload["candidate_ids"] = persist_observations(
+                db, principal, camera, media_hash.hexdigest(), payload, ready.json()["models"]
+            )
+        except (httpx.HTTPError, ValueError, KeyError) as exc:
+            raise HTTPException(
+                502, "Inference response did not provide review observations"
+            ) from exc
+        finally:
+            await cleanup()
+        return JSONResponse(payload, headers={"Cache-Control": "no-store"})
 
     result_headers = {"Cache-Control": "no-store"}
     for key in ("content-type", "content-disposition", "retry-after"):

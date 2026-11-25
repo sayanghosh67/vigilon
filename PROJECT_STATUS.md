@@ -58,3 +58,9 @@ Dataset preparation and audit tooling are in place. Optional custom training rem
 
 - Added Command Centre, Camera Management, Model Laboratory, and System Health views driven by authorized backend queries. Live Monitor and Video Investigation remain directly accessible.
 - The production frontend build and lint passed. Camera connection-state dashboards, multi-camera grids, administration consoles, and several requested workflow pages remain incomplete.
+
+## Phase 8 · Candidate review and in-app response
+
+- Camera-associated uploaded footage can create deduplicated review candidates from real inference. Candidates retain the registered property, floor and camera location and identify the source as an upload.
+- Verified the independent-house workflow with an actual pedestrian-video zone candidate in an isolated test database. Checks covered retry suppression, unauthorized review, cross-property notification isolation, acknowledgement, manual escalation logging and resolution.
+- Added incident, notification and manual emergency response views. Evidence storage, external notifications, escalation acknowledgements and broader administration remain incomplete.

@@ -225,9 +225,9 @@ class ModelVersion(Record, Base):
 class DetectionEvent(Record, Base):
     __tablename__ = "detection_events"
     camera_id: Mapped[UUID] = mapped_column(ForeignKey("cameras.id"), index=True)
-    model_version_id: Mapped[UUID] = mapped_column(ForeignKey("model_versions.id"))
+    model_version_id: Mapped[UUID | None] = mapped_column(ForeignKey("model_versions.id"))
     label: Mapped[str] = mapped_column(String(80))
-    confidence: Mapped[float]
+    confidence: Mapped[float | None]
     detected_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), index=True)
     __table_args__ = (
         CheckConstraint("confidence BETWEEN 0 AND 1", name="ck_detection_confidence"),
@@ -243,7 +243,13 @@ class Incident(Record, Base):
     __tablename__ = "incidents"
     candidate_id: Mapped[UUID] = mapped_column(ForeignKey("incident_candidates.id"), unique=True)
     status: Mapped[str] = mapped_column(String(16), server_default="open")
-    __table_args__ = (CheckConstraint("status IN ('open', 'closed')", name="ck_incident_status"),)
+    __table_args__ = (
+        CheckConstraint(
+            "status IN ('open', 'closed', 'notification_pending', "
+            "'notified', 'acknowledged', 'resolved')",
+            name="ck_incident_status",
+        ),
+    )
 
 
 class Notification(Record, Base):
@@ -268,7 +274,9 @@ class ReviewDecision(Record, Base):
     decision: Mapped[str] = mapped_column(String(16))
     reason: Mapped[str] = mapped_column(String(500))
     __table_args__ = (
-        CheckConstraint("decision IN ('approve', 'reject')", name="ck_review_decision"),
+        CheckConstraint(
+            "decision IN ('approve', 'reject', 'inconclusive')", name="ck_review_decision"
+        ),
     )
 
 
@@ -285,3 +293,19 @@ class AuditLog(Record, Base):
     actor_id: Mapped[UUID | None] = mapped_column(ForeignKey("users.id"), index=True)
     action: Mapped[str] = mapped_column(String(64))
     target_id: Mapped[UUID]
+
+
+class CandidateContext(Base):
+    __tablename__ = "candidate_context"
+    candidate_id: Mapped[UUID] = mapped_column(
+        ForeignKey("incident_candidates.id"), primary_key=True
+    )
+    property_id: Mapped[UUID] = mapped_column(ForeignKey("properties.id"), index=True)
+    floor_id: Mapped[UUID | None] = mapped_column(ForeignKey("floors.id"))
+    camera_code: Mapped[str] = mapped_column(String(64))
+    address: Mapped[str] = mapped_column(String(300))
+    location: Mapped[str] = mapped_column(String(200))
+    jurisdiction: Mapped[str] = mapped_column(String(100))
+    media_sha256: Mapped[str] = mapped_column(String(64))
+    frame_offset: Mapped[float]
+    dedupe_key: Mapped[str] = mapped_column(String(64), unique=True)
