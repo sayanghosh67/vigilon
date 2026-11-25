@@ -5,6 +5,8 @@ const links = [
   ["Command Centre", "/command-centre"],
   ["Live Monitor", "/live-monitor"],
   ["Cameras", "/camera-management"],
+  ["Digital Twin", "/digital-twin"],
+
   ["Investigation", "/video-investigation"],
   ["Incidents", "/incident-management"],
   ["Notifications", "/notification-centre"],

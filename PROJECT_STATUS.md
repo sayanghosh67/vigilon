@@ -64,3 +64,9 @@ Dataset preparation and audit tooling are in place. Optional custom training rem
 - Camera-associated uploaded footage can create deduplicated review candidates from real inference. Candidates retain the registered property, floor and camera location and identify the source as an upload.
 - Verified the independent-house workflow with an actual pedestrian-video zone candidate in an isolated test database. Checks covered retry suppression, unauthorized review, cross-property notification isolation, acknowledgement, manual escalation logging and resolution.
 - Added incident, notification and manual emergency response views. Evidence storage, external notifications, escalation acknowledgements and broader administration remain incomplete.
+
+## Phase 9 · Registered digital twin
+
+- Added a database-driven schematic twin with property and floor selection, camera markers, active incident highlighting, exploded view, orbit controls, and a 2D list. It refreshes every 15 seconds.
+- Verified that an actual inference candidate associated with a second-floor camera projects to that registered floor after review. This fixture used a pedestrian zone event rather than a smoke recording.
+- Evidence playback in the twin, WebSocket incident updates, accurate camera fields of view, and the complete cinematic redesign remain unfinished.

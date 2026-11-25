@@ -4,11 +4,15 @@ from sqlalchemy import func, select
 
 from .cameras import property_scope
 from .models import (
+    Building,
     Camera,
+    CandidateContext,
     DetectionEvent,
+    Floor,
     Incident,
     IncidentCandidate,
     Notification,
+    Property,
     ReviewDecision,
 )
 from .monitor import inference_origin
@@ -68,3 +72,64 @@ def inference_status(principal: Auth, db: DB):
         return {"status": result["status"], "models": result["models"]}
     except (httpx.HTTPError, ValueError, KeyError) as exc:
         raise HTTPException(503, "Inference service is unreachable") from exc
+
+
+@router.get("/twin")
+def twin(principal: Auth, db: DB):
+    require(db, principal, "camera.read")
+    result = []
+    properties = db.scalars(
+        select(Property)
+        .where(Property.id.in_(property_scope(principal)))
+        .order_by(Property.identifier)
+        .limit(100)
+    )
+    for property_ in properties:
+        floors = db.execute(
+            select(Floor, Building.name)
+            .join(Building, Floor.building_id == Building.id)
+            .where(Floor.property_id == property_.id)
+            .order_by(Building.name, Floor.label, Floor.id)
+        ).all()
+        cameras = db.scalars(
+            select(Camera)
+            .where(Camera.property_id == property_.id, Camera.retired_at.is_(None))
+            .order_by(Camera.code)
+        ).all()
+        incidents = db.execute(
+            select(Incident.id, Incident.status, CandidateContext.floor_id, DetectionEvent.label)
+            .join(CandidateContext, CandidateContext.candidate_id == Incident.candidate_id)
+            .join(IncidentCandidate, IncidentCandidate.id == Incident.candidate_id)
+            .join(DetectionEvent, DetectionEvent.id == IncidentCandidate.detection_event_id)
+            .where(
+                CandidateContext.property_id == property_.id,
+                Incident.status.notin_(["resolved", "closed"]),
+            )
+            .order_by(Incident.created_at.desc())
+            .limit(50)
+        ).all()
+        result.append(
+            {
+                "id": property_.id,
+                "identifier": property_.identifier,
+                "kind": property_.kind,
+                "floors": [
+                    {"id": floor.id, "label": floor.label, "building": building}
+                    for floor, building in floors
+                ],
+                "cameras": [
+                    {"id": cam.id, "floor_id": cam.floor_id, "code": cam.code, "active": cam.active}
+                    for cam in cameras
+                ],
+                "incidents": [
+                    {
+                        "id": row.id,
+                        "floor_id": row.floor_id,
+                        "label": row.label,
+                        "status": row.status,
+                    }
+                    for row in incidents
+                ],
+            }
+        )
+    return result
