@@ -18,6 +18,7 @@ from .models import (
 from .schemas import (
     AuthorityRegistration,
     Login,
+    PublicRegistration,
     RegistrationRequest,
 )
 from .security import (
@@ -74,13 +75,14 @@ def match_residence(db, residence):
 
 
 @router.post("/register", status_code=201)
-def register(data: RegistrationRequest, request: Request, db: DB):
+def register(data: RegistrationRequest, request: Request, response: Response, db: DB):
     same_origin(request)
     rate_limit(f"register:{client_key(request)}", 30)
+    public = isinstance(data, PublicRegistration)
     authority = isinstance(data, AuthorityRegistration)
     residence = None
     property_id = apartment = None
-    if not authority:
+    if not authority and not public:
         residence = data.model_dump(exclude={"email", "password", "full_name", "phone"})
         property_id, apartment = match_residence(db, residence)
 
@@ -88,7 +90,7 @@ def register(data: RegistrationRequest, request: Request, db: DB):
         id=uuid4(),
         email=data.email.lower(),
         full_name=data.full_name,
-        phone=data.phone,
+        phone=None if public else data.phone,
         password_hash=PASSWORDS.hash(data.password),
         role="applicant" if authority else "resident",
         residence_request=residence if property_id is None else None,
@@ -113,6 +115,9 @@ def register(data: RegistrationRequest, request: Request, db: DB):
                 apartment_id=apartment.id if apartment else None,
             )
         )
+    if public:
+        audit(db, user, "registration.created", user.id)
+        return start_session(user, request, response, db) | {"status": "active"}
     audit(db, user, "registration.submitted", user.id)
     commit(db)
     return {"user_id": user.id, "status": "pending"}
@@ -129,6 +134,10 @@ def login(data: Login, request: Request, response: Response, db: DB):
         raise HTTPException(401, "Invalid email or password")
     if PASSWORDS.check_needs_rehash(user.password_hash):
         user.password_hash = PASSWORDS.hash(data.password)
+    return start_session(user, request, response, db)
+
+
+def start_session(user: User, request: Request, response: Response, db: DB):
     raw = token_urlsafe(32)
     old = request.cookies.get(cookie_name())
     if old and len(old) <= 128:

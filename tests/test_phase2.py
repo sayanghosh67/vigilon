@@ -429,3 +429,20 @@ def test_unmatched_resident_can_sign_in_and_be_matched(admin):
     me = accepted(browser.request("GET", "/auth/me"), 200)
     assert not me["residence_matching_pending"]
     assert me["memberships"] == [{"property_id": property_id, "status": "pending"}]
+
+
+def test_public_signup_starts_a_session_without_verification():
+    browser = Browser()
+    payload = registration("public")
+    del payload["phone"]
+    result = browser.request("POST", "/auth/register", json=payload)
+    account = accepted(result)
+    assert account["status"] == "active" and account["role"] == "resident"
+    assert "__Host-vigilon_session" in result.headers["set-cookie"]
+    me = accepted(browser.request("GET", "/auth/me"), 200)
+    assert not me["residence_matching_pending"]
+    assert not me["memberships"] and me["authority_status"] is None
+    assert browser.request("GET", "/residence-requests").status_code == 403
+    assert browser.request("POST", "/auth/register", json=payload).status_code == 409
+    assert browser.request("POST", "/auth/logout", csrf=me["csrf_token"]).status_code == 204
+    accepted(browser.login(payload["email"]), 200)

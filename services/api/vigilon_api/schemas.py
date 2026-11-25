@@ -29,9 +29,16 @@ class Login(Input):
     password: Annotated[str, StringConstraints(min_length=1, max_length=128)]
 
 
-class Registration(Login):
+class Signup(Login):
     password: Password
     full_name: Name
+
+
+class PublicRegistration(Signup):
+    kind: Literal["public"]
+
+
+class Registration(Signup):
     phone: Phone
 
 
@@ -57,7 +64,7 @@ class AuthorityRegistration(Registration):
 
 
 RegistrationRequest = Annotated[
-    HouseRegistration | ApartmentRegistration | AuthorityRegistration,
+    PublicRegistration | HouseRegistration | ApartmentRegistration | AuthorityRegistration,
     Field(discriminator="kind"),
 ]
 
