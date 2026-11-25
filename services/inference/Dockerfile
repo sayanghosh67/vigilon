@@ -9,7 +9,7 @@ RUN pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cpu 
 COPY services/inference/vigilon_inference /app/services/inference/vigilon_inference
 COPY ml/registry/pretrained.json /app/ml/registry/pretrained.json
 ARG FETCH_PRETRAINED=0
-RUN if [ "$FETCH_PRETRAINED" = "1" ]; then python -m vigilon_inference.registry; fi
+RUN if [ "$FETCH_PRETRAINED" = "1" ]; then python -m vigilon_inference.registry && chmod 644 /app/ml/weights/pretrained/*; fi
 COPY --chmod=755 services/inference/docker/serve.sh /app/serve.sh
 RUN useradd --no-create-home --uid 10002 vigilon-inference
 USER vigilon-inference
