@@ -4,6 +4,7 @@ from typing import Literal
 import psycopg
 from fastapi import FastAPI, Response
 from fastapi.exceptions import RequestValidationError
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 from redis import Redis
@@ -58,6 +59,14 @@ def check_redis() -> Literal["ok", "unavailable"]:
 
 app = FastAPI(title="VIGILON API", version="0.2.0")
 app.add_middleware(LimitApiBody)
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        origin.strip() for origin in os.getenv("WEB_ORIGINS", "").split(",") if origin.strip()
+    ],
+    allow_methods=["POST"],
+    allow_headers=["Authorization", "Content-Type"],
+)
 for router in (
     auth.router,
     administration.router,

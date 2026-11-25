@@ -387,3 +387,16 @@ def test_verified_incident_with_no_recipients_is_retained(admin):
     )
     assert result["in_app_recipients"] == 0
     assert result["status"] == "notification_pending"
+
+
+def test_monitor_ticket_scope_and_single_use(admin):
+    browser = admin
+    ticket_url = "/monitor/ticket/video"
+    assert browser.request("POST", ticket_url, csrf="invalid").status_code == 403
+    ticket = accepted(browser.request("POST", ticket_url), 200)["ticket"]
+    headers = {"Authorization": f"Bearer {ticket}"}
+    assert browser.request("POST", "/monitor/image", headers=headers).status_code == 401
+    # A bad camera parameter tests authorization without an inference dependency.
+    path = "/monitor/video?camera_id=not-a-uuid"
+    assert browser.request("POST", path, headers=headers).status_code == 422
+    assert browser.request("POST", path, headers=headers).status_code == 401

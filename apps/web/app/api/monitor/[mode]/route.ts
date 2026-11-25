@@ -5,14 +5,22 @@ export async function POST(
   { params }: { params: Promise<{ mode: string }> },
 ) {
   const { mode } = await params;
-  if (mode !== "image" && mode !== "video") {
+  if (mode !== "image" && mode !== "video" && mode !== "ticket") {
     return new Response(null, { status: 404 });
   }
+  const purpose = request.nextUrl.searchParams.get("purpose");
+  if (
+    mode === "ticket" &&
+    !["image", "video", "live"].includes(purpose ?? "")
+  ) {
+    return new Response(null, { status: 404 });
+  }
+  const path = mode === "ticket" ? `ticket/${purpose}` : mode;
   const upstream = new URL(
-    `/api/v1/monitor/${mode}`,
+    `/api/v1/monitor/${path}`,
     process.env.API_BASE_URL ?? "http://127.0.0.1:8000",
   );
-  upstream.search = request.nextUrl.search;
+  if (mode !== "ticket") upstream.search = request.nextUrl.search;
   const headers = new Headers();
   for (const key of ["content-type", "cookie", "origin", "x-csrf-token"]) {
     const value = request.headers.get(key);

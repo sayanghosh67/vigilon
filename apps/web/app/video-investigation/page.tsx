@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { authRequest } from "@/lib/auth";
+import { monitorTicket } from "@/lib/monitor";
 
 export default function VideoInvestigation() {
   const resultUrl = useRef("");
@@ -50,11 +51,18 @@ export default function VideoInvestigation() {
         );
       }
       setCreated([]);
+      const mode = movie ? "video" : "image";
+      const cloud = process.env.NEXT_PUBLIC_MONITOR_API_URL;
+      const ticket = cloud ? await monitorTicket(mode, csrf_token) : undefined;
+      const endpoint = cloud
+        ? new URL(`/api/v1/monitor/${mode}`, cloud).href
+        : `/api/monitor/${mode}`;
       const xhr = new XMLHttpRequest();
       request.current = xhr;
-      xhr.open("POST", `/api/monitor/${movie ? "video" : "image"}?${query}`);
+      xhr.open("POST", `${endpoint}?${query}`);
       xhr.setRequestHeader("Content-Type", "application/octet-stream");
-      xhr.setRequestHeader("X-CSRF-Token", csrf_token);
+      if (ticket) xhr.setRequestHeader("Authorization", `Bearer ${ticket}`);
+      else xhr.setRequestHeader("X-CSRF-Token", csrf_token);
       xhr.responseType = "blob";
       xhr.upload.onprogress = (event) => {
         if (event.lengthComputable)

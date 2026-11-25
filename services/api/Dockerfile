@@ -8,7 +8,8 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY services/api/vigilon_api ./vigilon_api
 COPY services/api/alembic.ini .
 COPY services/api/alembic ./alembic
+COPY --chmod=755 services/api/docker/serve.sh /app/serve.sh
 RUN useradd --no-create-home --uid 10001 vigilon
 USER vigilon
 EXPOSE 8000
-CMD ["python", "-m", "uvicorn", "vigilon_api.main:app", "--host", "0.0.0.0", "--port", "8000", "--ws-max-size", "2097152", "--no-proxy-headers"]
+CMD ["/app/serve.sh"]

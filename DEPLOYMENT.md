@@ -41,9 +41,9 @@ and persistent evidence requires separately provisioned resources. Test all
 required checkpoints and actual inference within these limits before promoting
 the trial.
 
-The existing monitor upload proxy is subject to Vercel's request body limit.
-The live WebSocket connects directly to the API and requires the browser's
-authorized session. The cloud deployment requires an authenticated upload and
-WebSocket design that works across the Vercel and Render domains, or a shared
-origin. Verify these paths with real media before declaring the deployment
-complete.
+Set `NEXT_PUBLIC_MONITOR_API_URL` to the API HTTPS origin and
+`NEXT_PUBLIC_MONITOR_WS_URL` to the API's WSS `/api/v1/monitor/live` URL before
+building the frontend. These endpoints use single-use, 60-second tickets
+issued through the authenticated same-origin frontend. Media uploads go
+directly to the API, avoiding Vercel's function payload limit. The API
+validates the frontend origin and rechecks the user's session and permissions.

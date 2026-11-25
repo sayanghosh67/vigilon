@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { authRequest } from "@/lib/auth";
+import { openMonitorSocket } from "@/lib/monitor";
 
 type Detection = {
   label: string;
@@ -79,13 +80,18 @@ export default function LiveMonitor() {
     if (camera) {
       stop("Connecting to registered camera…");
       setTimeline([]);
+      const token = generation.current;
       try {
         const url = socketUrl();
         url.pathname = url.pathname.replace(
           /\/live$/,
           `/cameras/${camera}/live`,
         );
-        const connection = new WebSocket(url);
+        const connection = await openMonitorSocket(url);
+        if (generation.current !== token) {
+          connection.close();
+          return;
+        }
         socket.current = connection;
         connection.onmessage = ({ data }) => {
           const result = JSON.parse(data) as Frame;
@@ -142,7 +148,11 @@ export default function LiveMonitor() {
       await video.current.play();
       stream.getVideoTracks()[0].onended = () => stop("Camera disconnected.");
       const url = socketUrl();
-      const connection = new WebSocket(url);
+      const connection = await openMonitorSocket(url);
+      if (generation.current !== token) {
+        connection.close();
+        return;
+      }
       socket.current = connection;
       const canvas = document.createElement("canvas");
       const context = canvas.getContext("2d");

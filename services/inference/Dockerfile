@@ -10,7 +10,8 @@ COPY services/inference/vigilon_inference /app/services/inference/vigilon_infere
 COPY ml/registry/pretrained.json /app/ml/registry/pretrained.json
 ARG FETCH_PRETRAINED=0
 RUN if [ "$FETCH_PRETRAINED" = "1" ]; then python -m vigilon_inference.registry; fi
+COPY --chmod=755 services/inference/docker/serve.sh /app/serve.sh
 RUN useradd --no-create-home --uid 10002 vigilon-inference
 USER vigilon-inference
 EXPOSE 8010
-CMD ["python", "-m", "uvicorn", "vigilon_inference.api:app", "--host", "0.0.0.0", "--port", "8010", "--ws-max-size", "2097152", "--no-proxy-headers"]
+CMD ["/app/serve.sh"]

@@ -3,22 +3,44 @@
 import hashlib
 import os
 from asyncio import timeout
+from secrets import token_urlsafe
+from typing import Annotated, Literal
 from urllib.parse import urlencode, urlsplit, urlunsplit
 from uuid import UUID
 
 import httpx
-from fastapi import APIRouter, HTTPException, Request, WebSocket, WebSocketDisconnect
+from fastapi import (
+    APIRouter,
+    Depends,
+    HTTPException,
+    Request,
+    Response,
+    WebSocket,
+    WebSocketDisconnect,
+)
 from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import StreamingResponse
+from redis.exceptions import RedisError
 from sqlalchemy.orm import Session
 from starlette.background import BackgroundTask
 from websockets.asyncio.client import connect
 from websockets.exceptions import WebSocketException
 
 from .cameras import get_camera
-from .db import database_url, engine
+from .db import DEFAULT_REDIS_URL, database_url, engine
 from .incidents import persist_observations
-from .security import DB, Auth, cookie_name, require, same_origin, session_principal
+from .security import (
+    DB,
+    Auth,
+    Principal,
+    cookie_name,
+    current_user,
+    digest,
+    redis_client,
+    require,
+    same_origin,
+    session_principal,
+)
 
 router = APIRouter(prefix="/monitor", tags=["monitoring"])
 MODES = {"image": 20 * 1024 * 1024, "video": 100 * 1024 * 1024}
@@ -33,11 +55,65 @@ def inference_headers():
     return {"Authorization": f"Bearer {token}"} if token else {}
 
 
+def ticket_store():
+    return redis_client(os.getenv("REDIS_URL", DEFAULT_REDIS_URL))
+
+
+@router.post("/ticket/{purpose}")
+def issue_ticket(
+    purpose: Literal["image", "video", "live"],
+    principal: Auth,
+    db: DB,
+):
+    require(db, principal, "camera.read")
+    if principal.user.role not in {"admin", "manager", "operator"}:
+        raise HTTPException(403, "Monitoring access denied")
+    ticket = token_urlsafe(32)
+    try:
+        ticket_store().set(f"vigilon:monitor:{purpose}:{digest(ticket)}", principal.token, ex=60)
+    except RedisError as exc:
+        raise HTTPException(503, "Monitoring authorization unavailable") from exc
+    return {"ticket": ticket}
+
+
+def redeem_ticket(ticket, purpose):
+    if len(ticket) != 43 or not ticket.isascii():
+        raise HTTPException(401, "Invalid monitoring ticket")
+    try:
+        raw = ticket_store().getdel(f"vigilon:monitor:{purpose}:{digest(ticket)}")
+    except RedisError as exc:
+        raise HTTPException(503, "Monitoring authorization unavailable") from exc
+    if raw is None:
+        raise HTTPException(401, "Invalid or expired monitoring ticket")
+    return raw.decode()
+
+
+def media_principal(mode: str, request: Request, response: Response, db: DB):
+    auth = request.headers.get("authorization")
+    if auth is None:
+        return current_user(request, response, db)
+    same_origin(request)
+    scheme, _, ticket = auth.partition(" ")
+    if scheme.lower() != "bearer" or mode not in MODES:
+        raise HTTPException(401, "Invalid monitoring authorization")
+    return session_principal(redeem_ticket(ticket, mode), db)
+
+
+def socket_credentials(socket):
+    same_origin(socket)
+    protocols = socket.scope.get("subprotocols", [])
+    if protocols:
+        if len(protocols) != 2 or protocols[0] != "vigilon-monitor":
+            raise HTTPException(401, "Invalid monitoring authorization")
+        return redeem_ticket(protocols[1], "live"), protocols[0]
+    return socket.cookies.get(cookie_name(), ""), None
+
+
 @router.post("/{mode}")
 async def media(
     mode: str,
     request: Request,
-    principal: Auth,
+    principal: Annotated[Principal, Depends(media_principal)],
     db: DB,
     camera_id: UUID | None = None,
     annotated: bool = False,
@@ -129,9 +205,8 @@ def authorize_socket(raw):
 
 @router.websocket("/live")
 async def live(socket: WebSocket):
-    raw = socket.cookies.get(cookie_name(), "")
     try:
-        same_origin(socket)
+        raw, protocol = await run_in_threadpool(socket_credentials, socket)
         await run_in_threadpool(authorize_socket, raw)
     except HTTPException:
         await socket.close(code=1008)
@@ -140,7 +215,7 @@ async def live(socket: WebSocket):
     scheme = "wss" if parsed.scheme == "https" else "ws"
     query = urlencode({"options": socket.query_params.get("options", "{}")})
     remote = urlunsplit((scheme, parsed.netloc, parsed.path + "/v1/live", query, ""))
-    await socket.accept()
+    await socket.accept(subprotocol=protocol)
     try:
         async with (
             timeout(900),
@@ -183,9 +258,8 @@ def camera_snapshot(raw, camera_id):
 
 @router.websocket("/cameras/{camera_id}/live")
 async def registered_live(socket: WebSocket, camera_id: UUID):
-    raw = socket.cookies.get(cookie_name(), "")
     try:
-        same_origin(socket)
+        raw, protocol = await run_in_threadpool(socket_credentials, socket)
         property_id, reference = await run_in_threadpool(camera_snapshot, raw, camera_id)
     except HTTPException:
         await socket.close(code=1008)
@@ -206,7 +280,7 @@ async def registered_live(socket: WebSocket, camera_id: UUID):
             "",
         )
     )
-    await socket.accept()
+    await socket.accept(subprotocol=protocol)
     try:
         async with (
             timeout(900),
