@@ -46,6 +46,8 @@ services:
     environment:
       <<: *database-env
       REDIS_URL: redis://redis:6379/0
+      INFERENCE_BASE_URL: http://inference:8010
+      VIGILON_INFERENCE_TOKEN: ${VIGILON_INFERENCE_TOKEN:-}
       VIGILON_ENV: ${VIGILON_ENV:-production}
       WEB_ORIGINS: ${WEB_ORIGINS:-http://localhost:3000,http://127.0.0.1:3000}
     ports:

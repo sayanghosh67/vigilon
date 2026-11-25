@@ -95,9 +95,7 @@ class Principal:
     token: str
 
 
-def current_user(request: Request, response: Response, db: DB) -> Principal:
-    response.headers["Cache-Control"] = "no-store"
-    raw = request.cookies.get(cookie_name(), "")
+def session_principal(raw: str, db: Session) -> Principal:
     if not raw or len(raw) > 128:
         raise HTTPException(401, "Sign in required")
     row = db.execute(
@@ -111,13 +109,20 @@ def current_user(request: Request, response: Response, db: DB) -> Principal:
     ).first()
     if row is None:
         raise HTTPException(401, "Sign in required")
+    return Principal(row[0], row[1], raw)
+
+
+def current_user(request: Request, response: Response, db: DB) -> Principal:
+    response.headers["Cache-Control"] = "no-store"
+    raw = request.cookies.get(cookie_name(), "")
+    principal = session_principal(raw, db)
     if request.method not in {"GET", "HEAD", "OPTIONS"}:
         same_origin(request)
         supplied = request.headers.get("x-csrf-token", "")
         if not supplied.isascii() or not hmac.compare_digest(supplied, csrf_token(raw)):
             raise HTTPException(403, "CSRF token is invalid")
-        rate_limit(f"mutation:{row[0].id}", 60)
-    return Principal(row[0], row[1], raw)
+        rate_limit(f"mutation:{principal.user.id}", 60)
+    return principal
 
 
 Auth = Annotated[Principal, Depends(current_user)]

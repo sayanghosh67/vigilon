@@ -47,3 +47,9 @@ Dataset preparation and audit tooling are in place. Optional custom training rem
 
 - Preserved all three verified third-party models and camera-local ByteTrack. Added opt-in stopping candidates for vehicles observed moving before a sustained stop. Observations use normalized frame displacement and require review.
 - Verified real fire image inference and real recorded video with annotated MP4 output. Exercised the stopping rule with deterministic movement, a stationary baseline, and no claim of calibrated speed.
+
+## Phase 6 · Monitoring transport
+
+- Authenticated binary WebSocket feeds the private inference service. The browser Live Monitor requests webcam permission and overlays returned detections. The upload page streams authenticated image and video uploads and returns annotated JPEG or H.264 MP4.
+- Verified a real JPEG over the protected WebSocket and authorized uploads end to end, including CSRF, unauthenticated denial, and a recorded video encoded as H.264.
+- Physical webcam capture, registered CCTV networking, automatic camera reconnection, and pre/post-roll evidence capture remain unverified or unfinished.

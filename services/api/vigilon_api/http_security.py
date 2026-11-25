@@ -12,6 +12,7 @@ class LimitApiBody:
         if (
             scope["type"] != "http"
             or not scope["path"].startswith("/api/v1/")
+            or scope["path"] in {"/api/v1/monitor/image", "/api/v1/monitor/video"}
             or scope["method"] not in {"POST", "PUT", "PATCH", "DELETE"}
         ):
             await self.app(scope, receive, send)

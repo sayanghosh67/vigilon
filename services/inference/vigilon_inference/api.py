@@ -4,20 +4,22 @@ import os
 import tempfile
 from asyncio import timeout
 from contextlib import asynccontextmanager
+from io import BytesIO
 from ipaddress import ip_address
 from pathlib import Path
 from threading import BoundedSemaphore
+from time import monotonic
 
 import cv2
-from fastapi import FastAPI, HTTPException, Query, Request
+from fastapi import FastAPI, HTTPException, Query, Request, WebSocket, WebSocketDisconnect
 from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import FileResponse, JSONResponse
 from pydantic import ValidationError
 from starlette.background import BackgroundTask
 
 from .engine import Engine
-from .media import inspect_image, inspect_video, video_suffix
-from .stream import Options, annotate
+from .media import inspect_image, inspect_video, load_image, video_suffix
+from .stream import Options, Stream, annotate
 
 CAPACITY = BoundedSemaphore(1)
 
@@ -207,3 +209,43 @@ async def video(
         finally:
             if not keep:
                 directory.cleanup()
+
+
+@app.websocket("/v1/live")
+async def live_frames(socket: WebSocket):
+    try:
+        require_token(socket)
+        config = options_from(socket.query_params.get("options", "{}"))
+    except HTTPException:
+        await socket.close(code=1008)
+        return
+    engine = socket.app.state.engine
+    if not engine.ready or not CAPACITY.acquire(blocking=False):
+        await socket.close(code=1013)
+        return
+    try:
+        await socket.accept()
+        stream = Stream(engine, config)
+        started = monotonic()
+        last = float("-inf")
+        async with timeout(900):
+            while True:
+                async with timeout(20):
+                    content = await socket.receive_bytes()
+                now = monotonic()
+                if len(content) > 2 * 1024 * 1024:
+                    await socket.close(code=1009)
+                    return
+                if now - last < 0.9 / config.fps:
+                    await socket.send_json({"status": "rate_limited"})
+                    continue
+                last = now
+                frame = await run_in_threadpool(load_image, BytesIO(content))
+                row = await run_in_threadpool(stream.process, frame, now - started)
+                await socket.send_json(row)
+    except (WebSocketDisconnect, TimeoutError):
+        pass
+    except ValueError:
+        await socket.close(code=1003)
+    finally:
+        CAPACITY.release()

@@ -1,9 +1,13 @@
+import subprocess
 import warnings
 from collections import Counter
 from dataclasses import asdict
+from pathlib import Path
 from statistics import median
+from tempfile import TemporaryDirectory
 
 import cv2
+import imageio_ffmpeg
 import numpy as np
 from PIL import Image, ImageOps
 
@@ -58,6 +62,36 @@ def video_suffix(header):
 
 
 def inspect_video(engine, path, options, duration=30, output=None):
+    if output is None:
+        return analyze_video(engine, path, options, duration)
+    with TemporaryDirectory(prefix="vigilon-encode-") as directory:
+        intermediate = Path(directory) / "frames.mp4"
+        result = analyze_video(engine, path, options, duration, intermediate)
+        subprocess.run(
+            [
+                imageio_ffmpeg.get_ffmpeg_exe(),
+                "-nostdin",
+                "-loglevel",
+                "error",
+                "-y",
+                "-i",
+                str(intermediate),
+                "-c:v",
+                "libx264",
+                "-pix_fmt",
+                "yuv420p",
+                "-movflags",
+                "+faststart",
+                str(output),
+            ],
+            check=True,
+            timeout=180,
+            capture_output=True,
+        )
+        return result
+
+
+def analyze_video(engine, path, options, duration, output=None):
     capture = cv2.VideoCapture(str(path))
     writer = None
     try:

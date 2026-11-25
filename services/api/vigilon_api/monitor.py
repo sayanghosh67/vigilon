@@ -1,0 +1,130 @@
+"""Authenticated transport to the private inference service."""
+
+import os
+from asyncio import timeout
+from urllib.parse import urlencode, urlsplit, urlunsplit
+
+import httpx
+from fastapi import APIRouter, HTTPException, Request, WebSocket, WebSocketDisconnect
+from fastapi.concurrency import run_in_threadpool
+from fastapi.responses import StreamingResponse
+from sqlalchemy.orm import Session
+from starlette.background import BackgroundTask
+from websockets.asyncio.client import connect
+from websockets.exceptions import WebSocketException
+
+from .db import database_url, engine
+from .security import DB, Auth, cookie_name, require, same_origin, session_principal
+
+router = APIRouter(prefix="/monitor", tags=["monitoring"])
+MODES = {"image": 20 * 1024 * 1024, "video": 100 * 1024 * 1024}
+
+
+def inference_origin():
+    return os.getenv("INFERENCE_BASE_URL", "http://127.0.0.1:8010").rstrip("/")
+
+
+def inference_headers():
+    token = os.getenv("VIGILON_INFERENCE_TOKEN")
+    return {"Authorization": f"Bearer {token}"} if token else {}
+
+
+@router.post("/{mode}")
+async def media(mode: str, request: Request, principal: Auth, db: DB):
+    require(db, principal, "camera.write" if principal.user.role == "manager" else "camera.read")
+    if principal.user.role not in {"admin", "manager", "operator"} or mode not in MODES:
+        raise HTTPException(403, "Monitoring access denied")
+
+    async def body():
+        size = 0
+        async for chunk in request.stream():
+            size += len(chunk)
+            if size > MODES[mode]:
+                raise HTTPException(413, "Media upload too large")
+            yield chunk
+
+    client = httpx.AsyncClient(timeout=httpx.Timeout(600, connect=5), trust_env=False)
+    headers = inference_headers() | {"Content-Type": "application/octet-stream"}
+    try:
+        upstream = await client.send(
+            client.build_request(
+                "POST",
+                f"{inference_origin()}/v1/{mode}",
+                params=request.query_params,
+                headers=headers,
+                content=body(),
+            ),
+            stream=True,
+        )
+    except HTTPException:
+        await client.aclose()
+        raise
+    except httpx.HTTPError as exc:
+        await client.aclose()
+        raise HTTPException(503, "Inference service unavailable") from exc
+
+    async def cleanup():
+        await upstream.aclose()
+        await client.aclose()
+
+    result_headers = {"Cache-Control": "no-store"}
+    for key in ("content-type", "content-disposition", "retry-after"):
+        if key in upstream.headers:
+            result_headers[key] = upstream.headers[key]
+    return StreamingResponse(
+        upstream.aiter_bytes(),
+        status_code=upstream.status_code,
+        headers=result_headers,
+        background=BackgroundTask(cleanup),
+    )
+
+
+def authorize_socket(raw):
+    with Session(engine(database_url())) as db:
+        principal = session_principal(raw, db)
+        require(db, principal, "camera.read")
+        if principal.user.role not in {"admin", "manager", "operator"}:
+            raise HTTPException(403, "Monitoring access denied")
+
+
+@router.websocket("/live")
+async def live(socket: WebSocket):
+    raw = socket.cookies.get(cookie_name(), "")
+    try:
+        same_origin(socket)
+        await run_in_threadpool(authorize_socket, raw)
+    except HTTPException:
+        await socket.close(code=1008)
+        return
+    parsed = urlsplit(inference_origin())
+    scheme = "wss" if parsed.scheme == "https" else "ws"
+    query = urlencode({"options": socket.query_params.get("options", "{}")})
+    remote = urlunsplit((scheme, parsed.netloc, parsed.path + "/v1/live", query, ""))
+    await socket.accept()
+    try:
+        async with (
+            timeout(900),
+            connect(
+                remote,
+                additional_headers=inference_headers(),
+                open_timeout=5,
+                max_size=2 * 1024 * 1024,
+                proxy=None,
+            ) as upstream,
+        ):
+            while True:
+                async with timeout(20):
+                    frame = await socket.receive_bytes()
+                await run_in_threadpool(authorize_socket, raw)
+                if len(frame) > 2 * 1024 * 1024:
+                    await socket.close(code=1009)
+                    return
+                await upstream.send(frame)
+                result = await upstream.recv()
+                await socket.send_text(result)
+    except WebSocketDisconnect:
+        pass
+    except HTTPException:
+        await socket.close(code=1008)
+    except (WebSocketException, OSError, TimeoutError):
+        await socket.close(code=1013)
