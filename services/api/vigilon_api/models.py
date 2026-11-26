@@ -8,6 +8,7 @@ from sqlalchemy import (
     ForeignKey,
     ForeignKeyConstraint,
     Index,
+    LargeBinary,
     String,
     UniqueConstraint,
     func,
@@ -259,6 +260,30 @@ class Notification(Record, Base):
     incident_id: Mapped[UUID] = mapped_column(ForeignKey("incidents.id"), index=True)
     user_id: Mapped[UUID] = mapped_column(ForeignKey("users.id"), index=True)
     read_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class EvidenceBlob(Base):
+    __tablename__ = "evidence_blobs"
+    sha256: Mapped[str] = mapped_column(String(64), primary_key=True)
+    payload: Mapped[bytes] = mapped_column(LargeBinary)
+    size_bytes: Mapped[int]
+    __table_args__ = (
+        CheckConstraint("sha256 ~ '^[a-f0-9]{64}$'", name="ck_evidence_blobs_sha"),
+        CheckConstraint(
+            "size_bytes BETWEEN 1 AND 16777216 AND size_bytes = octet_length(payload)",
+            name="ck_evidence_blobs_size",
+        ),
+    )
+
+
+class CandidateEvidence(Base):
+    __tablename__ = "candidate_evidence"
+    candidate_id: Mapped[UUID] = mapped_column(
+        ForeignKey("incident_candidates.id", ondelete="CASCADE"), primary_key=True
+    )
+    sha256: Mapped[str] = mapped_column(ForeignKey("evidence_blobs.sha256"), index=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    __table_args__ = (Index("ix_candidate_evidence_created_at", "created_at", "candidate_id"),)
 
 
 class Evidence(Record, Base):

@@ -1,5 +1,5 @@
 export async function authRequest<T>(
-  action: "login" | "register" | "me" | "logout" | "profile",
+  action: "login" | "register" | "me" | "logout" | "profile" | "residence",
   body?: Record<string, string | null>,
   csrfToken?: string,
 ): Promise<T> {

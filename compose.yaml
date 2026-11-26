@@ -68,6 +68,16 @@ services:
       interval: 5s
       timeout: 6s
       retries: 12
+  evidence-worker:
+    profiles: ["evidence-retention"]
+    build: *api-build
+    environment:
+      <<: *database-env
+      VIGILON_EVIDENCE_RETENTION_DAYS: ${VIGILON_EVIDENCE_RETENTION_DAYS:-}
+    command: ["python", "-m", "vigilon_api.evidence_worker"]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
   web:
     build:
       context: .

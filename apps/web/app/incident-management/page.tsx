@@ -9,6 +9,7 @@ export type Candidate = {
   address: string;
   location: string;
   frame_offset: number;
+  has_evidence: boolean;
   confidence: number | null;
   decision: string | null;
   incident_id: string | null;
@@ -38,6 +39,14 @@ export default async function IncidentManagement() {
               : `Score ${row.confidence.toFixed(3)}`}{" "}
             · {row.status ?? row.decision ?? "Pending review"}
           </p>
+          {row.has_evidence && (
+            <a
+              className="mt-2 inline-block text-[#36D6E7] underline"
+              href={`/api/evidence/${row.id}`}
+            >
+              Download retained source clip
+            </a>
+          )}
           {(!row.decision || row.decision === "inconclusive") && (
             <Action
               path={`incidents/candidates/${row.id}/review`}

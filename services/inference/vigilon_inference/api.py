@@ -28,14 +28,17 @@ CAMERA_CAPACITY = BoundedSemaphore(2)
 
 @asynccontextmanager
 async def lifespan(app):
-    if os.getenv("VIGILON_LOW_MEMORY") == "1":
+    low_memory = os.getenv("VIGILON_LOW_MEMORY") == "1"
+    if low_memory:
         import torch
 
         torch.set_num_threads(1)
         torch.backends.mkldnn.enabled = False
         cv2.setNumThreads(1)
     app.state.engine = Engine(
-        os.getenv("VIGILON_DEVICE", "auto"), accident=os.getenv("VIGILON_ACCIDENT", "1") != "0"
+        os.getenv("VIGILON_DEVICE", "auto"),
+        accident=os.getenv("VIGILON_ACCIDENT", "1") != "0",
+        defer_road=low_memory and os.getenv("VIGILON_EAGER_ROAD") != "1",
     )
     yield
 
@@ -199,7 +202,13 @@ async def video(
             output = folder / "annotated.mp4" if annotated else None
             try:
                 payload = await run_in_threadpool(
-                    inspect_video, engine, media, config, seconds, output
+                    inspect_video,
+                    engine,
+                    media,
+                    config,
+                    seconds,
+                    output,
+                    collect_frames=not annotated,
                 )
             except ValueError as exc:
                 raise HTTPException(415, str(exc)) from exc

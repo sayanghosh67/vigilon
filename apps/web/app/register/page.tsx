@@ -8,40 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { authRequest } from "@/lib/auth";
-
-const inputClass =
-  "mt-1.5 w-full rounded-xl border border-white/12 bg-[#080A0F] px-3.5 py-2.5 text-sm text-[#F5F5F7] focus:border-[#36D6E7] focus:outline-none";
-
-function Field({
-  name,
-  label,
-  type = "text",
-  minLength,
-  maxLength = 100,
-  autoComplete,
-}: {
-  name: string;
-  label: string;
-  type?: string;
-  minLength?: number;
-  maxLength?: number;
-  autoComplete?: string;
-}) {
-  return (
-    <label className="block text-xs font-medium text-[#F5F5F7]/80">
-      {label}
-      <input
-        name={name}
-        type={type}
-        minLength={minLength}
-        maxLength={maxLength}
-        autoComplete={autoComplete}
-        required
-        className={inputClass}
-      />
-    </label>
-  );
-}
+import { RegistrationField } from "@/components/auth/RegistrationField";
 
 const subscribe = () => () => {};
 
@@ -96,8 +63,12 @@ export default function RegisterPage() {
             className="mt-5 space-y-4"
           >
             <div className="grid gap-4 sm:grid-cols-2">
-              <Field name="full_name" label="Full name" autoComplete="name" />
-              <Field
+              <RegistrationField
+                name="full_name"
+                label="Full name"
+                autoComplete="name"
+              />
+              <RegistrationField
                 name="email"
                 label="Email address"
                 type="email"
@@ -105,7 +76,7 @@ export default function RegisterPage() {
                 autoComplete="email"
               />
             </div>
-            <Field
+            <RegistrationField
               name="password"
               label="Password (at least 12 characters)"
               type="password"
@@ -134,6 +105,15 @@ export default function RegisterPage() {
               </Link>
             </p>
           </form>
+          <p className="mt-4 text-center text-xs text-[#F5F5F7]/60">
+            Requesting authority access?{" "}
+            <Link
+              href="/register/authority"
+              className="text-[#36D6E7] hover:underline"
+            >
+              Apply for authority access
+            </Link>
+          </p>
         </div>
       </main>
       <Footer />

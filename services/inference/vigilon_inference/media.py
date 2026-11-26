@@ -66,12 +66,15 @@ def video_suffix(header):
     raise ValueError("Expected MP4, MOV, WebM, MKV, AVI or Ogg video")
 
 
-def inspect_video(engine, path, options, duration=30, output=None):
+def inspect_video(engine, path, options, duration=30, output=None, *, collect_frames=True):
     if output is None:
-        return analyze_video(engine, path, options, duration)
+        return analyze_video(engine, path, options, duration, collect_frames=collect_frames)
     with TemporaryDirectory(prefix="vigilon-encode-") as directory:
         intermediate = Path(directory) / "frames.mp4"
-        result = analyze_video(engine, path, options, duration, intermediate)
+        result = analyze_video(
+            engine, path, options, duration, intermediate, collect_frames=collect_frames
+        )
+        thread_limit = ["-threads", "1"] if os.getenv("VIGILON_LOW_MEMORY") == "1" else []
         subprocess.run(
             [
                 imageio_ffmpeg.get_ffmpeg_exe(),
@@ -79,8 +82,10 @@ def inspect_video(engine, path, options, duration=30, output=None):
                 "-loglevel",
                 "error",
                 "-y",
+                *thread_limit,
                 "-i",
                 str(intermediate),
+                *thread_limit,
                 "-c:v",
                 "libx264",
                 "-pix_fmt",
@@ -96,8 +101,11 @@ def inspect_video(engine, path, options, duration=30, output=None):
         return result
 
 
-def analyze_video(engine, path, options, duration, output=None):
-    capture = cv2.VideoCapture(str(path))
+def analyze_video(engine, path, options, duration, output=None, *, collect_frames=True):
+    if os.getenv("VIGILON_LOW_MEMORY") == "1":
+        capture = cv2.VideoCapture(str(path), cv2.CAP_FFMPEG, [cv2.CAP_PROP_N_THREADS, 1])
+    else:
+        capture = cv2.VideoCapture(str(path))
     writer = None
     try:
         source_fps = capture.get(cv2.CAP_PROP_FPS)
@@ -110,6 +118,8 @@ def analyze_video(engine, path, options, duration, output=None):
         stream = Stream(engine, options, source_fps)
         target_fps = min(source_fps, options.fps)
         rows = []
+        latencies = []
+        events = Counter()
         frame_number = 0
         while frame_number / source_fps < duration:
             ok, frame = capture.read()
@@ -117,10 +127,13 @@ def analyze_video(engine, path, options, duration, output=None):
                 break
             timestamp = frame_number / source_fps
             frame_number += 1
-            if timestamp + 1e-8 < len(rows) / target_fps:
+            if timestamp + 1e-8 < len(latencies) / target_fps:
                 continue
             row = stream.process(frame, timestamp)
-            rows.append(row)
+            latencies.append(row["latency_ms"])
+            events.update(event["type"] for event in row["events"])
+            if collect_frames:
+                rows.append(row)
             if output is not None:
                 if writer is None:
                     writer = cv2.VideoWriter(
@@ -132,15 +145,15 @@ def analyze_video(engine, path, options, duration, output=None):
                     if not writer.isOpened():
                         raise RuntimeError("MP4 encoder unavailable")
                 writer.write(annotate(frame, row, options.zones))
-        if not rows:
+        if not latencies:
             raise ValueError("Video contained no readable frames")
         return {
             "source_fps": source_fps,
             "requested_analysis_fps": options.fps,
-            "frames_processed": len(rows),
+            "frames_processed": len(latencies),
             "duration_limit_seconds": duration,
-            "median_latency_ms": median(row["latency_ms"] for row in rows),
-            "event_counts": dict(Counter(event["type"] for row in rows for event in row["events"])),
+            "median_latency_ms": median(latencies),
+            "event_counts": dict(events),
             "frames": rows,
         }
     finally:

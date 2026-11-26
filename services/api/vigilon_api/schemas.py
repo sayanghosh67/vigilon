@@ -47,18 +47,29 @@ class Registration(Signup):
     phone: Phone
 
 
-class HouseRegistration(Registration):
+class HouseResidence(Input):
     kind: Literal["house"]
     property_identifier: Identifier
     address: Address
 
 
-class ApartmentRegistration(Registration):
+class ApartmentResidence(Input):
     kind: Literal["apartment"]
     building_name: Name
     address: Address
     floor: Label
     flat_number: Label
+
+
+ResidenceRequest = Annotated[HouseResidence | ApartmentResidence, Field(discriminator="kind")]
+
+
+class HouseRegistration(Registration, HouseResidence):
+    pass
+
+
+class ApartmentRegistration(Registration, ApartmentResidence):
+    pass
 
 
 class AuthorityRegistration(Registration):
@@ -99,6 +110,10 @@ class Review(Input):
 
 class Grant(Input):
     role: Literal["manager", "operator"]
+
+
+class GrantByEmail(Grant):
+    email: EmailStr = Field(max_length=254)
 
 
 class Stream(Input):

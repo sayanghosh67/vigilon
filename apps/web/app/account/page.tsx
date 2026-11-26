@@ -4,17 +4,8 @@ import { type FormEvent, useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { authRequest } from "@/lib/auth";
+import { type Account, ResidenceForm } from "./residence-form";
 import { Button } from "@/components/ui/button";
-
-type Account = {
-  full_name: string;
-  email: string;
-  phone: string | null;
-  role: string;
-  authority_status: string | null;
-  memberships: { property_id: string; status: string }[];
-  csrf_token: string;
-};
 
 const roleNames: Record<string, string> = {
   applicant: "Authority applicant",
@@ -132,6 +123,13 @@ export default function AccountPage() {
             </Button>
             {status && <p role="status">{status}</p>}
           </form>
+          {account.role === "resident" && (
+            <ResidenceForm
+              csrf={account.csrf_token}
+              matchingPending={account.residence_matching_pending}
+              onSaved={setAccount}
+            />
+          )}
           <Button variant="cyan" disabled={pending} onClick={logout}>
             Sign out
           </Button>

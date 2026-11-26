@@ -156,7 +156,7 @@ class FixedONNX:
 
 
 class Engine:
-    def __init__(self, device="auto", accident=True):
+    def __init__(self, device="auto", accident=True, defer_road=False):
         self.selection = device
         self.device = device_for(device)
         self.lock = RLock()
@@ -172,7 +172,9 @@ class Engine:
                 continue
             try:
                 ensure_verified(path, spec)
-                if key == "yolo11n-coco":
+                if key == "road-anomaly" and defer_road:
+                    self.status[key] = (spec, "on_demand")
+                elif key == "yolo11n-coco":
                     self.coco = Coco(path, spec)
                 else:
                     self.fixed[key] = FixedONNX(path, spec, cuda=self.device == "cuda")
@@ -182,6 +184,20 @@ class Engine:
             except Exception:
                 self.status[key] = (spec, "Runtime could not initialize this asset")
                 LOG.exception("Model could not initialize: %s", key)
+
+    def _load_deferred_road(self):
+        """Initialize the optional model from the inference worker on first use."""
+        spec, status = self.status["road-anomaly"]
+        if status != "on_demand":
+            return
+        try:
+            checkpoint = WEIGHTS / spec["filename"]
+            ensure_verified(checkpoint, spec)
+            self.fixed["road-anomaly"] = FixedONNX(checkpoint, spec, cuda=self.device == "cuda")
+            self.status["road-anomaly"] = (spec, None)
+        except Exception:
+            self.status["road-anomaly"] = (spec, "unavailable")
+            LOG.exception("Could not initialize deferred road model")
 
     @property
     def ready(self):
@@ -203,7 +219,7 @@ class Engine:
                     "device": device,
                     "status": "loaded"
                     if active
-                    else ("disabled" if error == "disabled" else "unavailable"),
+                    else (error if error in {"disabled", "on_demand"} else "unavailable"),
                 }
             )
         return rows
@@ -214,6 +230,8 @@ class Engine:
         start = perf_counter()
         timing = {}
         with self.lock:
+            if road_context:
+                self._load_deferred_road()
             tick = perf_counter()
             try:
                 result = self.coco.predict(frame, size, threshold, self.device)

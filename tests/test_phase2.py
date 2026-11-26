@@ -488,3 +488,90 @@ def test_profile_update_is_session_scoped_and_csrf_protected():
     assert accepted(owner.request("GET", "/auth/me"), 200)["phone"] == changes["phone"]
     cleared = accepted(owner.request("POST", "/auth/profile", json=changes | {"phone": None}), 200)
     assert cleared["phone"] is None
+
+
+def test_manager_property_listing_and_membership_review_are_grant_scoped(admin):
+    manager, manager_id, property_id, _ = register_house(admin)
+    resident, resident_id, other_id, _ = register_house(admin)
+    assert manager.request("GET", "/properties").status_code == 403
+    accepted(
+        admin.request(
+            "PUT", f"/properties/{property_id}/grants/{manager_id}", json={"role": "manager"}
+        ),
+        200,
+    )
+    assert [row["id"] for row in accepted(manager.request("GET", "/properties"), 200)] == [
+        property_id
+    ]
+    assert manager.request("GET", f"/properties/{other_id}/memberships").status_code == 404
+    assert manager.request("GET", f"/properties/{property_id}/inventory").status_code == 403
+    own_pending = accepted(manager.request("GET", f"/properties/{property_id}/memberships"), 200)
+    own = next(row for row in own_pending if row["user_id"] == manager_id)
+    own_url = f"/properties/{property_id}/memberships/{own['id']}/review"
+    assert manager.request("PUT", own_url, json={"approved": True}).status_code == 403
+    accepted(
+        admin.request(
+            "PUT", f"/properties/{other_id}/grants/{manager_id}", json={"role": "manager"}
+        ),
+        200,
+    )
+    other_pending = accepted(manager.request("GET", f"/properties/{other_id}/memberships"), 200)
+    member = next(row for row in other_pending if row["user_id"] == resident_id)
+    review_url = f"/properties/{other_id}/memberships/{member['id']}/review"
+    assert accepted(manager.request("PUT", review_url, json={"approved": True}), 200) == {
+        "status": "approved"
+    }
+    assert accepted(resident.request("GET", "/auth/me"), 200)["memberships"] == [
+        {"property_id": other_id, "status": "approved"}
+    ]
+
+
+def test_user_directory_requires_admin_and_filters_by_role_and_search(admin):
+    resident, user_id, _, payload = register_house(admin)
+    assert resident.request("GET", "/users").status_code == 403
+    rows = accepted(
+        admin.request("GET", "/users", params={"search": payload["email"], "role": "resident"}),
+        200,
+    )
+    assert len(rows) == 1
+    assert rows[0]["id"] == user_id
+    assert set(rows[0]) == {"id", "email", "full_name", "role", "active"}
+    assert (
+        accepted(
+            admin.request("GET", "/users", params={"search": payload["email"], "role": "admin"}),
+            200,
+        )
+        == []
+    )
+
+
+def test_signed_in_resident_can_request_membership_without_registering_again(admin):
+    property_id, details = create_property(admin)
+    browser = Browser()
+    payload = registration("public")
+    del payload["phone"]
+    accepted(browser.request("POST", "/auth/register", json=payload))
+    browser.csrf = accepted(browser.request("GET", "/auth/me"), 200)["csrf_token"]
+    residence = {
+        "kind": "house",
+        "address": details["address"],
+        "property_identifier": details["identifier"],
+    }
+    assert (
+        browser.request("POST", "/auth/residence", json=residence, csrf="wrong").status_code == 403
+    )
+    assert (
+        browser.request("POST", "/auth/residence", json=residence | {"role": "manager"}).status_code
+        == 422
+    )
+    me = accepted(browser.request("POST", "/auth/residence", json=residence))
+    assert me["memberships"] == [{"property_id": property_id, "status": "pending"}]
+    assert browser.request("POST", "/auth/residence", json=residence).status_code == 409
+    membership = accepted(admin.request("GET", f"/properties/{property_id}/memberships"), 200)[0]
+    review = f"/properties/{property_id}/memberships/{membership['id']}/review"
+    assert (
+        accepted(admin.request("PUT", review, json={"approved": True}), 200)["status"] == "approved"
+    )
+    assert accepted(browser.request("GET", "/auth/me"), 200)["memberships"] == [
+        {"property_id": property_id, "status": "approved"}
+    ]

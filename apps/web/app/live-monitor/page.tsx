@@ -76,7 +76,7 @@ export default function LiveMonitor() {
     return url;
   }
 
-  async function start() {
+  async function start(resumeAttempts = 0) {
     if (camera) {
       stop("Connecting to registered camera…");
       setTimeline([]);
@@ -148,7 +148,9 @@ export default function LiveMonitor() {
       media.current = stream;
       video.current.srcObject = stream;
       await video.current.play();
-      stream.getVideoTracks()[0].onended = () => stop("Camera disconnected.");
+      stream.getVideoTracks()[0].onended = () => {
+        if (generation.current === token) stop("Camera disconnected.");
+      };
       const url = socketUrl();
       const connection = await openMonitorSocket(url, "webcam");
       if (generation.current !== token) {
@@ -182,22 +184,34 @@ export default function LiveMonitor() {
         );
       };
       connection.onopen = () => {
-        setState("Monitoring");
+        if (generation.current !== token) return;
+        setState("Waiting for inference…");
         send();
       };
       connection.onmessage = ({ data }) => {
         const result = JSON.parse(data) as Frame;
+        if (generation.current !== token) return;
         if (result.detections) {
+          setState("Monitoring");
           setFrame(result);
           setTimeline((prior) => [...result.events, ...prior].slice(0, 30));
         }
         timer.current = window.setTimeout(send, 350);
       };
-      connection.onclose = () => {
-        if (socket.current === connection)
-          stop(
-            "Monitoring disconnected. Check your session and inference service.",
-          );
+      connection.onclose = (event) => {
+        if (socket.current !== connection) return;
+        if (event.code === 1013 && resumeAttempts > 0) {
+          stop("Inference is still releasing the paused session. Retrying…");
+          const retryGeneration = generation.current;
+          timer.current = window.setTimeout(() => {
+            if (generation.current === retryGeneration)
+              void start(resumeAttempts - 1);
+          }, 1200);
+          return;
+        }
+        stop(
+          "Monitoring disconnected. Check your session and inference service.",
+        );
       };
       setState("Connecting to inference…");
     } catch (error) {
@@ -231,11 +245,24 @@ export default function LiveMonitor() {
         </select>
         <button
           type="button"
-          onClick={start}
+          onClick={() => void start(state === "Paused" ? 2 : 0)}
           className="rounded-lg bg-[#36D6E7] px-4 py-2 text-[#080A0F]"
         >
-          {camera ? "Start camera" : "Start webcam"}
+          {state === "Paused"
+            ? "Resume monitoring"
+            : camera
+              ? "Start camera"
+              : "Start webcam"}
         </button>
+        {state === "Monitoring" && (
+          <button
+            type="button"
+            onClick={() => stop("Paused")}
+            className="rounded-lg border border-white/20 px-4 py-2"
+          >
+            Pause monitoring
+          </button>
+        )}
         <button
           type="button"
           onClick={() => stop()}

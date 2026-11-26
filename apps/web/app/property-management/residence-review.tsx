@@ -69,6 +69,8 @@ export function ResidenceReview({
     }
   }
 
+  if (!requests && (!propertyId || !members)) return null;
+
   return (
     <section className="mt-6 space-y-4 rounded-xl border border-white/15 p-4">
       {status && <p role="status">{status}</p>}

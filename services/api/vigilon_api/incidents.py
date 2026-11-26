@@ -7,10 +7,12 @@ from pydantic import BaseModel, Field
 from sqlalchemy import select
 
 from .cameras import property_scope
+from .evidence import retain_source_clip, source_clip_response
 from .models import (
     Apartment,
     AuthorityApplication,
     CandidateContext,
+    CandidateEvidence,
     DetectionEvent,
     DispatchRecord,
     Incident,
@@ -37,7 +39,7 @@ TYPES = {
 ROAD = {"road_accident_candidate", "motion_incident_candidate", "vehicle_stopping_candidate"}
 
 
-def persist_observations(db, principal, camera, media_sha256, payload, catalogue):
+def persist_observations(db, principal, camera, media_sha256, payload, catalogue, source=None):
     # Serialize retries of the same camera analysis, including retries across API processes.
     placement = (camera.property_id, camera.floor_id, camera.location, camera.retired_at)
     db.refresh(camera, with_for_update=True)
@@ -46,6 +48,7 @@ def persist_observations(db, principal, camera, media_sha256, payload, catalogue
     property_ = db.get(Property, camera.property_id)
     known_models = {row["id"]: row for row in catalogue if row["available"]}
     added = []
+    evidence_candidates = []
     for event in (event for frame in payload.get("frames", []) for event in frame["events"]):
         label = event["type"]
         if label not in TYPES:
@@ -55,9 +58,11 @@ def persist_observations(db, principal, camera, media_sha256, payload, catalogue
         info = known_models.get(detection.get("model"))
         track = detection.get("track_id")
         key = digest(f"{camera.id}:{media_sha256}:{label}:{offset}:{track}:{event.get('zone')}")
-        if db.scalar(
+        existing = db.scalar(
             select(CandidateContext.candidate_id).where(CandidateContext.dedupe_key == key)
-        ):
+        )
+        if existing is not None:
+            evidence_candidates.append(existing)
             continue
         model_id = None
         if info:
@@ -115,6 +120,9 @@ def persist_observations(db, principal, camera, media_sha256, payload, catalogue
         )
         audit(db, principal.user, "candidate.uploaded_video", candidate.id)
         added.append(str(candidate.id))
+        evidence_candidates.append(candidate.id)
+    if source is not None:
+        retain_source_clip(db, evidence_candidates, media_sha256, source)
     commit(db)
     return added
 
@@ -143,12 +151,16 @@ def candidates(principal: Auth, db: DB, limit: int = Query(50, ge=1, le=100)):
     result = []
     query = (
         scoped_candidates(principal)
+        .add_columns(CandidateEvidence.candidate_id)
+        .outerjoin(
+            CandidateEvidence, CandidateEvidence.candidate_id == CandidateContext.candidate_id
+        )
         .join(IncidentCandidate, IncidentCandidate.id == CandidateContext.candidate_id)
         .join(DetectionEvent, DetectionEvent.id == IncidentCandidate.detection_event_id)
         .order_by(DetectionEvent.detected_at.desc(), CandidateContext.candidate_id)
         .limit(limit)
     )
-    for context in db.scalars(query):
+    for context, evidence_id in db.execute(query):
         item = db.get(IncidentCandidate, context.candidate_id)
         event = db.get(DetectionEvent, item.detection_event_id)
         decision = db.scalar(
@@ -169,12 +181,24 @@ def candidates(principal: Auth, db: DB, limit: int = Query(50, ge=1, le=100)):
                 "address": context.address,
                 "location": context.location,
                 "frame_offset": context.frame_offset,
+                "has_evidence": evidence_id is not None,
                 "decision": decision,
                 "incident_id": incident.id if incident else None,
                 "status": incident.status if incident else None,
             }
         )
     return result
+
+
+@router.get("/incidents/candidates/{candidate_id}/evidence")
+def candidate_evidence(candidate_id: UUID, principal: Auth, db: DB):
+    require(db, principal, "camera.read")
+    context = db.scalar(
+        scoped_candidates(principal).where(CandidateContext.candidate_id == candidate_id)
+    )
+    if context is None:
+        raise HTTPException(404, "Candidate not found")
+    return source_clip_response(db, candidate_id)
 
 
 def recipients(db, context, event):

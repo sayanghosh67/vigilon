@@ -155,8 +155,6 @@ class Stream:
             else None
         )
         self.motion = None
-        if options.motion_fallback and "road-anomaly" not in engine.fixed:
-            self.motion = cv2.createBackgroundSubtractorMOG2(history=100, detectShadows=False)
 
     def motion_candidate(self, frame, timestamp):
         # Background subtraction is for fixed cameras. Large scene changes indicate camera motion.
@@ -223,7 +221,11 @@ class Stream:
                         "human_review_required": True,
                         "detection": payload,
                     }
-        motion_box = self.motion_candidate(frame, timestamp) if self.motion is not None else None
+        motion_box = None
+        if self.options.motion_fallback and "road-anomaly" not in timing:
+            if self.motion is None:
+                self.motion = cv2.createBackgroundSubtractorMOG2(history=100, detectShadows=False)
+            motion_box = self.motion_candidate(frame, timestamp)
         if motion_box is not None:
             current["motion"] = {
                 "type": "motion_incident_candidate",

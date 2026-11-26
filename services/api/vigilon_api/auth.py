@@ -21,6 +21,7 @@ from .schemas import (
     ProfileUpdate,
     PublicRegistration,
     RegistrationRequest,
+    ResidenceRequest,
 )
 from .security import (
     DB,
@@ -187,6 +188,39 @@ def me(principal: Auth, db: DB):
         ],
         "csrf_token": csrf_token(principal.token),
     }
+
+
+@router.post("/residence", status_code=201)
+def request_residence(data: ResidenceRequest, principal: Auth, db: DB):
+    if principal.user.role != "resident":
+        raise HTTPException(403, "Only residents can request property membership")
+    user = db.get(User, principal.user.id, with_for_update=True, populate_existing=True)
+    if user is None or user.role != "resident":
+        raise HTTPException(403, "Only residents can request property membership")
+    if user.residence_request is not None:
+        raise HTTPException(409, "A residence request is already awaiting a match")
+    residence = data.model_dump()
+    property_id, apartment = match_residence(db, residence)
+    if property_id is None:
+        user.residence_request = residence
+    else:
+        existing = db.scalar(
+            select(PropertyMembership.id).where(
+                PropertyMembership.user_id == user.id, PropertyMembership.property_id == property_id
+            )
+        )
+        if existing is not None:
+            raise HTTPException(409, "A membership already exists for this property")
+        db.add(
+            PropertyMembership(
+                user_id=user.id,
+                property_id=property_id,
+                apartment_id=apartment.id if apartment else None,
+            )
+        )
+    audit(db, user, "residence.requested", user.id)
+    commit(db)
+    return me(principal, db)
 
 
 @router.post("/profile")

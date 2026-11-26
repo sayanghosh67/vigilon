@@ -1,7 +1,7 @@
 from uuid import UUID, uuid4
 
 from fastapi import APIRouter, HTTPException, Query
-from sqlalchemy import select
+from sqlalchemy import or_, select
 
 from .auth import match_residence
 from .models import (
@@ -20,6 +20,7 @@ from .schemas import (
     BuildingCreate,
     FloorCreate,
     Grant,
+    GrantByEmail,
     PropertyCreate,
     Review,
     Stream,
@@ -35,6 +36,39 @@ def save(db, principal, record, action):
     audit(db, principal.user, action, record.id)
     commit(db)
     return {"id": record.id}
+
+
+@router.get("/users")
+def list_users(
+    principal: Auth,
+    db: DB,
+    search: str = Query("", max_length=100),
+    role: str | None = Query(None, max_length=32),
+    limit: int = Query(50, ge=1, le=100),
+    offset: int = Query(0, ge=0),
+):
+    require(db, principal, "administration")
+    query = select(User)
+    if search:
+        query = query.where(
+            or_(
+                User.email.icontains(search, autoescape=True),
+                User.full_name.icontains(search, autoescape=True),
+            )
+        )
+    if role:
+        query = query.where(User.role == role)
+    rows = db.scalars(query.order_by(User.email, User.id).offset(offset).limit(limit))
+    return [
+        {
+            "id": user.id,
+            "email": user.email,
+            "full_name": user.full_name,
+            "role": user.role,
+            "active": user.active,
+        }
+        for user in rows
+    ]
 
 
 @router.get("/residence-requests")
@@ -92,8 +126,15 @@ def add_property(data: PropertyCreate, principal: Auth, db: DB):
 def list_properties(
     principal: Auth, db: DB, limit: int = Query(50, ge=1, le=100), offset: int = Query(0, ge=0)
 ):
-    require(db, principal, "administration")
-    rows = db.scalars(select(Property).order_by(Property.identifier).offset(offset).limit(limit))
+    properties = select(Property)
+    if principal.user.role == "manager":
+        require(db, principal, "membership.review")
+        properties = properties.join(PropertyGrant).where(
+            PropertyGrant.user_id == principal.user.id
+        )
+    else:
+        require(db, principal, "administration")
+    rows = db.scalars(properties.order_by(Property.identifier).offset(offset).limit(limit))
     return [
         {
             "id": row.id,
@@ -292,6 +333,40 @@ def review_membership(
     audit(db, principal.user, f"membership.{member.status}", member.id)
     commit(db)
     return {"status": member.status}
+
+
+@router.get("/properties/{property_id}/grants")
+def list_property_grants(
+    property_id: UUID,
+    principal: Auth,
+    db: DB,
+    limit: int = Query(50, ge=1, le=100),
+    offset: int = Query(0, ge=0),
+):
+    require(db, principal, "administration")
+    if db.get(Property, property_id) is None:
+        raise HTTPException(404, "Property not found")
+    users = db.scalars(
+        select(User)
+        .join(PropertyGrant)
+        .where(PropertyGrant.property_id == property_id)
+        .order_by(User.email)
+        .offset(offset)
+        .limit(limit)
+    )
+    return [
+        {"user_id": user.id, "full_name": user.full_name, "email": user.email, "role": user.role}
+        for user in users
+    ]
+
+
+@router.post("/properties/{property_id}/grants")
+def grant_property_by_email(property_id: UUID, data: GrantByEmail, principal: Auth, db: DB):
+    require(db, principal, "administration")
+    user_id = db.scalar(select(User.id).where(User.email == data.email.lower()))
+    if user_id is None:
+        raise HTTPException(404, "User or property not found")
+    return grant_property(property_id, user_id, data, principal, db)
 
 
 @router.put("/properties/{property_id}/grants/{user_id}")

@@ -6,6 +6,7 @@ import {
   type Member,
   type ResidenceRequest,
 } from "./residence-review";
+import { PropertyAccess, type Grant } from "./property-access";
 import { InventoryForms, type Inventory } from "./inventory-forms";
 
 type Property = {
@@ -25,23 +26,31 @@ export default async function PropertyManagement({
   const currentPage = Number.isInteger(requested)
     ? Math.min(10000, Math.max(1, requested))
     : 1;
-  const properties = await backend<Property[]>(
-    `/api/v1/properties?limit=51&offset=${(currentPage - 1) * 50}`,
-  );
-  const selected =
+  const [properties, account] = await Promise.all([
+    backend<Property[]>(
+      `/api/v1/properties?limit=51&offset=${(currentPage - 1) * 50}`,
+    ),
+    backend<{ role: string }>("/api/v1/auth/me"),
+  ]);
+  const administrator = account.data?.role === "admin";
+  const propertyId =
     properties.data &&
     typeof property === "string" &&
     /^[a-f0-9-]{36}$/.test(property)
-      ? await backend<Inventory>(`/api/v1/properties/${property}/inventory`)
+      ? property
       : undefined;
-  const [requests, memberships] = await Promise.all([
-    properties.data
+  const [selected, requests, memberships, grants] = await Promise.all([
+    administrator && propertyId
+      ? backend<Inventory>(`/api/v1/properties/${propertyId}/inventory`)
+      : undefined,
+    administrator && properties.data
       ? backend<ResidenceRequest[]>("/api/v1/residence-requests")
       : undefined,
-    selected?.data
-      ? backend<Member[]>(
-          `/api/v1/properties/${selected.data.property.id}/memberships`,
-        )
+    propertyId
+      ? backend<Member[]>(`/api/v1/properties/${propertyId}/memberships`)
+      : undefined,
+    administrator && propertyId
+      ? backend<Grant[]>(`/api/v1/properties/${propertyId}/grants`)
       : undefined,
   ]);
   return (
@@ -49,13 +58,26 @@ export default async function PropertyManagement({
       {properties.error && <Issue message={properties.error} />}
       {properties.data && (
         <>
-          <InventoryForms key={property} inventory={selected?.data} />
+          {administrator && (
+            <InventoryForms
+              key={`inventory-${propertyId ?? ""}`}
+              inventory={selected?.data}
+            />
+          )}
+          {grants?.error && <Issue message={grants.error} />}
+          {propertyId && grants?.data && (
+            <PropertyAccess
+              key={`grants-${propertyId}`}
+              propertyId={propertyId}
+              grants={grants.data}
+            />
+          )}
           {selected?.error && <Issue message={selected.error} />}
           {requests?.error && <Issue message={requests.error} />}
           {memberships?.error && <Issue message={memberships.error} />}
           <ResidenceReview
-            key={selected?.data?.property.id ?? "no-property"}
-            propertyId={selected?.data?.property.id}
+            key={`review-${propertyId ?? ""}`}
+            propertyId={propertyId}
             requests={requests?.data}
             members={memberships?.data}
           />

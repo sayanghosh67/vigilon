@@ -28,6 +28,7 @@ from websockets.exceptions import WebSocketException
 
 from .cameras import get_camera
 from .db import DEFAULT_REDIS_URL, database_url, engine
+from .evidence import MAX_EVIDENCE_BYTES
 from .incidents import persist_observations
 from .security import (
     DB,
@@ -120,6 +121,7 @@ async def media(
     db: DB,
     camera_id: UUID | None = None,
     annotated: bool = False,
+    retain_evidence: bool = False,
 ):
     require(db, principal, "camera.write" if principal.user.role == "manager" else "camera.read")
     if principal.user.role not in {"admin", "manager", "operator"} or mode not in MODES:
@@ -127,6 +129,9 @@ async def media(
 
     if camera_id is not None and (mode != "video" or annotated):
         raise HTTPException(422, "Camera candidate generation requires video JSON analysis")
+    if retain_evidence and camera_id is None:
+        raise HTTPException(422, "Retained evidence requires a registered camera")
+    source = bytearray() if retain_evidence else None
     camera = get_camera(db, principal, camera_id) if camera_id else None
     media_hash = hashlib.sha256()
     # Release the pooled connection during upload and inference.
@@ -136,6 +141,10 @@ async def media(
         size = 0
         async for chunk in request.stream():
             size += len(chunk)
+            if source is not None:
+                if size > MAX_EVIDENCE_BYTES:
+                    raise HTTPException(413, "Retained video must be at most 16 MiB")
+                source.extend(chunk)
             if size > MODES[mode]:
                 raise HTTPException(413, "Media upload too large")
             media_hash.update(chunk)
@@ -176,7 +185,13 @@ async def media(
             principal = session_principal(principal.token, db)
             get_camera(db, principal, camera.id)
             payload["candidate_ids"] = persist_observations(
-                db, principal, camera, media_hash.hexdigest(), payload, ready.json()["models"]
+                db,
+                principal,
+                camera,
+                media_hash.hexdigest(),
+                payload,
+                ready.json()["models"],
+                source,
             )
         except (httpx.HTTPError, ValueError, KeyError) as exc:
             raise HTTPException(
@@ -227,7 +242,8 @@ async def live(socket: WebSocket):
             connect(
                 remote,
                 additional_headers=inference_headers(),
-                open_timeout=5,
+                open_timeout=20,
+                close_timeout=1,
                 max_size=2 * 1024 * 1024,
                 proxy=None,
             ) as upstream,
@@ -292,7 +308,8 @@ async def registered_live(socket: WebSocket, camera_id: UUID):
             connect(
                 remote,
                 additional_headers=inference_headers(),
-                open_timeout=5,
+                open_timeout=20,
+                close_timeout=1,
                 max_size=2 * 1024 * 1024,
                 proxy=None,
             ) as upstream,

@@ -16,6 +16,7 @@ export default function VideoInvestigation() {
   const [cameras, setCameras] = useState<{ id: string; code: string }[]>([]);
   const [camera, setCamera] = useState("");
   const [road, setRoad] = useState(false);
+  const [retainEvidence, setRetainEvidence] = useState(false);
   const [created, setCreated] = useState<string[]>([]);
   useEffect(() => {
     fetch("/api/workspace/cameras")
@@ -44,7 +45,11 @@ export default function VideoInvestigation() {
       const register = movie && Boolean(camera);
       const query = new URLSearchParams({ annotated: String(!register) });
       if (register) {
+        if (retainEvidence && file.size > 16 * 1024 * 1024) {
+          throw new Error("Retained video must be at most 16 MiB.");
+        }
         query.set("camera_id", camera);
+        if (retainEvidence) query.set("retain_evidence", "true");
         query.set(
           "options",
           JSON.stringify({ road_context: road, stopping_candidates: road }),
@@ -175,6 +180,16 @@ export default function VideoInvestigation() {
                 onChange={(event) => setRoad(event.target.checked)}
               />{" "}
               Analyze road context
+            </label>
+          )}
+          {camera && (
+            <label>
+              <input
+                type="checkbox"
+                checked={retainEvidence}
+                onChange={(event) => setRetainEvidence(event.target.checked)}
+              />{" "}
+              Retain source video for review (up to 16 MiB)
             </label>
           )}
         </div>

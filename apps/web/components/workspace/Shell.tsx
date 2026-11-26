@@ -6,6 +6,8 @@ const links = [
   ["Live Monitor", "/live-monitor"],
   ["Cameras", "/camera-management"],
   ["Properties", "/property-management"],
+  ["User Directory", "/user-management"],
+  ["Authority Applications", "/authority-applications"],
   ["Digital Twin", "/digital-twin"],
 
   ["Investigation", "/video-investigation"],

@@ -18,3 +18,9 @@ Wire administrator authority reviews into an operations workspace. FastAPI alrea
 After that batch, prioritize incident evidence and notification delivery. The evidence metadata table is already present. Add private durable storage and authorized access before adding download and playback controls, then exercise retained evidence after restart. Keep automatic external dispatch disabled until there is explicit authorization and an approved test destination.
 
 The last hosted inference audit measured a single bounded successful inference at 43.565 seconds alongside known 512 MiB OOM events. Compare smaller representative unannotated inputs with current accuracy and memory before claiming a cloud fix. No paid resources are authorized.
+
+## Current handoff
+
+Implemented authority application and review, administrator directory and property grants, manager-scoped membership review, and resident membership requests. Added opt-in candidate evidence download and retention worker, webcam pause/resume, and reduced-memory inference. See the batch evidence before updating hosted statuses.
+
+Continue with authorized evidence playback, evidence retention deployment and verification, a durable investigation job queue, and incident notification delivery tracking. For hosted inference, measure memory on Render before claiming reliability. A local memory reduction alone does not establish fit within 512 MiB. Then verify authenticated production workflows using an approved isolated workspace and permitted media.

@@ -2,10 +2,14 @@ import type { NextRequest } from "next/server";
 
 const id = "[a-f0-9-]{36}";
 const writes = new RegExp(
-  `^(incidents/candidates/${id}/review|incidents/${id}/(manual-escalations|resolve)|notifications/${id}/(read|acknowledge)|properties|residence-requests/${id}/match|properties/${id}/buildings|buildings/${id}/floors|floors/${id}/apartments)$`,
+  `^(incidents/candidates/${id}/review|incidents/${id}/(manual-escalations|resolve)|notifications/${id}/(read|acknowledge)|properties|residence-requests/${id}/match|properties/${id}/(buildings|grants)|buildings/${id}/floors|floors/${id}/apartments)$`,
 );
 
-const reviews = new RegExp(`^properties/${id}/memberships/${id}/review$`);
+const reviews = new RegExp(
+  `^(properties/${id}/memberships/${id}|authority-applications/${id})/review$`,
+);
+
+const grantRevocations = new RegExp(`^properties/${id}/grants/${id}$`);
 
 async function proxy(
   request: NextRequest,
@@ -17,7 +21,9 @@ async function proxy(
       ? path === "cameras"
       : request.method === "PUT"
         ? reviews.test(path)
-        : writes.test(path);
+        : request.method === "DELETE"
+          ? grantRevocations.test(path)
+          : writes.test(path);
   if (!allowed) {
     return new Response(null, { status: 404 });
   }
@@ -33,7 +39,10 @@ async function proxy(
   try {
     const response = await fetch(url, {
       method: request.method,
-      body: request.method !== "GET" ? await request.text() : undefined,
+      body:
+        request.method === "POST" || request.method === "PUT"
+          ? await request.text()
+          : undefined,
       headers,
       cache: "no-store",
       redirect: "error",
@@ -58,3 +67,4 @@ async function proxy(
 export const GET = proxy;
 export const POST = proxy;
 export const PUT = proxy;
+export const DELETE = proxy;
