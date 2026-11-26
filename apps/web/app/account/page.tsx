@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { type FormEvent, useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { authRequest } from "@/lib/auth";
@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 type Account = {
   full_name: string;
   email: string;
+  phone: string | null;
   role: string;
   authority_status: string | null;
   memberships: { property_id: string; status: string }[];
@@ -27,6 +28,7 @@ const roleNames: Record<string, string> = {
 export default function AccountPage() {
   const [account, setAccount] = useState<Account>();
   const [error, setError] = useState("");
+  const [status, setStatus] = useState("");
   const [pending, setPending] = useState(false);
   const router = useRouter();
 
@@ -37,6 +39,33 @@ export default function AccountPage() {
         setError(cause.message);
       });
   }, []);
+
+  async function saveProfile(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!account || pending) return;
+    const fields = new FormData(event.currentTarget);
+    setError("");
+    setStatus("");
+    setPending(true);
+    try {
+      const updated = await authRequest<Account>(
+        "profile",
+        {
+          full_name: String(fields.get("full_name") ?? "").trim(),
+          phone: String(fields.get("phone") ?? "").trim() || null,
+        },
+        account.csrf_token,
+      );
+      setAccount(updated);
+      setStatus("Profile saved.");
+    } catch (cause) {
+      setError(
+        cause instanceof Error ? cause.message : "Profile update failed.",
+      );
+    } finally {
+      setPending(false);
+    }
+  }
 
   async function logout() {
     if (!account) return;
@@ -70,6 +99,39 @@ export default function AccountPage() {
           {account.memberships.map(({ property_id, status }) => (
             <p key={property_id}>Property membership: {status}</p>
           ))}
+          <form
+            method="post"
+            onSubmit={saveProfile}
+            className="space-y-3 rounded-xl border border-white/15 p-4"
+          >
+            <h2 className="text-lg font-semibold">Profile settings</h2>
+            <label className="block">
+              Full name
+              <input
+                name="full_name"
+                autoComplete="name"
+                required
+                maxLength={100}
+                defaultValue={account.full_name}
+                className="mt-1 block w-full rounded bg-[#151B26] p-2"
+              />
+            </label>
+            <label className="block">
+              Contact phone (optional)
+              <input
+                name="phone"
+                type="tel"
+                autoComplete="tel"
+                maxLength={32}
+                defaultValue={account.phone ?? ""}
+                className="mt-1 block w-full rounded bg-[#151B26] p-2"
+              />
+            </label>
+            <Button type="submit" variant="cyan" disabled={pending}>
+              Save profile
+            </Button>
+            {status && <p role="status">{status}</p>}
+          </form>
           <Button variant="cyan" disabled={pending} onClick={logout}>
             Sign out
           </Button>

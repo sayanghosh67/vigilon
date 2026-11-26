@@ -463,3 +463,28 @@ def test_resident_webcam_ticket_cannot_open_registered_camera_or_upload():
     with pytest.raises(HTTPException, match="Invalid or expired monitoring ticket"):
         redeem_ticket(ticket, "live")
     authorize_socket(redeem_ticket(ticket, "webcam"))
+
+
+def test_profile_update_is_session_scoped_and_csrf_protected():
+    owner, other = Browser(), Browser()
+    owner_payload, other_payload = registration("public"), registration("public")
+    for browser, payload in ((owner, owner_payload), (other, other_payload)):
+        del payload["phone"]
+        accepted(browser.request("POST", "/auth/register", json=payload))
+        browser.csrf = accepted(browser.request("GET", "/auth/me"), 200)["csrf_token"]
+
+    changes = {"full_name": "Updated resident", "phone": "+12025550109"}
+    assert owner.request("POST", "/auth/profile", csrf="invalid", json=changes).status_code == 403
+    assert (
+        owner.request("POST", "/auth/profile", json=changes | {"role": "admin"}).status_code == 422
+    )
+    updated = accepted(owner.request("POST", "/auth/profile", json=changes), 200)
+    assert updated["role"] == "resident"
+    assert updated["email"] == owner_payload["email"]
+    assert updated["full_name"] == changes["full_name"]
+    assert updated["phone"] == changes["phone"]
+    assert accepted(other.request("GET", "/auth/me"), 200)["phone"] is None
+    accepted(owner.login(owner_payload["email"]), 200)
+    assert accepted(owner.request("GET", "/auth/me"), 200)["phone"] == changes["phone"]
+    cleared = accepted(owner.request("POST", "/auth/profile", json=changes | {"phone": None}), 200)
+    assert cleared["phone"] is None

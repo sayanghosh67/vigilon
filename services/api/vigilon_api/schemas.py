@@ -29,6 +29,11 @@ class Login(Input):
     password: Annotated[str, StringConstraints(min_length=1, max_length=128)]
 
 
+class ProfileUpdate(Input):
+    full_name: Name
+    phone: Phone | None = None
+
+
 class Signup(Login):
     password: Password
     full_name: Name

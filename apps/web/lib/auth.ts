@@ -1,6 +1,6 @@
 export async function authRequest<T>(
-  action: "login" | "register" | "me" | "logout",
-  body?: Record<string, string>,
+  action: "login" | "register" | "me" | "logout" | "profile",
+  body?: Record<string, string | null>,
   csrfToken?: string,
 ): Promise<T> {
   const headers = new Headers();

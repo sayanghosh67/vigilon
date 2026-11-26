@@ -18,6 +18,7 @@ from .models import (
 from .schemas import (
     AuthorityRegistration,
     Login,
+    ProfileUpdate,
     PublicRegistration,
     RegistrationRequest,
 )
@@ -177,6 +178,7 @@ def me(principal: Auth, db: DB):
         "user_id": user.id,
         "email": user.email,
         "full_name": user.full_name,
+        "phone": user.phone,
         "role": user.role,
         "authority_status": authority,
         "residence_matching_pending": user.residence_request is not None,
@@ -185,6 +187,16 @@ def me(principal: Auth, db: DB):
         ],
         "csrf_token": csrf_token(principal.token),
     }
+
+
+@router.post("/profile")
+def update_profile(data: ProfileUpdate, principal: Auth, db: DB):
+    user = principal.user
+    user.full_name = data.full_name
+    user.phone = data.phone
+    audit(db, user, "profile.updated", user.id)
+    commit(db)
+    return me(principal, db)
 
 
 @router.post("/logout", status_code=204)

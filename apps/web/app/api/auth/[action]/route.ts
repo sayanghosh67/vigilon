@@ -29,7 +29,7 @@ async function proxy(request: NextRequest, { params }: Context) {
   const allowed =
     request.method === "GET"
       ? action === "me"
-      : ["login", "register", "logout"].includes(action);
+      : ["login", "register", "logout", "profile"].includes(action);
   if (!allowed) return new Response(null, { status: 404 });
 
   const headers = new Headers();
