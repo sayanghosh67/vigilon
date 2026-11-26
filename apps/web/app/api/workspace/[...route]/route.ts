@@ -2,15 +2,23 @@ import type { NextRequest } from "next/server";
 
 const id = "[a-f0-9-]{36}";
 const writes = new RegExp(
-  `^(incidents/candidates/${id}/review|incidents/${id}/(manual-escalations|resolve)|notifications/${id}/(read|acknowledge)|properties|properties/${id}/buildings|buildings/${id}/floors|floors/${id}/apartments)$`,
+  `^(incidents/candidates/${id}/review|incidents/${id}/(manual-escalations|resolve)|notifications/${id}/(read|acknowledge)|properties|residence-requests/${id}/match|properties/${id}/buildings|buildings/${id}/floors|floors/${id}/apartments)$`,
 );
+
+const reviews = new RegExp(`^properties/${id}/memberships/${id}/review$`);
 
 async function proxy(
   request: NextRequest,
   { params }: { params: Promise<{ route: string[] }> },
 ) {
   const path = (await params).route.join("/");
-  if (request.method === "GET" ? path !== "cameras" : !writes.test(path)) {
+  const allowed =
+    request.method === "GET"
+      ? path === "cameras"
+      : request.method === "PUT"
+        ? reviews.test(path)
+        : writes.test(path);
+  if (!allowed) {
     return new Response(null, { status: 404 });
   }
   const url = new URL(
@@ -25,7 +33,7 @@ async function proxy(
   try {
     const response = await fetch(url, {
       method: request.method,
-      body: request.method === "POST" ? await request.text() : undefined,
+      body: request.method !== "GET" ? await request.text() : undefined,
       headers,
       cache: "no-store",
       redirect: "error",
@@ -49,3 +57,4 @@ async function proxy(
 
 export const GET = proxy;
 export const POST = proxy;
+export const PUT = proxy;

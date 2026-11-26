@@ -1,6 +1,11 @@
 import Link from "next/link";
 import { Issue, Shell } from "@/components/workspace/Shell";
 import { backend } from "@/lib/workspace";
+import {
+  ResidenceReview,
+  type Member,
+  type ResidenceRequest,
+} from "./residence-review";
 import { InventoryForms, type Inventory } from "./inventory-forms";
 
 type Property = {
@@ -29,6 +34,16 @@ export default async function PropertyManagement({
     /^[a-f0-9-]{36}$/.test(property)
       ? await backend<Inventory>(`/api/v1/properties/${property}/inventory`)
       : undefined;
+  const [requests, memberships] = await Promise.all([
+    properties.data
+      ? backend<ResidenceRequest[]>("/api/v1/residence-requests")
+      : undefined,
+    selected?.data
+      ? backend<Member[]>(
+          `/api/v1/properties/${selected.data.property.id}/memberships`,
+        )
+      : undefined,
+  ]);
   return (
     <Shell title="Properties">
       {properties.error && <Issue message={properties.error} />}
@@ -36,6 +51,14 @@ export default async function PropertyManagement({
         <>
           <InventoryForms key={property} inventory={selected?.data} />
           {selected?.error && <Issue message={selected.error} />}
+          {requests?.error && <Issue message={requests.error} />}
+          {memberships?.error && <Issue message={memberships.error} />}
+          <ResidenceReview
+            key={selected?.data?.property.id ?? "no-property"}
+            propertyId={selected?.data?.property.id}
+            requests={requests?.data}
+            members={memberships?.data}
+          />
           <h2 className="mt-8 text-2xl font-semibold">Registered properties</h2>
           <ul className="mt-3 divide-y divide-white/15">
             {properties.data.slice(0, 50).map((item) => (

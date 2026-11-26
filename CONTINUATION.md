@@ -7,12 +7,13 @@ The feature matrix is the current backlog. The independent audit reports describ
 - Self-service profile settings persist the signed-in user's full name and optional phone, with CSRF and audit logging.
 - Camera Management uses the permission-scoped camera API for search, registration status and type filters, and 25-row pagination.
 - The administrator can create and browse properties, buildings, floors and apartments through the new Properties workspace. Browser verification covered a three-floor building and a persisted apartment.
+- Administrators can match residence requests and approve or reject scoped property memberships. Browser tests verified approved and rejected outcomes with separate fixture sessions.
 - Unknown URLs display a branded 404 page with a home link.
 - See `audit/test-results/profile-cameras-implementation.md` for verification and deployment status.
 
 ## Resume here
 
-Extend the Properties workspace in `apps/web/app/property-management/` to surface residence requests and membership review. The FastAPI routes already exist in `services/api/vigilon_api/administration.py`. Add scoped list and action controls with a narrowly allowlisted workspace proxy and keep the existing administration, membership and CSRF checks. Reuse the browser fixture approach in `audit/test-results/property-inventory-implementation.md`. Register a separate resident against a newly created flat, then verify that matching and approval update only that resident's membership. The inventory batch supports creation and browsing. Editing, lifecycle management and review controls still need work.
+Wire administrator authority reviews into an operations workspace. FastAPI already provides `GET /authority-applications` and `PUT /authority-applications/{application_id}/review` in `services/api/vigilon_api/administration.py`. Add a permission-gated UI, narrowly allowlist the mutation in the workspace proxy, and run a separate isolated approve/reject browser flow. Then expose scoped membership review for property managers and add inventory editing with API validation and audit logging. The current Properties workspace covers administrator creation, browsing, residence matching and membership review.
 
 After that batch, prioritize incident evidence and notification delivery. The evidence metadata table is already present. Add private durable storage and authorized access before adding download and playback controls, then exercise retained evidence after restart. Keep automatic external dispatch disabled until there is explicit authorization and an approved test destination.
 
