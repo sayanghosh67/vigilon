@@ -1,0 +1,4077 @@
+{
+  "auto": {
+    "devices": {
+      "firewatch": "CPUExecutionProvider",
+      "yolo11n-coco": "mps",
+      "road-anomaly": "CPUExecutionProvider"
+    },
+    "per_model_median_ms": {
+      "yolo11n-coco": 34.99237500000163,
+      "firewatch": 164.98058299998775,
+      "road-anomaly": 181.3755000000583
+    },
+    "median_pipeline_ms": 408.2802919999722,
+    "images": [
+      {
+        "asset": "campfire",
+        "provenance": "campfire",
+        "sha256": "fce47a430403d6d516a86d835db25840174e44681a1bae2a8bdc211b42bd1fce",
+        "width": 5472,
+        "height": 3648,
+        "latency_ms": 377.488792000122,
+        "model_latency_ms": {
+          "yolo11n-coco": 30.36724999992657,
+          "firewatch": 160.87100000004284,
+          "road-anomaly": 186.2413750000087
+        },
+        "detections": [
+          {
+            "label": "person",
+            "confidence": 0.30441462993621826,
+            "box": [
+              8.227496147155762,
+              28.737777709960938,
+              5398.3251953125,
+              3592.0595703125
+            ],
+            "model": "yolo11n-coco",
+            "track_id": null
+          },
+          {
+            "label": "fire",
+            "confidence": 0.37710800766944885,
+            "box": [
+              1445.7744140625,
+              872.5706787109375,
+              3746.230712890625,
+              3475.4423828125
+            ],
+            "model": "firewatch",
+            "track_id": null
+          },
+          {
+            "label": "fire",
+            "confidence": 0.3589193522930145,
+            "box": [
+              5.910218715667725,
+              2504.682861328125,
+              1121.7066650390625,
+              3487.825927734375
+            ],
+            "model": "firewatch",
+            "track_id": null
+          }
+        ],
+        "events": []
+      },
+      {
+        "asset": "house-fire",
+        "provenance": "house-fire",
+        "sha256": "19bf7b8109ff065e36fa98e8031649f5956fbbc2251373bfbca2cb80a58c7fb3",
+        "width": 960,
+        "height": 1280,
+        "latency_ms": 535.9423750001042,
+        "model_latency_ms": {
+          "yolo11n-coco": 200.69570800001202,
+          "firewatch": 158.21708299995407,
+          "road-anomaly": 177.01866700008395
+        },
+        "detections": [
+          {
+            "label": "car",
+            "confidence": 0.881922721862793,
+            "box": [
+              278.727294921875,
+              710.4976806640625,
+              959.3575439453125,
+              1153.5809326171875
+            ],
+            "model": "yolo11n-coco",
+            "track_id": null
+          },
+          {
+            "label": "person",
+            "confidence": 0.8107467889785767,
+            "box": [
+              510.5140380859375,
+              663.1869506835938,
+              581.2537841796875,
+              848.4591674804688
+            ],
+            "model": "yolo11n-coco",
+            "track_id": null
+          },
+          {
+            "label": "person",
+            "confidence": 0.7161245346069336,
+            "box": [
+              303.07513427734375,
+              666.4808349609375,
+              408.55926513671875,
+              863.1102294921875
+            ],
+            "model": "yolo11n-coco",
+            "track_id": null
+          },
+          {
+            "label": "truck",
+            "confidence": 0.40930724143981934,
+            "box": [
+              0.994873046875,
+              504.5166320800781,
+              401.81512451171875,
+              828.585205078125
+            ],
+            "model": "yolo11n-coco",
+            "track_id": null
+          },
+          {
+            "label": "truck",
+            "confidence": 0.4039930999279022,
+            "box": [
+              578.264892578125,
+              582.593994140625,
+              959.705078125,
+              788.630126953125
+            ],
+            "model": "yolo11n-coco",
+            "track_id": null
+          },
+          {
+            "label": "person",
+            "confidence": 0.37767693400382996,
+            "box": [
+              460.431640625,
+              609.2852783203125,
+              493.644775390625,
+              674.6314697265625
+            ],
+            "model": "yolo11n-coco",
+            "track_id": null
+          },
+          {
+            "label": "person",
+            "confidence": 0.3317134380340576,
+            "box": [
+              437.9681091308594,
+              606.8706665039062,
+              463.5389709472656,
+              674.9165649414062
+            ],
+            "model": "yolo11n-coco",
+            "track_id": null
+          }
+        ],
+        "events": []
+      },
+      {
+        "asset": "steam",
+        "provenance": "steam",
+        "sha256": "635c60d03c2c3465a34b41f8e9e9bbcc1f9a2815b92ebeafb055e802718c6d64",
+        "width": 6000,
+        "height": 3375,
+        "latency_ms": 661.3971669999046,
+        "model_latency_ms": {
+          "yolo11n-coco": 182.27987499994924,
+          "firewatch": 222.64970800006267,
+          "road-anomaly": 256.4571249999972
+        },
+        "detections": [],
+        "events": []
+      },
+      {
+        "asset": "fog",
+        "provenance": "fog",
+        "sha256": "ba6961b9b803299042aba2f4f77e25229b1621a8c1a79a0503952f257462264e",
+        "width": 960,
+        "height": 641,
+        "latency_ms": 473.0676249998851,
+        "model_latency_ms": {
+          "yolo11n-coco": 39.11562500002219,
+          "firewatch": 201.80358299990075,
+          "road-anomaly": 232.1432079997976
+        },
+        "detections": [
+          {
+            "label": "car",
+            "confidence": 0.9150579571723938,
+            "box": [
+              632.54833984375,
+              318.3252258300781,
+              838.8623657226562,
+              463.84368896484375
+            ],
+            "model": "yolo11n-coco",
+            "track_id": null
+          },
+          {
+            "label": "smoke",
+            "confidence": 0.35692405700683594,
+            "box": [
+              11.056732177734375,
+              16.671695709228516,
+              959.1860961914062,
+              369.1981506347656
+            ],
+            "model": "firewatch",
+            "track_id": null
+          },
+          {
+            "label": "road_accident_moderate_candidate",
+            "confidence": 0.5484153628349304,
+            "box": [
+              629.1627197265625,
+              294.590576171875,
+              843.4423828125,
+              476.6578063964844
+            ],
+            "model": "road-anomaly",
+            "track_id": null
+          }
+        ],
+        "events": []
+      },
+      {
+        "asset": "traffic",
+        "provenance": "traffic",
+        "sha256": "ee183f6bd19fa24a9e18f86c8c05bdcc68969e10a4ce820e4ff611a6f66e07c7",
+        "width": 330,
+        "height": 220,
+        "latency_ms": 408.2802919999722,
+        "model_latency_ms": {
+          "yolo11n-coco": 39.08075000003919,
+          "firewatch": 175.43879200002266,
+          "road-anomaly": 193.75545899993085
+        },
+        "detections": [
+          {
+            "label": "car",
+            "confidence": 0.8362187743186951,
+            "box": [
+              148.3282928466797,
+              154.31494140625,
+              174.08795166015625,
+              174.06515502929688
+            ],
+            "model": "yolo11n-coco",
+            "track_id": null
+          },
+          {
+            "label": "car",
+            "confidence": 0.8307821750640869,
+            "box": [
+              187.0265350341797,
+              148.49925231933594,
+              238.00140380859375,
+              192.06228637695312
+            ],
+            "model": "yolo11n-coco",
+            "track_id": null
+          },
+          {
+            "label": "car",
+            "confidence": 0.7892447710037231,
+            "box": [
+              275.2206115722656,
+              155.89718627929688,
+              295.7480773925781,
+              170.90411376953125
+            ],
+            "model": "yolo11n-coco",
+            "track_id": null
+          },
+          {
+            "label": "car",
+            "confidence": 0.7815309762954712,
+            "box": [
+              0.16981494426727295,
+              154.41204833984375,
+              24.57762336730957,
+              166.61399841308594
+            ],
+            "model": "yolo11n-coco",
+            "track_id": null
+          },
+          {
+            "label": "car",
+            "confidence": 0.47003501653671265,
+            "box": [
+              295.1605529785156,
+              149.8076934814453,
+              323.1995544433594,
+              175.78013610839844
+            ],
+            "model": "yolo11n-coco",
+            "track_id": null
+          },
+          {
+            "label": "car",
+            "confidence": 0.3460752069950104,
+            "box": [
+              234.9293670654297,
+              152.99893188476562,
+              251.17771911621094,
+              167.657958984375
+            ],
+            "model": "yolo11n-coco",
+            "track_id": null
+          },
+          {
+            "label": "car",
+            "confidence": 0.2745456397533417,
+            "box": [
+              118.10542297363281,
+              154.65419006347656,
+              130.6937713623047,
+              162.91561889648438
+            ],
+            "model": "yolo11n-coco",
+            "track_id": null
+          },
+          {
+            "label": "car",
+            "confidence": 0.27238768339157104,
+            "box": [
+              95.1498031616211,
+              155.67205810546875,
+              111.04974365234375,
+              168.0210418701172
+            ],
+            "model": "yolo11n-coco",
+            "track_id": null
+          },
+          {
+            "label": "car",
+            "confidence": 0.2527446448802948,
+            "box": [
+              117.92170715332031,
+              154.50831604003906,
+              135.02171325683594,
+              168.3551025390625
+            ],
+            "model": "yolo11n-coco",
+            "track_id": null
+          },
+          {
+            "label": "road_accident_severe_candidate",
+            "confidence": 0.42012453079223633,
+            "box": [
+              187.18096923828125,
+              145.1783447265625,
+              255.57821655273438,
+              191.55682373046875
+            ],
+            "model": "road-anomaly",
+            "track_id": null
+          }
+        ],
+        "events": []
+      },
+      {
+        "asset": "parked",
+        "provenance": "parked",
+        "sha256": "696a1f7a6b683e68b47353f640cc9ca92701b347f6aff6baa63a0f5c660380ff",
+        "width": 1600,
+        "height": 1066,
+        "latency_ms": 413.8019170000007,
+        "model_latency_ms": {
+          "yolo11n-coco": 34.99237500000163,
+          "firewatch": 182.11520799991376,
+          "road-anomaly": 196.68354200007343
+        },
+        "detections": [
+          {
+            "label": "car",
+            "confidence": 0.9034914374351501,
+            "box": [
+              44.03419494628906,
+              390.7552490234375,
+              236.76356506347656,
+              487.23199462890625
+            ],
+            "model": "yolo11n-coco",
+            "track_id": null
+          },
+          {
+            "label": "car",
+            "confidence": 0.76347416639328,
+            "box": [
+              309.9818420410156,
+              392.95050048828125,
+              615.1143798828125,
+              624.0632934570312
+            ],
+            "model": "yolo11n-coco",
+            "track_id": null
+          },
+          {
+            "label": "truck",
+            "confidence": 0.7583746314048767,
+            "box": [
+              585.8572387695312,
+              260.19207763671875,
+              1443.080078125,
+              767.051513671875
+            ],
+            "model": "yolo11n-coco",
+            "track_id": null
+          },
+          {
+            "label": "car",
+            "confidence": 0.6188793778419495,
+            "box": [
+              0.0,
+              379.99786376953125,
+              106.44788360595703,
+              441.4535217285156
+            ],
+            "model": "yolo11n-coco",
+            "track_id": null
+          },
+          {
+            "label": "car",
+            "confidence": 0.4351468086242676,
+            "box": [
+              263.85528564453125,
+              433.0086669921875,
+              337.58026123046875,
+              466.8240966796875
+            ],
+            "model": "yolo11n-coco",
+            "track_id": null
+          },
+          {
+            "label": "road_accident_moderate_candidate",
+            "confidence": 0.6516633033752441,
+            "box": [
+              292.9502868652344,
+              113.21331024169922,
+              1557.767333984375,
+              765.2791748046875
+            ],
+            "model": "road-anomaly",
+            "track_id": null
+          }
+        ],
+        "events": []
+      },
+      {
+        "asset": "reflections",
+        "provenance": "reflections",
+        "sha256": "8a0266f7d9afafa2210a59026ee889c55eec6a949c948cc2aa135f944c7c565b",
+        "width": 705,
+        "height": 503,
+        "latency_ms": 556.1384580000777,
+        "model_latency_ms": {
+          "yolo11n-coco": 215.24941699999545,
+          "firewatch": 164.98058299998775,
+          "road-anomaly": 175.90329100016788
+        },
+        "detections": [
+          {
+            "label": "person",
+            "confidence": 0.5431819558143616,
+            "box": [
+              0.06476528942584991,
+              334.2105407714844,
+              21.66404151916504,
+              389.9590759277344
+            ],
+            "model": "yolo11n-coco",
+            "track_id": null
+          },
+          {
+            "label": "car",
+            "confidence": 0.5121671557426453,
+            "box": [
+              1.608574390411377,
+              1.7752653360366821,
+              705.0,
+              495.37481689453125
+            ],
+            "model": "yolo11n-coco",
+            "track_id": null
+          },
+          {
+            "label": "car",
+            "confidence": 0.3634392321109772,
+            "box": [
+              0.22083860635757446,
+              117.24736022949219,
+              46.400001525878906,
+              143.21522521972656
+            ],
+            "model": "yolo11n-coco",
+            "track_id": null
+          },
+          {
+            "label": "car",
+            "confidence": 0.2654936611652374,
+            "box": [
+              0.06348153948783875,
+              117.52375793457031,
+              47.457035064697266,
+              212.5928955078125
+            ],
+            "model": "yolo11n-coco",
+            "track_id": null
+          }
+        ],
+        "events": []
+      },
+      {
+        "asset": "crash",
+        "provenance": "crash",
+        "sha256": "d2751611bcd9923e9cda31566359e825254837d94195f4d8e5b3fb84b60941d7",
+        "width": 330,
+        "height": 247,
+        "latency_ms": 375.9602499999346,
+        "model_latency_ms": {
+          "yolo11n-coco": 33.67962500010435,
+          "firewatch": 160.90029199995115,
+          "road-anomaly": 181.3755000000583
+        },
+        "detections": [
+          {
+            "label": "person",
+            "confidence": 0.8213900923728943,
+            "box": [
+              244.05416870117188,
+              64.1065902709961,
+              305.5870056152344,
+              204.79098510742188
+            ],
+            "model": "yolo11n-coco",
+            "track_id": null
+          },
+          {
+            "label": "car",
+            "confidence": 0.7968676090240479,
+            "box": [
+              0.14487004280090332,
+              29.773963928222656,
+              78.43620300292969,
+              117.93525695800781
+            ],
+            "model": "yolo11n-coco",
+            "track_id": null
+          },
+          {
+            "label": "person",
+            "confidence": 0.4494527578353882,
+            "box": [
+              22.265201568603516,
+              140.17877197265625,
+              95.41035461425781,
+              229.5274200439453
+            ],
+            "model": "yolo11n-coco",
+            "track_id": null
+          },
+          {
+            "label": "road_accident_severe_candidate",
+            "confidence": 0.7687455415725708,
+            "box": [
+              0.05745987966656685,
+              35.59081268310547,
+              275.47039794921875,
+              229.61968994140625
+            ],
+            "model": "road-anomaly",
+            "track_id": null
+          }
+        ],
+        "events": []
+      },
+      {
+        "asset": "smoke-1",
+        "provenance": "pyro/sdis-07_brison-290_2024-02-03T16-09-40.jpg",
+        "sha256": "b3027fcc78fce424a2b8d5fa4e384f65653c8e3452edc8851b2207f84e630d42",
+        "width": 1280,
+        "height": 720,
+        "latency_ms": 363.6524589999226,
+        "model_latency_ms": {
+          "yolo11n-coco": 31.101332999924125,
+          "firewatch": 155.29841700004,
+          "road-anomaly": 177.2479999999632
+        },
+        "detections": [],
+        "events": []
+      },
+      {
+        "asset": "smoke-2",
+        "provenance": "pyro/adf_bonastre-999_2023-05-12T14-13-01.jpg",
+        "sha256": "32568c2443fff5e8db4ba3a847c9528147960daab51ae683aeeabc15cdd504d0",
+        "width": 1280,
+        "height": 720,
+        "latency_ms": 355.23858300007305,
+        "model_latency_ms": {
+          "yolo11n-coco": 20.114708000164683,
+          "firewatch": 156.46683299996766,
+          "road-anomaly": 178.6517499999718
+        },
+        "detections": [
+          {
+            "label": "smoke",
+            "confidence": 0.5047390460968018,
+            "box": [
+              653.3935546875,
+              6.14630126953125,
+              1083.0576171875,
+              152.84042358398438
+            ],
+            "model": "firewatch",
+            "track_id": null
+          }
+        ],
+        "events": []
+      },
+      {
+        "asset": "smoke-3",
+        "provenance": "pyro/sdis-77_croix-augas-161_2024-07-25T14-18-32.jpg",
+        "sha256": "f884105a1bb62aa3ac97f909141dbb24c4b28fc8f333a78171ca2f7ffedba70f",
+        "width": 1280,
+        "height": 720,
+        "latency_ms": 370.18395900008727,
+        "model_latency_ms": {
+          "yolo11n-coco": 24.97737499993491,
+          "firewatch": 168.2127919998493,
+          "road-anomaly": 176.98720799990042
+        },
+        "detections": [
+          {
+            "label": "smoke",
+            "confidence": 0.4245333671569824,
+            "box": [
+              576.010498046875,
+              148.2979736328125,
+              828.4954223632812,
+              341.2391357421875
+            ],
+            "model": "firewatch",
+            "track_id": null
+          }
+        ],
+        "events": []
+      }
+    ]
+  },
+  "video": {
+    "source_fps": 10.0,
+    "requested_analysis_fps": 3.0,
+    "frames_processed": 24,
+    "duration_limit_seconds": 8,
+    "median_latency_ms": 373.01333299990347,
+    "event_counts": {
+      "restricted_zone": 6,
+      "road_accident_candidate": 1
+    },
+    "frames": [
+      {
+        "width": 768,
+        "height": 576,
+        "timestamp_seconds": 0.0,
+        "detections": [
+          {
+            "label": "person",
+            "confidence": 0.8329975008964539,
+            "box": [
+              253.62738037109375,
+              219.7750244140625,
+              282.8082580566406,
+              307.98870849609375
+            ],
+            "model": "yolo11n-coco",
+            "track_id": "person:1"
+          },
+          {
+            "label": "person",
+            "confidence": 0.8239986896514893,
+            "box": [
+              641.0565795898438,
+              240.88421630859375,
+              684.4692993164062,
+              322.4850158691406
+            ],
+            "model": "yolo11n-coco",
+            "track_id": "person:2"
+          },
+          {
+            "label": "truck",
+            "confidence": 0.7503868937492371,
+            "box": [
+              652.0868530273438,
+              43.34209060668945,
+              722.2837524414062,
+              100.2337417602539
+            ],
+            "model": "yolo11n-coco",
+            "track_id": "truck:1"
+          },
+          {
+            "label": "car",
+            "confidence": 0.7452475428581238,
+            "box": [
+              733.618896484375,
+              51.57585144042969,
+              767.8516845703125,
+              94.5429458618164
+            ],
+            "model": "yolo11n-coco",
+            "track_id": "car:1"
+          },
+          {
+            "label": "person",
+            "confidence": 0.7415273189544678,
+            "box": [
+              499.2470703125,
+              157.85043334960938,
+              529.6585693359375,
+              232.94580078125
+            ],
+            "model": "yolo11n-coco",
+            "track_id": "person:3"
+          },
+          {
+            "label": "road_accident_severe_candidate",
+            "confidence": 0.7084735035896301,
+            "box": [
+              0.0,
+              0.0,
+              95.38412475585938,
+              75.32330322265625
+            ],
+            "model": "road-anomaly",
+            "track_id": "road_accident_severe_candidate:1"
+          }
+        ],
+        "events": [],
+        "model_latency_ms": {
+          "yolo11n-coco": 42.89366700004393,
+          "firewatch": 158.2519159999265,
+          "road-anomaly": 269.47274999997717
+        },
+        "latency_ms": 471.98891699986234
+      },
+      {
+        "width": 768,
+        "height": 576,
+        "timestamp_seconds": 0.4,
+        "detections": [
+          {
+            "label": "person",
+            "confidence": 0.8584956526756287,
+            "box": [
+              596.9257202148438,
+              241.31712341308594,
+              646.9002075195312,
+              323.2083435058594
+            ],
+            "model": "yolo11n-coco",
+            "track_id": null
+          },
+          {
+            "label": "person",
+            "confidence": 0.8229598999023438,
+            "box": [
+              493.3105773925781,
+              159.48362731933594,
+              518.6332397460938,
+              236.91094970703125
+            ],
+            "model": "yolo11n-coco",
+            "track_id": "person:3"
+          },
+          {
+            "label": "person",
+            "confidence": 0.8055854439735413,
+            "box": [
+              281.04339599609375,
+              213.8020477294922,
+              314.96148681640625,
+              301.7123718261719
+            ],
+            "model": "yolo11n-coco",
+            "track_id": null
+          },
+          {
+            "label": "car",
+            "confidence": 0.7556442022323608,
+            "box": [
+              733.8404541015625,
+              51.35969543457031,
+              767.86083984375,
+              93.93080139160156
+            ],
+            "model": "yolo11n-coco",
+            "track_id": "car:1"
+          },
+          {
+            "label": "truck",
+            "confidence": 0.7384669184684753,
+            "box": [
+              652.2959594726562,
+              43.308353424072266,
+              722.5179443359375,
+              100.19252014160156
+            ],
+            "model": "yolo11n-coco",
+            "track_id": "truck:1"
+          },
+          {
+            "label": "road_accident_severe_candidate",
+            "confidence": 0.6905800104141235,
+            "box": [
+              0.0,
+              0.004355982411652803,
+              95.28955078125,
+              75.57147979736328
+            ],
+            "model": "road-anomaly",
+            "track_id": "road_accident_severe_candidate:1"
+          }
+        ],
+        "events": [],
+        "model_latency_ms": {
+          "yolo11n-coco": 34.19008299988491,
+          "firewatch": 160.8592499999304,
+          "road-anomaly": 177.1979170000577
+        },
+        "latency_ms": 374.1773750000448
+      },
+      {
+        "width": 768,
+        "height": 576,
+        "timestamp_seconds": 0.7,
+        "detections": [
+          {
+            "label": "person",
+            "confidence": 0.848696231842041,
+            "box": [
+              292.8805847167969,
+              212.3339080810547,
+              331.8117370605469,
+              299.6443786621094
+            ],
+            "model": "yolo11n-coco",
+            "track_id": "person:5"
+          },
+          {
+            "label": "person",
+            "confidence": 0.8175495862960815,
+            "box": [
+              585.1002197265625,
+              238.12884521484375,
+              610.5823364257812,
+              324.8065185546875
+            ],
+            "model": "yolo11n-coco",
+            "track_id": null
+          },
+          {
+            "label": "person",
+            "confidence": 0.804566502571106,
+            "box": [
+              482.0970764160156,
+              163.23255920410156,
+              512.2890625,
+              241.23922729492188
+            ],
+            "model": "yolo11n-coco",
+            "track_id": "person:3"
+          },
+          {
+            "label": "truck",
+            "confidence": 0.7588797211647034,
+            "box": [
+              652.2508544921875,
+              43.30776596069336,
+              722.5381469726562,
+              100.1803207397461
+            ],
+            "model": "yolo11n-coco",
+            "track_id": "truck:1"
+          },
+          {
+            "label": "car",
+            "confidence": 0.7522810697555542,
+            "box": [
+              733.7933959960938,
+              51.20988464355469,
+              767.8552856445312,
+              93.88632202148438
+            ],
+            "model": "yolo11n-coco",
+            "track_id": "car:1"
+          },
+          {
+            "label": "road_accident_severe_candidate",
+            "confidence": 0.6707015633583069,
+            "box": [
+              0.0,
+              0.0,
+              95.2268295288086,
+              75.5833511352539
+            ],
+            "model": "road-anomaly",
+            "track_id": "road_accident_severe_candidate:1"
+          }
+        ],
+        "events": [],
+        "model_latency_ms": {
+          "yolo11n-coco": 32.401833999983864,
+          "firewatch": 153.98616600009518,
+          "road-anomaly": 180.29554200006714
+        },
+        "latency_ms": 367.70245899992915
+      },
+      {
+        "width": 768,
+        "height": 576,
+        "timestamp_seconds": 1.0,
+        "detections": [
+          {
+            "label": "person",
+            "confidence": 0.8429974913597107,
+            "box": [
+              315.8607177734375,
+              207.34117126464844,
+              355.6494445800781,
+              293.6795654296875
+            ],
+            "model": "yolo11n-coco",
+            "track_id": null
+          },
+          {
+            "label": "truck",
+            "confidence": 0.7814585566520691,
+            "box": [
+              652.2706909179688,
+              43.301944732666016,
+              722.528564453125,
+              100.12789916992188
+            ],
+            "model": "yolo11n-coco",
+            "track_id": "truck:1"
+          },
+          {
+            "label": "person",
+            "confidence": 0.7641779184341431,
+            "box": [
+              464.599365234375,
+              168.1172332763672,
+              502.8421936035156,
+              246.521240234375
+            ],
+            "model": "yolo11n-coco",
+            "track_id": "person:3"
+          },
+          {
+            "label": "person",
+            "confidence": 0.7581047415733337,
+            "box": [
+              549.8115844726562,
+              236.7572021484375,
+              584.2354125976562,
+              324.4623718261719
+            ],
+            "model": "yolo11n-coco",
+            "track_id": null
+          },
+          {
+            "label": "car",
+            "confidence": 0.7333989143371582,
+            "box": [
+              733.7060546875,
+              51.203468322753906,
+              767.8606567382812,
+              93.90108489990234
+            ],
+            "model": "yolo11n-coco",
+            "track_id": "car:1"
+          },
+          {
+            "label": "person",
+            "confidence": 0.7133467197418213,
+            "box": [
+              746.27734375,
+              303.6783447265625,
+              767.7976684570312,
+              408.4080810546875
+            ],
+            "model": "yolo11n-coco",
+            "track_id": null
+          },
+          {
+            "label": "road_accident_severe_candidate",
+            "confidence": 0.6847679615020752,
+            "box": [
+              0.0,
+              0.0,
+              95.26763153076172,
+              75.45026397705078
+            ],
+            "model": "road-anomaly",
+            "track_id": "road_accident_severe_candidate:1"
+          }
+        ],
+        "events": [
+          {
+            "type": "restricted_zone",
+            "zone": "Verification area",
+            "human_review_required": true,
+            "detection": {
+              "label": "person",
+              "confidence": 0.7641779184341431,
+              "box": [
+                464.599365234375,
+                168.1172332763672,
+                502.8421936035156,
+                246.521240234375
+              ],
+              "model": "yolo11n-coco",
+              "track_id": "person:3"
+            },
+            "first_seen_seconds": 0.0,
+            "timestamp_seconds": 1.0
+          },
+          {
+            "type": "road_accident_candidate",
+            "human_review_required": true,
+            "detection": {
+              "label": "road_accident_severe_candidate",
+              "confidence": 0.6847679615020752,
+              "box": [
+                0.0,
+                0.0,
+                95.26763153076172,
+                75.45026397705078
+              ],
+              "model": "road-anomaly",
+              "track_id": "road_accident_severe_candidate:1"
+            },
+            "first_seen_seconds": 0.0,
+            "timestamp_seconds": 1.0
+          }
+        ],
+        "model_latency_ms": {
+          "yolo11n-coco": 34.54325000006975,
+          "firewatch": 157.80133299995214,
+          "road-anomaly": 184.65037500004655
+        },
+        "latency_ms": 377.9292910001004
+      },
+      {
+        "width": 768,
+        "height": 576,
+        "timestamp_seconds": 1.4,
+        "detections": [
+          {
+            "label": "person",
+            "confidence": 0.8641841411590576,
+            "box": [
+              335.1076354980469,
+              197.92742919921875,
+              370.5780944824219,
+              286.67608642578125
+            ],
+            "model": "yolo11n-coco",
+            "track_id": null
+          },
+          {
+            "label": "person",
+            "confidence": 0.8547017574310303,
+            "box": [
+              720.9791870117188,
+              290.76397705078125,
+              767.1495971679688,
+              407.64031982421875
+            ],
+            "model": "yolo11n-coco",
+            "track_id": "person:9"
+          },
+          {
+            "label": "truck",
+            "confidence": 0.7595298290252686,
+            "box": [
+              652.2640991210938,
+              43.30200958251953,
+              722.52197265625,
+              100.12590026855469
+            ],
+            "model": "yolo11n-coco",
+            "track_id": "truck:1"
+          },
+          {
+            "label": "person",
+            "confidence": 0.7559947371482849,
+            "box": [
+              506.8779296875,
+              235.22824096679688,
+              536.5554809570312,
+              323.25677490234375
+            ],
+            "model": "yolo11n-coco",
+            "track_id": null
+          },
+          {
+            "label": "car",
+            "confidence": 0.7323198914527893,
+            "box": [
+              733.8029174804688,
+              51.282752990722656,
+              767.8614501953125,
+              94.0034408569336
+            ],
+            "model": "yolo11n-coco",
+            "track_id": "car:1"
+          },
+          {
+            "label": "person",
+            "confidence": 0.682120680809021,
+            "box": [
+              445.05712890625,
+              169.47509765625,
+              479.4280700683594,
+              249.19827270507812
+            ],
+            "model": "yolo11n-coco",
+            "track_id": "person:3"
+          },
+          {
+            "label": "road_accident_severe_candidate",
+            "confidence": 0.6898800730705261,
+            "box": [
+              0.0,
+              0.0,
+              95.23529052734375,
+              75.41175079345703
+            ],
+            "model": "road-anomaly",
+            "track_id": "road_accident_severe_candidate:1"
+          }
+        ],
+        "events": [],
+        "model_latency_ms": {
+          "yolo11n-coco": 36.11916599993492,
+          "firewatch": 192.06112500000927,
+          "road-anomaly": 193.93291699998372
+        },
+        "latency_ms": 423.14045900002384
+      },
+      {
+        "width": 768,
+        "height": 576,
+        "timestamp_seconds": 1.7,
+        "detections": [
+          {
+            "label": "person",
+            "confidence": 0.8217135071754456,
+            "box": [
+              353.5016784667969,
+              194.4185333251953,
+              390.9933166503906,
+              279.1714782714844
+            ],
+            "model": "yolo11n-coco",
+            "track_id": null
+          },
+          {
+            "label": "person",
+            "confidence": 0.8033196926116943,
+            "box": [
+              468.8471374511719,
+              235.19711303710938,
+              514.9515991210938,
+              319.7961730957031
+            ],
+            "model": "yolo11n-coco",
+            "track_id": null
+          },
+          {
+            "label": "person",
+            "confidence": 0.7961591482162476,
+            "box": [
+              700.4424438476562,
+              280.97344970703125,
+              747.158935546875,
+              391.2698059082031
+            ],
+            "model": "yolo11n-coco",
+            "track_id": null
+          },
+          {
+            "label": "truck",
+            "confidence": 0.766241192817688,
+            "box": [
+              652.2208251953125,
+              43.31156539916992,
+              722.5260009765625,
+              100.09793090820312
+            ],
+            "model": "yolo11n-coco",
+            "track_id": "truck:1"
+          },
+          {
+            "label": "car",
+            "confidence": 0.7303148508071899,
+            "box": [
+              733.8438110351562,
+              51.279666900634766,
+              767.8624877929688,
+              93.95457458496094
+            ],
+            "model": "yolo11n-coco",
+            "track_id": "car:1"
+          },
+          {
+            "label": "person",
+            "confidence": 0.6957038640975952,
+            "box": [
+              745.7064208984375,
+              279.4305114746094,
+              767.8941040039062,
+              380.1618957519531
+            ],
+            "model": "yolo11n-coco",
+            "track_id": "person:9"
+          },
+          {
+            "label": "person",
+            "confidence": 0.46683529019355774,
+            "box": [
+              431.1462707519531,
+              171.09976196289062,
+              458.97332763671875,
+              220.22186279296875
+            ],
+            "model": "yolo11n-coco",
+            "track_id": null
+          },
+          {
+            "label": "road_accident_severe_candidate",
+            "confidence": 0.6605929732322693,
+            "box": [
+              0.0,
+              0.0,
+              95.27427673339844,
+              75.357421875
+            ],
+            "model": "road-anomaly",
+            "track_id": "road_accident_severe_candidate:1"
+          }
+        ],
+        "events": [],
+        "model_latency_ms": {
+          "yolo11n-coco": 35.363458999881914,
+          "firewatch": 155.3294579998692,
+          "road-anomaly": 179.46024999992005
+        },
+        "latency_ms": 371.52325000010933
+      },
+      {
+        "width": 768,
+        "height": 576,
+        "timestamp_seconds": 2.0,
+        "detections": [
+          {
+            "label": "person",
+            "confidence": 0.8498207926750183,
+            "box": [
+              686.1317749023438,
+              271.7140197753906,
+              722.451416015625,
+              377.1939697265625
+            ],
+            "model": "yolo11n-coco",
+            "track_id": null
+          },
+          {
+            "label": "person",
+            "confidence": 0.8144773840904236,
+            "box": [
+              726.8003540039062,
+              270.6070251464844,
+              757.2213134765625,
+              369.4981384277344
+            ],
+            "model": "yolo11n-coco",
+            "track_id": null
+          },
+          {
+            "label": "person",
+            "confidence": 0.7949405908584595,
+            "box": [
+              438.7052001953125,
+              231.8218536376953,
+              480.5162353515625,
+              316.7677917480469
+            ],
+            "model": "yolo11n-coco",
+            "track_id": null
+          },
+          {
+            "label": "person",
+            "confidence": 0.7636285424232483,
+            "box": [
+              363.1481628417969,
+              192.48150634765625,
+              396.6617431640625,
+              275.98931884765625
+            ],
+            "model": "yolo11n-coco",
+            "track_id": "person:12"
+          },
+          {
+            "label": "truck",
+            "confidence": 0.7603814005851746,
+            "box": [
+              652.1768798828125,
+              43.31283187866211,
+              722.58837890625,
+              100.10753631591797
+            ],
+            "model": "yolo11n-coco",
+            "track_id": "truck:1"
+          },
+          {
+            "label": "car",
+            "confidence": 0.7282193899154663,
+            "box": [
+              733.8993530273438,
+              51.19976806640625,
+              767.8567504882812,
+              93.94147491455078
+            ],
+            "model": "yolo11n-coco",
+            "track_id": "car:1"
+          },
+          {
+            "label": "road_accident_severe_candidate",
+            "confidence": 0.6734095811843872,
+            "box": [
+              0.0,
+              0.0,
+              95.1968765258789,
+              75.54985046386719
+            ],
+            "model": "road-anomaly",
+            "track_id": "road_accident_severe_candidate:1"
+          }
+        ],
+        "events": [],
+        "model_latency_ms": {
+          "yolo11n-coco": 32.64954199994463,
+          "firewatch": 162.629625000136,
+          "road-anomaly": 181.36325000000397
+        },
+        "latency_ms": 377.8749580001204
+      },
+      {
+        "width": 768,
+        "height": 576,
+        "timestamp_seconds": 2.4,
+        "detections": [
+          {
+            "label": "person",
+            "confidence": 0.807977557182312,
+            "box": [
+              698.2672729492188,
+              261.4454650878906,
+              731.77587890625,
+              359.46929931640625
+            ],
+            "model": "yolo11n-coco",
+            "track_id": "person:16"
+          },
+          {
+            "label": "person",
+            "confidence": 0.7805361151695251,
+            "box": [
+              663.0055541992188,
+              262.6623840332031,
+              697.9195556640625,
+              366.3458557128906
+            ],
+            "model": "yolo11n-coco",
+            "track_id": null
+          },
+          {
+            "label": "truck",
+            "confidence": 0.7608706951141357,
+            "box": [
+              652.2455444335938,
+              43.30352020263672,
+              722.6273803710938,
+              100.13531494140625
+            ],
+            "model": "yolo11n-coco",
+            "track_id": "truck:1"
+          },
+          {
+            "label": "person",
+            "confidence": 0.7365846633911133,
+            "box": [
+              371.2935791015625,
+              186.97174072265625,
+              398.7930908203125,
+              271.3978576660156
+            ],
+            "model": "yolo11n-coco",
+            "track_id": "person:12"
+          },
+          {
+            "label": "car",
+            "confidence": 0.7357141375541687,
+            "box": [
+              733.8819580078125,
+              51.162994384765625,
+              767.8638305664062,
+              93.79314422607422
+            ],
+            "model": "yolo11n-coco",
+            "track_id": "car:1"
+          },
+          {
+            "label": "person",
+            "confidence": 0.4644038677215576,
+            "box": [
+              393.33343505859375,
+              178.32089233398438,
+              415.2245788574219,
+              253.85430908203125
+            ],
+            "model": "yolo11n-coco",
+            "track_id": null
+          },
+          {
+            "label": "person",
+            "confidence": 0.37680181860923767,
+            "box": [
+              412.1708984375,
+              201.11708068847656,
+              448.451416015625,
+              310.63330078125
+            ],
+            "model": "yolo11n-coco",
+            "track_id": null
+          },
+          {
+            "label": "road_accident_severe_candidate",
+            "confidence": 0.6459733247756958,
+            "box": [
+              0.0,
+              0.0,
+              95.33406829833984,
+              75.42237091064453
+            ],
+            "model": "road-anomaly",
+            "track_id": "road_accident_severe_candidate:1"
+          },
+          {
+            "label": "road_accident_severe_candidate",
+            "confidence": 0.5052970051765442,
+            "box": [
+              367.6513366699219,
+              168.8128662109375,
+              437.3575744628906,
+              269.6936950683594
+            ],
+            "model": "road-anomaly",
+            "track_id": null
+          }
+        ],
+        "events": [],
+        "model_latency_ms": {
+          "yolo11n-coco": 33.30791700000191,
+          "firewatch": 156.64591699987795,
+          "road-anomaly": 178.23650000013913
+        },
+        "latency_ms": 369.2454170000019
+      },
+      {
+        "width": 768,
+        "height": 576,
+        "timestamp_seconds": 2.7,
+        "detections": [
+          {
+            "label": "person",
+            "confidence": 0.7990111708641052,
+            "box": [
+              682.1150512695312,
+              257.0310363769531,
+              721.8663940429688,
+              356.80462646484375
+            ],
+            "model": "yolo11n-coco",
+            "track_id": "person:16"
+          },
+          {
+            "label": "truck",
+            "confidence": 0.7795054912567139,
+            "box": [
+              652.260498046875,
+              43.3101921081543,
+              722.5739135742188,
+              100.1893310546875
+            ],
+            "model": "yolo11n-coco",
+            "track_id": "truck:1"
+          },
+          {
+            "label": "person",
+            "confidence": 0.7708898782730103,
+            "box": [
+              373.8355712890625,
+              185.1383514404297,
+              402.76409912109375,
+              270.1025085449219
+            ],
+            "model": "yolo11n-coco",
+            "track_id": "person:12"
+          },
+          {
+            "label": "person",
+            "confidence": 0.7503461837768555,
+            "box": [
+              645.0199584960938,
+              258.87408447265625,
+              684.0703125,
+              361.9677429199219
+            ],
+            "model": "yolo11n-coco",
+            "track_id": "person:2"
+          },
+          {
+            "label": "car",
+            "confidence": 0.7352822422981262,
+            "box": [
+              733.8211669921875,
+              51.209373474121094,
+              767.8587036132812,
+              93.92273712158203
+            ],
+            "model": "yolo11n-coco",
+            "track_id": "car:1"
+          },
+          {
+            "label": "road_accident_severe_candidate",
+            "confidence": 0.6531561613082886,
+            "box": [
+              0.0,
+              0.0,
+              95.38119506835938,
+              75.58192443847656
+            ],
+            "model": "road-anomaly",
+            "track_id": "road_accident_severe_candidate:1"
+          }
+        ],
+        "events": [],
+        "model_latency_ms": {
+          "yolo11n-coco": 26.87237500003903,
+          "firewatch": 155.22987499980445,
+          "road-anomaly": 174.3695000000116
+        },
+        "latency_ms": 357.4770840000383
+      },
+      {
+        "width": 768,
+        "height": 576,
+        "timestamp_seconds": 3.0,
+        "detections": [
+          {
+            "label": "person",
+            "confidence": 0.8546797037124634,
+            "box": [
+              628.0699462890625,
+              252.24896240234375,
+              665.1600952148438,
+              353.99798583984375
+            ],
+            "model": "yolo11n-coco",
+            "track_id": "person:2"
+          },
+          {
+            "label": "person",
+            "confidence": 0.8072854280471802,
+            "box": [
+              666.434326171875,
+              249.80633544921875,
+              697.7333374023438,
+              344.7874450683594
+            ],
+            "model": "yolo11n-coco",
+            "track_id": "person:16"
+          },
+          {
+            "label": "person",
+            "confidence": 0.8043538331985474,
+            "box": [
+              378.0527648925781,
+              178.9922332763672,
+              408.8813781738281,
+              265.4765930175781
+            ],
+            "model": "yolo11n-coco",
+            "track_id": "person:12"
+          },
+          {
+            "label": "truck",
+            "confidence": 0.7597325444221497,
+            "box": [
+              652.2074584960938,
+              43.304527282714844,
+              722.5018310546875,
+              100.13108825683594
+            ],
+            "model": "yolo11n-coco",
+            "track_id": "truck:1"
+          },
+          {
+            "label": "car",
+            "confidence": 0.7356351613998413,
+            "box": [
+              733.8862915039062,
+              51.12614440917969,
+              767.8574829101562,
+              93.82035064697266
+            ],
+            "model": "yolo11n-coco",
+            "track_id": "car:1"
+          },
+          {
+            "label": "person",
+            "confidence": 0.28257817029953003,
+            "box": [
+              400.45050048828125,
+              231.63894653320312,
+              428.26531982421875,
+              295.32879638671875
+            ],
+            "model": "yolo11n-coco",
+            "track_id": null
+          },
+          {
+            "label": "road_accident_severe_candidate",
+            "confidence": 0.642695963382721,
+            "box": [
+              0.0,
+              0.0,
+              95.33474731445312,
+              75.77316284179688
+            ],
+            "model": "road-anomaly",
+            "track_id": "road_accident_severe_candidate:1"
+          }
+        ],
+        "events": [
+          {
+            "type": "restricted_zone",
+            "zone": "Verification area",
+            "human_review_required": true,
+            "detection": {
+              "label": "person",
+              "confidence": 0.8043538331985474,
+              "box": [
+                378.0527648925781,
+                178.9922332763672,
+                408.8813781738281,
+                265.4765930175781
+              ],
+              "model": "yolo11n-coco",
+              "track_id": "person:12"
+            },
+            "first_seen_seconds": 2.0,
+            "timestamp_seconds": 3.0
+          }
+        ],
+        "model_latency_ms": {
+          "yolo11n-coco": 33.83283300013318,
+          "firewatch": 157.34137499998724,
+          "road-anomaly": 175.34504199988987
+        },
+        "latency_ms": 367.4676250000175
+      },
+      {
+        "width": 768,
+        "height": 576,
+        "timestamp_seconds": 3.4,
+        "detections": [
+          {
+            "label": "person",
+            "confidence": 0.8075005412101746,
+            "box": [
+              639.8717651367188,
+              241.4967803955078,
+              670.3847045898438,
+              337.6878662109375
+            ],
+            "model": "yolo11n-coco",
+            "track_id": "person:2"
+          },
+          {
+            "label": "person",
+            "confidence": 0.8003543019294739,
+            "box": [
+              608.2774658203125,
+              243.16761779785156,
+              643.6055297851562,
+              343.09295654296875
+            ],
+            "model": "yolo11n-coco",
+            "track_id": null
+          },
+          {
+            "label": "truck",
+            "confidence": 0.7647433876991272,
+            "box": [
+              652.2782592773438,
+              43.31743621826172,
+              722.5699462890625,
+              100.10531616210938
+            ],
+            "model": "yolo11n-coco",
+            "track_id": "truck:1"
+          },
+          {
+            "label": "car",
+            "confidence": 0.7472151517868042,
+            "box": [
+              733.9486694335938,
+              51.22111129760742,
+              767.852783203125,
+              93.91290283203125
+            ],
+            "model": "yolo11n-coco",
+            "track_id": "car:1"
+          },
+          {
+            "label": "person",
+            "confidence": 0.6541746258735657,
+            "box": [
+              378.374755859375,
+              178.36630249023438,
+              400.5965881347656,
+              260.0532531738281
+            ],
+            "model": "yolo11n-coco",
+            "track_id": "person:12"
+          },
+          {
+            "label": "person",
+            "confidence": 0.4868394434452057,
+            "box": [
+              391.1434631347656,
+              184.7391815185547,
+              416.021484375,
+              266.01025390625
+            ],
+            "model": "yolo11n-coco",
+            "track_id": "person:3"
+          },
+          {
+            "label": "road_accident_severe_candidate",
+            "confidence": 0.60516756772995,
+            "box": [
+              0.0,
+              0.01058156881481409,
+              95.29531860351562,
+              75.82699584960938
+            ],
+            "model": "road-anomaly",
+            "track_id": "road_accident_severe_candidate:1"
+          },
+          {
+            "label": "road_accident_severe_candidate",
+            "confidence": 0.5816253423690796,
+            "box": [
+              608.2047119140625,
+              234.6068572998047,
+              675.8731079101562,
+              346.2135314941406
+            ],
+            "model": "road-anomaly",
+            "track_id": null
+          }
+        ],
+        "events": [],
+        "model_latency_ms": {
+          "yolo11n-coco": 29.588958999966053,
+          "firewatch": 165.17658399993707,
+          "road-anomaly": 190.60683299994707
+        },
+        "latency_ms": 386.4422500000728
+      },
+      {
+        "width": 768,
+        "height": 576,
+        "timestamp_seconds": 3.7,
+        "detections": [
+          {
+            "label": "person",
+            "confidence": 0.8197068572044373,
+            "box": [
+              592.380615234375,
+              240.18344116210938,
+              632.5194702148438,
+              336.7194519042969
+            ],
+            "model": "yolo11n-coco",
+            "track_id": "person:23"
+          },
+          {
+            "label": "person",
+            "confidence": 0.8012277483940125,
+            "box": [
+              393.2363586425781,
+              182.95877075195312,
+              418.4236145019531,
+              261.5584716796875
+            ],
+            "model": "yolo11n-coco",
+            "track_id": "person:12"
+          },
+          {
+            "label": "person",
+            "confidence": 0.7856701612472534,
+            "box": [
+              620.8758544921875,
+              237.095947265625,
+              653.4180908203125,
+              330.5072326660156
+            ],
+            "model": "yolo11n-coco",
+            "track_id": "person:2"
+          },
+          {
+            "label": "truck",
+            "confidence": 0.7584936618804932,
+            "box": [
+              652.335205078125,
+              43.30842590332031,
+              722.5783081054688,
+              100.00582122802734
+            ],
+            "model": "yolo11n-coco",
+            "track_id": "truck:1"
+          },
+          {
+            "label": "car",
+            "confidence": 0.7356805801391602,
+            "box": [
+              733.9338989257812,
+              51.24637985229492,
+              767.8564453125,
+              93.94327545166016
+            ],
+            "model": "yolo11n-coco",
+            "track_id": "car:1"
+          },
+          {
+            "label": "person",
+            "confidence": 0.7060427665710449,
+            "box": [
+              374.71746826171875,
+              180.6661376953125,
+              400.7178649902344,
+              258.7539978027344
+            ],
+            "model": "yolo11n-coco",
+            "track_id": "person:3"
+          },
+          {
+            "label": "road_accident_severe_candidate",
+            "confidence": 0.741573691368103,
+            "box": [
+              592.0486450195312,
+              226.4773406982422,
+              657.4471435546875,
+              339.3546447753906
+            ],
+            "model": "road-anomaly",
+            "track_id": "road_accident_severe_candidate:3"
+          },
+          {
+            "label": "road_accident_severe_candidate",
+            "confidence": 0.6249673366546631,
+            "box": [
+              0.0,
+              0.0,
+              95.28779602050781,
+              75.88653564453125
+            ],
+            "model": "road-anomaly",
+            "track_id": "road_accident_severe_candidate:1"
+          },
+          {
+            "label": "road_accident_severe_candidate",
+            "confidence": 0.3377593159675598,
+            "box": [
+              369.60797119140625,
+              166.0055389404297,
+              451.2003479003906,
+              274.945068359375
+            ],
+            "model": "road-anomaly",
+            "track_id": null
+          }
+        ],
+        "events": [
+          {
+            "type": "restricted_zone",
+            "zone": "Verification area",
+            "human_review_required": true,
+            "detection": {
+              "label": "person",
+              "confidence": 0.7856701612472534,
+              "box": [
+                620.8758544921875,
+                237.095947265625,
+                653.4180908203125,
+                330.5072326660156
+              ],
+              "model": "yolo11n-coco",
+              "track_id": "person:2"
+            },
+            "first_seen_seconds": 2.7,
+            "timestamp_seconds": 3.7
+          }
+        ],
+        "model_latency_ms": {
+          "yolo11n-coco": 34.32695800006513,
+          "firewatch": 167.36458299988044,
+          "road-anomaly": 183.6820409998836
+        },
+        "latency_ms": 386.53037499989296
+      },
+      {
+        "width": 768,
+        "height": 576,
+        "timestamp_seconds": 4.0,
+        "detections": [
+          {
+            "label": "person",
+            "confidence": 0.8154160976409912,
+            "box": [
+              567.8460083007812,
+              235.14532470703125,
+              604.7664184570312,
+              331.4620666503906
+            ],
+            "model": "yolo11n-coco",
+            "track_id": null
+          },
+          {
+            "label": "person",
+            "confidence": 0.8090991973876953,
+            "box": [
+              736.1166381835938,
+              283.1026611328125,
+              767.8185424804688,
+              394.7865295410156
+            ],
+            "model": "yolo11n-coco",
+            "track_id": null
+          },
+          {
+            "label": "person",
+            "confidence": 0.7788839936256409,
+            "box": [
+              601.6978759765625,
+              233.08331298828125,
+              635.1719360351562,
+              325.3001403808594
+            ],
+            "model": "yolo11n-coco",
+            "track_id": "person:23"
+          },
+          {
+            "label": "truck",
+            "confidence": 0.7617681622505188,
+            "box": [
+              652.3841552734375,
+              43.3049201965332,
+              722.5504760742188,
+              100.03255462646484
+            ],
+            "model": "yolo11n-coco",
+            "track_id": "truck:1"
+          },
+          {
+            "label": "car",
+            "confidence": 0.7330480217933655,
+            "box": [
+              733.88232421875,
+              51.200721740722656,
+              767.8561401367188,
+              93.87586975097656
+            ],
+            "model": "yolo11n-coco",
+            "track_id": "car:1"
+          },
+          {
+            "label": "person",
+            "confidence": 0.7161056995391846,
+            "box": [
+              376.269287109375,
+              178.7875213623047,
+              401.4454345703125,
+              256.306396484375
+            ],
+            "model": "yolo11n-coco",
+            "track_id": "person:3"
+          },
+          {
+            "label": "person",
+            "confidence": 0.6684199571609497,
+            "box": [
+              395.5987548828125,
+              183.98936462402344,
+              419.0257873535156,
+              261.8531188964844
+            ],
+            "model": "yolo11n-coco",
+            "track_id": "person:12"
+          },
+          {
+            "label": "person",
+            "confidence": 0.6607694029808044,
+            "box": [
+              439.01068115234375,
+              187.63975524902344,
+              459.490234375,
+              267.89202880859375
+            ],
+            "model": "yolo11n-coco",
+            "track_id": null
+          },
+          {
+            "label": "road_accident_severe_candidate",
+            "confidence": 0.6177612543106079,
+            "box": [
+              371.2285461425781,
+              164.81568908691406,
+              463.6971130371094,
+              269.37060546875
+            ],
+            "model": "road-anomaly",
+            "track_id": "road_accident_severe_candidate:4"
+          },
+          {
+            "label": "road_accident_severe_candidate",
+            "confidence": 0.615476131439209,
+            "box": [
+              0.0,
+              0.0,
+              95.20954132080078,
+              75.8572769165039
+            ],
+            "model": "road-anomaly",
+            "track_id": "road_accident_severe_candidate:1"
+          }
+        ],
+        "events": [],
+        "model_latency_ms": {
+          "yolo11n-coco": 40.45262499994351,
+          "firewatch": 168.28141700011656,
+          "road-anomaly": 179.14949999999408
+        },
+        "latency_ms": 389.00633399998696
+      },
+      {
+        "width": 768,
+        "height": 576,
+        "timestamp_seconds": 4.4,
+        "detections": [
+          {
+            "label": "person",
+            "confidence": 0.8612279295921326,
+            "box": [
+              711.8228759765625,
+              272.544921875,
+              754.4815063476562,
+              388.5103759765625
+            ],
+            "model": "yolo11n-coco",
+            "track_id": null
+          },
+          {
+            "label": "person",
+            "confidence": 0.843435525894165,
+            "box": [
+              578.8832397460938,
+              226.0313262939453,
+              617.7958374023438,
+              315.8177795410156
+            ],
+            "model": "yolo11n-coco",
+            "track_id": "person:23"
+          },
+          {
+            "label": "person",
+            "confidence": 0.7823238968849182,
+            "box": [
+              379.2646179199219,
+              176.7605743408203,
+              410.16943359375,
+              257.0271911621094
+            ],
+            "model": "yolo11n-coco",
+            "track_id": "person:12"
+          },
+          {
+            "label": "person",
+            "confidence": 0.7807360887527466,
+            "box": [
+              543.6029663085938,
+              226.24142456054688,
+              579.7600708007812,
+              320.9924011230469
+            ],
+            "model": "yolo11n-coco",
+            "track_id": null
+          },
+          {
+            "label": "person",
+            "confidence": 0.7673670649528503,
+            "box": [
+              441.9302673339844,
+              185.47723388671875,
+              471.7834777832031,
+              262.2864685058594
+            ],
+            "model": "yolo11n-coco",
+            "track_id": "person:26"
+          },
+          {
+            "label": "truck",
+            "confidence": 0.7614025473594666,
+            "box": [
+              652.3781127929688,
+              43.3095817565918,
+              722.5081176757812,
+              100.09490203857422
+            ],
+            "model": "yolo11n-coco",
+            "track_id": "truck:1"
+          },
+          {
+            "label": "car",
+            "confidence": 0.7214115262031555,
+            "box": [
+              734.0028686523438,
+              51.197059631347656,
+              767.8589477539062,
+              93.93730163574219
+            ],
+            "model": "yolo11n-coco",
+            "track_id": "car:1"
+          },
+          {
+            "label": "road_accident_severe_candidate",
+            "confidence": 0.567081868648529,
+            "box": [
+              0.0,
+              0.0,
+              95.22071075439453,
+              76.01579284667969
+            ],
+            "model": "road-anomaly",
+            "track_id": "road_accident_severe_candidate:1"
+          }
+        ],
+        "events": [],
+        "model_latency_ms": {
+          "yolo11n-coco": 33.52025000003778,
+          "firewatch": 158.58074999982819,
+          "road-anomaly": 175.45683299999837
+        },
+        "latency_ms": 368.76025000015034
+      },
+      {
+        "width": 768,
+        "height": 576,
+        "timestamp_seconds": 4.7,
+        "detections": [
+          {
+            "label": "person",
+            "confidence": 0.8537065982818604,
+            "box": [
+              521.237060546875,
+              220.5952606201172,
+              557.8377685546875,
+              312.0959777832031
+            ],
+            "model": "yolo11n-coco",
+            "track_id": null
+          },
+          {
+            "label": "person",
+            "confidence": 0.8367313146591187,
+            "box": [
+              698.614013671875,
+              262.0618591308594,
+              729.2814331054688,
+              377.7930908203125
+            ],
+            "model": "yolo11n-coco",
+            "track_id": null
+          },
+          {
+            "label": "person",
+            "confidence": 0.8063013553619385,
+            "box": [
+              571.6800537109375,
+              218.4869384765625,
+              598.8792724609375,
+              305.61907958984375
+            ],
+            "model": "yolo11n-coco",
+            "track_id": "person:23"
+          },
+          {
+            "label": "person",
+            "confidence": 0.789151668548584,
+            "box": [
+              376.4029541015625,
+              178.23208618164062,
+              403.00994873046875,
+              258.06512451171875
+            ],
+            "model": "yolo11n-coco",
+            "track_id": "person:12"
+          },
+          {
+            "label": "truck",
+            "confidence": 0.7603965401649475,
+            "box": [
+              652.4161987304688,
+              43.350440979003906,
+              722.4845581054688,
+              100.13573455810547
+            ],
+            "model": "yolo11n-coco",
+            "track_id": "truck:1"
+          },
+          {
+            "label": "person",
+            "confidence": 0.7596089243888855,
+            "box": [
+              441.7454833984375,
+              180.58059692382812,
+              470.5816650390625,
+              250.7798614501953
+            ],
+            "model": "yolo11n-coco",
+            "track_id": "person:26"
+          },
+          {
+            "label": "car",
+            "confidence": 0.7283044457435608,
+            "box": [
+              733.9904174804688,
+              51.16751480102539,
+              767.86083984375,
+              94.0228271484375
+            ],
+            "model": "yolo11n-coco",
+            "track_id": "car:1"
+          },
+          {
+            "label": "road_accident_severe_candidate",
+            "confidence": 0.6309019327163696,
+            "box": [
+              0.0,
+              0.004413805436342955,
+              95.23503875732422,
+              75.75057983398438
+            ],
+            "model": "road-anomaly",
+            "track_id": "road_accident_severe_candidate:1"
+          }
+        ],
+        "events": [
+          {
+            "type": "restricted_zone",
+            "zone": "Verification area",
+            "human_review_required": true,
+            "detection": {
+              "label": "person",
+              "confidence": 0.8063013553619385,
+              "box": [
+                571.6800537109375,
+                218.4869384765625,
+                598.8792724609375,
+                305.61907958984375
+              ],
+              "model": "yolo11n-coco",
+              "track_id": "person:23"
+            },
+            "first_seen_seconds": 3.7,
+            "timestamp_seconds": 4.7
+          }
+        ],
+        "model_latency_ms": {
+          "yolo11n-coco": 39.92449999987002,
+          "firewatch": 156.82854200008478,
+          "road-anomaly": 175.51575000015873
+        },
+        "latency_ms": 373.3407499998975
+      },
+      {
+        "width": 768,
+        "height": 576,
+        "timestamp_seconds": 5.0,
+        "detections": [
+          {
+            "label": "person",
+            "confidence": 0.8470109701156616,
+            "box": [
+              668.1605834960938,
+              257.1500549316406,
+              714.3389282226562,
+              371.2037658691406
+            ],
+            "model": "yolo11n-coco",
+            "track_id": null
+          },
+          {
+            "label": "person",
+            "confidence": 0.8239935636520386,
+            "box": [
+              554.2766723632812,
+              215.29307556152344,
+              586.505859375,
+              301.6305847167969
+            ],
+            "model": "yolo11n-coco",
+            "track_id": "person:23"
+          },
+          {
+            "label": "person",
+            "confidence": 0.8064244985580444,
+            "box": [
+              504.3802185058594,
+              216.72817993164062,
+              540.6802368164062,
+              307.5361022949219
+            ],
+            "model": "yolo11n-coco",
+            "track_id": null
+          },
+          {
+            "label": "person",
+            "confidence": 0.7790019512176514,
+            "box": [
+              372.5269775390625,
+              179.4032440185547,
+              401.50152587890625,
+              258.6937255859375
+            ],
+            "model": "yolo11n-coco",
+            "track_id": "person:12"
+          },
+          {
+            "label": "truck",
+            "confidence": 0.7783515453338623,
+            "box": [
+              652.388671875,
+              43.31813049316406,
+              722.5784301757812,
+              100.21731567382812
+            ],
+            "model": "yolo11n-coco",
+            "track_id": "truck:1"
+          },
+          {
+            "label": "car",
+            "confidence": 0.7264077663421631,
+            "box": [
+              733.994384765625,
+              51.170555114746094,
+              767.8548583984375,
+              94.03546905517578
+            ],
+            "model": "yolo11n-coco",
+            "track_id": "car:1"
+          },
+          {
+            "label": "person",
+            "confidence": 0.6679548025131226,
+            "box": [
+              430.8536682128906,
+              174.87063598632812,
+              458.1327209472656,
+              246.312744140625
+            ],
+            "model": "yolo11n-coco",
+            "track_id": null
+          },
+          {
+            "label": "road_accident_severe_candidate",
+            "confidence": 0.617195188999176,
+            "box": [
+              0.0,
+              0.0,
+              95.20759582519531,
+              76.1612319946289
+            ],
+            "model": "road-anomaly",
+            "track_id": "road_accident_severe_candidate:1"
+          },
+          {
+            "label": "road_accident_severe_candidate",
+            "confidence": 0.4321794807910919,
+            "box": [
+              367.3964538574219,
+              166.0751495361328,
+              461.185791015625,
+              264.27215576171875
+            ],
+            "model": "road-anomaly",
+            "track_id": "road_accident_severe_candidate:4"
+          }
+        ],
+        "events": [],
+        "model_latency_ms": {
+          "yolo11n-coco": 29.041375000133485,
+          "firewatch": 163.97745799986296,
+          "road-anomaly": 183.83445900008155
+        },
+        "latency_ms": 377.97362499986775
+      },
+      {
+        "width": 768,
+        "height": 576,
+        "timestamp_seconds": 5.4,
+        "detections": [
+          {
+            "label": "person",
+            "confidence": 0.8775250911712646,
+            "box": [
+              643.0256958007812,
+              249.1000518798828,
+              683.4963989257812,
+              360.65728759765625
+            ],
+            "model": "yolo11n-coco",
+            "track_id": null
+          },
+          {
+            "label": "person",
+            "confidence": 0.8313146829605103,
+            "box": [
+              531.6693725585938,
+              209.6071014404297,
+              564.3787231445312,
+              296.6410217285156
+            ],
+            "model": "yolo11n-coco",
+            "track_id": "person:23"
+          },
+          {
+            "label": "person",
+            "confidence": 0.8183592557907104,
+            "box": [
+              490.61016845703125,
+              211.92623901367188,
+              523.7039794921875,
+              301.6288757324219
+            ],
+            "model": "yolo11n-coco",
+            "track_id": null
+          },
+          {
+            "label": "truck",
+            "confidence": 0.7680094838142395,
+            "box": [
+              652.4354248046875,
+              43.3460807800293,
+              722.6266479492188,
+              100.18971252441406
+            ],
+            "model": "yolo11n-coco",
+            "track_id": "truck:1"
+          },
+          {
+            "label": "car",
+            "confidence": 0.7301177978515625,
+            "box": [
+              733.8790893554688,
+              51.18636703491211,
+              767.8546752929688,
+              93.9935302734375
+            ],
+            "model": "yolo11n-coco",
+            "track_id": "car:1"
+          },
+          {
+            "label": "person",
+            "confidence": 0.7220643758773804,
+            "box": [
+              375.26806640625,
+              179.01251220703125,
+              396.3675537109375,
+              258.0039978027344
+            ],
+            "model": "yolo11n-coco",
+            "track_id": "person:12"
+          },
+          {
+            "label": "person",
+            "confidence": 0.261145681142807,
+            "box": [
+              403.3927001953125,
+              177.1460418701172,
+              420.6376647949219,
+              256.67413330078125
+            ],
+            "model": "yolo11n-coco",
+            "track_id": null
+          },
+          {
+            "label": "road_accident_severe_candidate",
+            "confidence": 0.6662886142730713,
+            "box": [
+              0.0,
+              0.0,
+              95.14305114746094,
+              76.18291473388672
+            ],
+            "model": "road-anomaly",
+            "track_id": "road_accident_severe_candidate:1"
+          }
+        ],
+        "events": [],
+        "model_latency_ms": {
+          "yolo11n-coco": 33.49841700014622,
+          "firewatch": 155.03129199987598,
+          "road-anomaly": 174.35054099996705
+        },
+        "latency_ms": 363.9177079999172
+      },
+      {
+        "width": 768,
+        "height": 576,
+        "timestamp_seconds": 5.7,
+        "detections": [
+          {
+            "label": "person",
+            "confidence": 0.8779906630516052,
+            "box": [
+              470.58563232421875,
+              207.48765563964844,
+              511.70855712890625,
+              297.31787109375
+            ],
+            "model": "yolo11n-coco",
+            "track_id": "person:35"
+          },
+          {
+            "label": "person",
+            "confidence": 0.8247023224830627,
+            "box": [
+              632.5747680664062,
+              239.19422912597656,
+              663.4727172851562,
+              347.556640625
+            ],
+            "model": "yolo11n-coco",
+            "track_id": null
+          },
+          {
+            "label": "person",
+            "confidence": 0.8035300374031067,
+            "box": [
+              515.197998046875,
+              206.6337890625,
+              550.0233764648438,
+              289.6653747558594
+            ],
+            "model": "yolo11n-coco",
+            "track_id": "person:23"
+          },
+          {
+            "label": "truck",
+            "confidence": 0.7682643532752991,
+            "box": [
+              652.3246459960938,
+              43.33256149291992,
+              722.5205688476562,
+              100.17034912109375
+            ],
+            "model": "yolo11n-coco",
+            "track_id": "truck:1"
+          },
+          {
+            "label": "car",
+            "confidence": 0.7206043004989624,
+            "box": [
+              733.740234375,
+              51.01863098144531,
+              767.84765625,
+              93.83415985107422
+            ],
+            "model": "yolo11n-coco",
+            "track_id": "car:1"
+          },
+          {
+            "label": "person",
+            "confidence": 0.6774144768714905,
+            "box": [
+              377.7176208496094,
+              175.02894592285156,
+              403.1069641113281,
+              256.1944885253906
+            ],
+            "model": "yolo11n-coco",
+            "track_id": "person:12"
+          },
+          {
+            "label": "road_accident_severe_candidate",
+            "confidence": 0.6516212821006775,
+            "box": [
+              0.0,
+              0.0,
+              95.21046447753906,
+              76.0389175415039
+            ],
+            "model": "road-anomaly",
+            "track_id": "road_accident_severe_candidate:1"
+          },
+          {
+            "label": "road_accident_severe_candidate",
+            "confidence": 0.469719797372818,
+            "box": [
+              374.89044189453125,
+              163.1182861328125,
+              440.5667724609375,
+              265.89788818359375
+            ],
+            "model": "road-anomaly",
+            "track_id": "road_accident_severe_candidate:4"
+          }
+        ],
+        "events": [],
+        "model_latency_ms": {
+          "yolo11n-coco": 35.09525000004032,
+          "firewatch": 156.2325840000085,
+          "road-anomaly": 174.82858299990767
+        },
+        "latency_ms": 367.3511659999349
+      },
+      {
+        "width": 768,
+        "height": 576,
+        "timestamp_seconds": 6.0,
+        "detections": [
+          {
+            "label": "person",
+            "confidence": 0.8549436330795288,
+            "box": [
+              466.4162292480469,
+              201.93820190429688,
+              500.4145202636719,
+              290.6260070800781
+            ],
+            "model": "yolo11n-coco",
+            "track_id": "person:35"
+          },
+          {
+            "label": "person",
+            "confidence": 0.8397714495658875,
+            "box": [
+              615.1732788085938,
+              232.91038513183594,
+              651.0822143554688,
+              341.74530029296875
+            ],
+            "model": "yolo11n-coco",
+            "track_id": null
+          },
+          {
+            "label": "person",
+            "confidence": 0.795360267162323,
+            "box": [
+              503.7060852050781,
+              201.44886779785156,
+              532.2073974609375,
+              283.6827087402344
+            ],
+            "model": "yolo11n-coco",
+            "track_id": "person:23"
+          },
+          {
+            "label": "truck",
+            "confidence": 0.7769199013710022,
+            "box": [
+              652.2677001953125,
+              43.30941390991211,
+              722.5596923828125,
+              100.18911743164062
+            ],
+            "model": "yolo11n-coco",
+            "track_id": "truck:1"
+          },
+          {
+            "label": "car",
+            "confidence": 0.720565915107727,
+            "box": [
+              733.7494506835938,
+              51.108463287353516,
+              767.8501586914062,
+              93.8891372680664
+            ],
+            "model": "yolo11n-coco",
+            "track_id": "car:1"
+          },
+          {
+            "label": "person",
+            "confidence": 0.6610185503959656,
+            "box": [
+              365.2515563964844,
+              169.65660095214844,
+              383.1163330078125,
+              236.76416015625
+            ],
+            "model": "yolo11n-coco",
+            "track_id": null
+          },
+          {
+            "label": "person",
+            "confidence": 0.6168136596679688,
+            "box": [
+              378.9593200683594,
+              179.6876678466797,
+              397.2054443359375,
+              260.1790466308594
+            ],
+            "model": "yolo11n-coco",
+            "track_id": "person:12"
+          },
+          {
+            "label": "person",
+            "confidence": 0.5012161731719971,
+            "box": [
+              400.8513488769531,
+              182.6682586669922,
+              423.3066711425781,
+              262.6716003417969
+            ],
+            "model": "yolo11n-coco",
+            "track_id": null
+          },
+          {
+            "label": "road_accident_severe_candidate",
+            "confidence": 0.6821932792663574,
+            "box": [
+              0.0,
+              0.0,
+              95.12837982177734,
+              76.30168151855469
+            ],
+            "model": "road-anomaly",
+            "track_id": "road_accident_severe_candidate:1"
+          }
+        ],
+        "events": [],
+        "model_latency_ms": {
+          "yolo11n-coco": 43.53662500011524,
+          "firewatch": 155.74212500018803,
+          "road-anomaly": 175.26620800003911
+        },
+        "latency_ms": 375.60545800010914
+      },
+      {
+        "width": 768,
+        "height": 576,
+        "timestamp_seconds": 6.4,
+        "detections": [
+          {
+            "label": "person",
+            "confidence": 0.8585211634635925,
+            "box": [
+              604.0579833984375,
+              224.7880096435547,
+              637.029296875,
+              331.8498229980469
+            ],
+            "model": "yolo11n-coco",
+            "track_id": "person:38"
+          },
+          {
+            "label": "person",
+            "confidence": 0.8446396589279175,
+            "box": [
+              493.3536071777344,
+              196.8566436767578,
+              519.0762329101562,
+              275.7392883300781
+            ],
+            "model": "yolo11n-coco",
+            "track_id": "person:23"
+          },
+          {
+            "label": "person",
+            "confidence": 0.8396235704421997,
+            "box": [
+              458.09869384765625,
+              198.0923309326172,
+              490.1910705566406,
+              284.4251708984375
+            ],
+            "model": "yolo11n-coco",
+            "track_id": "person:35"
+          },
+          {
+            "label": "truck",
+            "confidence": 0.773285448551178,
+            "box": [
+              652.2804565429688,
+              43.288394927978516,
+              722.5718383789062,
+              100.16462707519531
+            ],
+            "model": "yolo11n-coco",
+            "track_id": "truck:1"
+          },
+          {
+            "label": "person",
+            "confidence": 0.7596956491470337,
+            "box": [
+              334.54498291015625,
+              167.62445068359375,
+              356.3878479003906,
+              236.78558349609375
+            ],
+            "model": "yolo11n-coco",
+            "track_id": null
+          },
+          {
+            "label": "car",
+            "confidence": 0.7171755433082581,
+            "box": [
+              733.8968505859375,
+              51.20159912109375,
+              767.851318359375,
+              94.04654693603516
+            ],
+            "model": "yolo11n-coco",
+            "track_id": "car:1"
+          },
+          {
+            "label": "person",
+            "confidence": 0.7101224660873413,
+            "box": [
+              372.5010681152344,
+              180.0381622314453,
+              400.22528076171875,
+              259.89971923828125
+            ],
+            "model": "yolo11n-coco",
+            "track_id": "person:12"
+          },
+          {
+            "label": "road_accident_severe_candidate",
+            "confidence": 0.7015994787216187,
+            "box": [
+              0.0,
+              0.0,
+              95.07360076904297,
+              76.17387390136719
+            ],
+            "model": "road-anomaly",
+            "track_id": "road_accident_severe_candidate:1"
+          }
+        ],
+        "events": [],
+        "model_latency_ms": {
+          "yolo11n-coco": 29.273749999902066,
+          "firewatch": 155.796250000094,
+          "road-anomaly": 173.99424999985058
+        },
+        "latency_ms": 360.1224589999674
+      },
+      {
+        "width": 768,
+        "height": 576,
+        "timestamp_seconds": 6.7,
+        "detections": [
+          {
+            "label": "person",
+            "confidence": 0.8409889936447144,
+            "box": [
+              448.44305419921875,
+              194.5393829345703,
+              482.5304260253906,
+              279.5699157714844
+            ],
+            "model": "yolo11n-coco",
+            "track_id": "person:35"
+          },
+          {
+            "label": "person",
+            "confidence": 0.8392481207847595,
+            "box": [
+              597.4472045898438,
+              217.3107452392578,
+              630.0237426757812,
+              321.48468017578125
+            ],
+            "model": "yolo11n-coco",
+            "track_id": "person:38"
+          },
+          {
+            "label": "truck",
+            "confidence": 0.778515636920929,
+            "box": [
+              652.1843872070312,
+              43.3175163269043,
+              722.5391235351562,
+              100.20579528808594
+            ],
+            "model": "yolo11n-coco",
+            "track_id": "truck:1"
+          },
+          {
+            "label": "person",
+            "confidence": 0.7750303149223328,
+            "box": [
+              372.1715393066406,
+              179.6492156982422,
+              401.29132080078125,
+              259.40203857421875
+            ],
+            "model": "yolo11n-coco",
+            "track_id": "person:12"
+          },
+          {
+            "label": "person",
+            "confidence": 0.7455687522888184,
+            "box": [
+              486.3689270019531,
+              195.92047119140625,
+              515.1187133789062,
+              275.27813720703125
+            ],
+            "model": "yolo11n-coco",
+            "track_id": "person:23"
+          },
+          {
+            "label": "car",
+            "confidence": 0.7263006567955017,
+            "box": [
+              733.8849487304688,
+              51.30852508544922,
+              767.8538208007812,
+              94.07455444335938
+            ],
+            "model": "yolo11n-coco",
+            "track_id": "car:1"
+          },
+          {
+            "label": "person",
+            "confidence": 0.6760077476501465,
+            "box": [
+              312.8017272949219,
+              169.4615936279297,
+              347.6570739746094,
+              235.7550048828125
+            ],
+            "model": "yolo11n-coco",
+            "track_id": null
+          },
+          {
+            "label": "road_accident_severe_candidate",
+            "confidence": 0.7101289629936218,
+            "box": [
+              0.0,
+              0.0,
+              95.0474853515625,
+              76.11080932617188
+            ],
+            "model": "road-anomaly",
+            "track_id": "road_accident_severe_candidate:1"
+          }
+        ],
+        "events": [
+          {
+            "type": "restricted_zone",
+            "zone": "Verification area",
+            "human_review_required": true,
+            "detection": {
+              "label": "person",
+              "confidence": 0.8409889936447144,
+              "box": [
+                448.44305419921875,
+                194.5393829345703,
+                482.5304260253906,
+                279.5699157714844
+              ],
+              "model": "yolo11n-coco",
+              "track_id": "person:35"
+            },
+            "first_seen_seconds": 5.7,
+            "timestamp_seconds": 6.7
+          }
+        ],
+        "model_latency_ms": {
+          "yolo11n-coco": 32.96300000010888,
+          "firewatch": 154.28287500003535,
+          "road-anomaly": 184.41041699998095
+        },
+        "latency_ms": 372.6859159999094
+      },
+      {
+        "width": 768,
+        "height": 576,
+        "timestamp_seconds": 7.0,
+        "detections": [
+          {
+            "label": "person",
+            "confidence": 0.8742560148239136,
+            "box": [
+              586.69287109375,
+              208.65374755859375,
+              621.1085815429688,
+              309.0773010253906
+            ],
+            "model": "yolo11n-coco",
+            "track_id": "person:38"
+          },
+          {
+            "label": "person",
+            "confidence": 0.7942442893981934,
+            "box": [
+              444.6318664550781,
+              189.462158203125,
+              476.01043701171875,
+              276.4640808105469
+            ],
+            "model": "yolo11n-coco",
+            "track_id": "person:35"
+          },
+          {
+            "label": "truck",
+            "confidence": 0.7788215279579163,
+            "box": [
+              652.152099609375,
+              43.30499267578125,
+              722.4496459960938,
+              100.17391204833984
+            ],
+            "model": "yolo11n-coco",
+            "track_id": "truck:1"
+          },
+          {
+            "label": "person",
+            "confidence": 0.776823878288269,
+            "box": [
+              478.2873840332031,
+              188.9828338623047,
+              507.4308166503906,
+              270.3727722167969
+            ],
+            "model": "yolo11n-coco",
+            "track_id": "person:23"
+          },
+          {
+            "label": "person",
+            "confidence": 0.7747350335121155,
+            "box": [
+              368.3398742675781,
+              179.15768432617188,
+              400.4329833984375,
+              259.4996643066406
+            ],
+            "model": "yolo11n-coco",
+            "track_id": "person:12"
+          },
+          {
+            "label": "person",
+            "confidence": 0.7594203352928162,
+            "box": [
+              290.4731750488281,
+              170.628662109375,
+              327.4346923828125,
+              235.0598907470703
+            ],
+            "model": "yolo11n-coco",
+            "track_id": null
+          },
+          {
+            "label": "car",
+            "confidence": 0.726497232913971,
+            "box": [
+              733.7953491210938,
+              51.25836181640625,
+              767.853515625,
+              94.08484649658203
+            ],
+            "model": "yolo11n-coco",
+            "track_id": "car:1"
+          },
+          {
+            "label": "road_accident_severe_candidate",
+            "confidence": 0.6866162419319153,
+            "box": [
+              0.0,
+              0.0,
+              95.2445068359375,
+              76.04358673095703
+            ],
+            "model": "road-anomaly",
+            "track_id": "road_accident_severe_candidate:1"
+          }
+        ],
+        "events": [],
+        "model_latency_ms": {
+          "yolo11n-coco": 31.257082999900376,
+          "firewatch": 155.49470800010567,
+          "road-anomaly": 174.27895799983162
+        },
+        "latency_ms": 362.08491599995796
+      },
+      {
+        "width": 768,
+        "height": 576,
+        "timestamp_seconds": 7.4,
+        "detections": [
+          {
+            "label": "person",
+            "confidence": 0.8560011386871338,
+            "box": [
+              578.9131469726562,
+              200.39447021484375,
+              609.9495849609375,
+              300.3646545410156
+            ],
+            "model": "yolo11n-coco",
+            "track_id": "person:38"
+          },
+          {
+            "label": "person",
+            "confidence": 0.7867425680160522,
+            "box": [
+              441.63360595703125,
+              185.39366149902344,
+              470.15057373046875,
+              264.2810974121094
+            ],
+            "model": "yolo11n-coco",
+            "track_id": "person:35"
+          },
+          {
+            "label": "person",
+            "confidence": 0.7845910787582397,
+            "box": [
+              371.3963317871094,
+              179.0806884765625,
+              398.982421875,
+              259.7873840332031
+            ],
+            "model": "yolo11n-coco",
+            "track_id": "person:12"
+          },
+          {
+            "label": "person",
+            "confidence": 0.7790336608886719,
+            "box": [
+              478.4482421875,
+              184.05667114257812,
+              504.4172668457031,
+              263.4881286621094
+            ],
+            "model": "yolo11n-coco",
+            "track_id": "person:23"
+          },
+          {
+            "label": "truck",
+            "confidence": 0.7773379683494568,
+            "box": [
+              652.2505493164062,
+              43.29138946533203,
+              722.4581909179688,
+              100.21809387207031
+            ],
+            "model": "yolo11n-coco",
+            "track_id": "truck:1"
+          },
+          {
+            "label": "car",
+            "confidence": 0.7301940321922302,
+            "box": [
+              733.8539428710938,
+              51.2564582824707,
+              767.8588256835938,
+              94.11592864990234
+            ],
+            "model": "yolo11n-coco",
+            "track_id": "car:1"
+          },
+          {
+            "label": "person",
+            "confidence": 0.7029542922973633,
+            "box": [
+              269.0395812988281,
+              170.32009887695312,
+              300.544189453125,
+              236.5123291015625
+            ],
+            "model": "yolo11n-coco",
+            "track_id": null
+          },
+          {
+            "label": "road_accident_severe_candidate",
+            "confidence": 0.6590100526809692,
+            "box": [
+              0.0,
+              0.0,
+              95.23857116699219,
+              75.80624389648438
+            ],
+            "model": "road-anomaly",
+            "track_id": "road_accident_severe_candidate:1"
+          },
+          {
+            "label": "road_accident_severe_candidate",
+            "confidence": 0.5854427218437195,
+            "box": [
+              368.6205139160156,
+              166.59991455078125,
+              508.7643127441406,
+              269.3977355957031
+            ],
+            "model": "road-anomaly",
+            "track_id": "road_accident_severe_candidate:4"
+          }
+        ],
+        "events": [
+          {
+            "type": "restricted_zone",
+            "zone": "Verification area",
+            "human_review_required": true,
+            "detection": {
+              "label": "person",
+              "confidence": 0.8560011386871338,
+              "box": [
+                578.9131469726562,
+                200.39447021484375,
+                609.9495849609375,
+                300.3646545410156
+              ],
+              "model": "yolo11n-coco",
+              "track_id": "person:38"
+            },
+            "first_seen_seconds": 6.4,
+            "timestamp_seconds": 7.4
+          }
+        ],
+        "model_latency_ms": {
+          "yolo11n-coco": 31.84354100017117,
+          "firewatch": 154.83070899995255,
+          "road-anomaly": 176.6640829998778
+        },
+        "latency_ms": 364.37787499994556
+      },
+      {
+        "width": 768,
+        "height": 576,
+        "timestamp_seconds": 7.7,
+        "detections": [
+          {
+            "label": "person",
+            "confidence": 0.8469513058662415,
+            "box": [
+              574.3630981445312,
+              196.54930114746094,
+              604.5048217773438,
+              293.7978515625
+            ],
+            "model": "yolo11n-coco",
+            "track_id": "person:38"
+          },
+          {
+            "label": "person",
+            "confidence": 0.794858455657959,
+            "box": [
+              477.9636535644531,
+              181.03460693359375,
+              506.9029541015625,
+              258.6996765136719
+            ],
+            "model": "yolo11n-coco",
+            "track_id": "person:23"
+          },
+          {
+            "label": "person",
+            "confidence": 0.7916469573974609,
+            "box": [
+              440.2633361816406,
+              181.76673889160156,
+              469.94744873046875,
+              261.35003662109375
+            ],
+            "model": "yolo11n-coco",
+            "track_id": "person:35"
+          },
+          {
+            "label": "truck",
+            "confidence": 0.7895228862762451,
+            "box": [
+              652.3322143554688,
+              43.30573654174805,
+              722.4806518554688,
+              100.23639678955078
+            ],
+            "model": "yolo11n-coco",
+            "track_id": "truck:1"
+          },
+          {
+            "label": "person",
+            "confidence": 0.7727072238922119,
+            "box": [
+              259.48223876953125,
+              169.99095153808594,
+              287.63079833984375,
+              239.90252685546875
+            ],
+            "model": "yolo11n-coco",
+            "track_id": "person:44"
+          },
+          {
+            "label": "person",
+            "confidence": 0.7301270365715027,
+            "box": [
+              368.3416442871094,
+              179.95440673828125,
+              398.8540344238281,
+              259.7519226074219
+            ],
+            "model": "yolo11n-coco",
+            "track_id": "person:12"
+          },
+          {
+            "label": "car",
+            "confidence": 0.7281297445297241,
+            "box": [
+              733.774658203125,
+              51.142822265625,
+              767.8612670898438,
+              93.9632797241211
+            ],
+            "model": "yolo11n-coco",
+            "track_id": "car:1"
+          },
+          {
+            "label": "person",
+            "confidence": 0.2699775993824005,
+            "box": [
+              278.9794616699219,
+              59.084896087646484,
+              293.5202331542969,
+              84.7327880859375
+            ],
+            "model": "yolo11n-coco",
+            "track_id": null
+          },
+          {
+            "label": "road_accident_severe_candidate",
+            "confidence": 0.7277356386184692,
+            "box": [
+              367.80865478515625,
+              165.67852783203125,
+              507.8751525878906,
+              267.8115234375
+            ],
+            "model": "road-anomaly",
+            "track_id": "road_accident_severe_candidate:4"
+          },
+          {
+            "label": "road_accident_severe_candidate",
+            "confidence": 0.6739107966423035,
+            "box": [
+              0.0,
+              0.0,
+              95.25345611572266,
+              75.71954345703125
+            ],
+            "model": "road-anomaly",
+            "track_id": "road_accident_severe_candidate:1"
+          }
+        ],
+        "events": [],
+        "model_latency_ms": {
+          "yolo11n-coco": 40.32058400002825,
+          "firewatch": 156.62554200002887,
+          "road-anomaly": 188.673708999886
+        },
+        "latency_ms": 386.7089590000887
+      }
+    ],
+    "track_counts": {
+      "car": 1,
+      "truck": 1,
+      "person": 12,
+      "road_accident_severe_candidate": 3
+    }
+  },
+  "cpu": {
+    "devices": {
+      "firewatch": "CPUExecutionProvider",
+      "yolo11n-coco": "cpu",
+      "road-anomaly": "CPUExecutionProvider"
+    },
+    "per_model_median_ms": {
+      "yolo11n-coco": 35.9451250001257,
+      "firewatch": 153.72462499999529,
+      "road-anomaly": 175.92945799992776
+    },
+    "median_pipeline_ms": 366.3302919999296,
+    "images": [
+      {
+        "asset": "campfire",
+        "provenance": "campfire",
+        "sha256": "fce47a430403d6d516a86d835db25840174e44681a1bae2a8bdc211b42bd1fce",
+        "width": 5472,
+        "height": 3648,
+        "latency_ms": 370.34204099995804,
+        "model_latency_ms": {
+          "yolo11n-coco": 35.9451250001257,
+          "firewatch": 155.5043339999429,
+          "road-anomaly": 178.88124999990396
+        },
+        "detections": [
+          {
+            "label": "person",
+            "confidence": 0.30441462993621826,
+            "box": [
+              8.227496147155762,
+              28.738039016723633,
+              5398.3251953125,
+              3592.059814453125
+            ],
+            "model": "yolo11n-coco",
+            "track_id": null
+          },
+          {
+            "label": "fire",
+            "confidence": 0.37710800766944885,
+            "box": [
+              1445.7744140625,
+              872.5706787109375,
+              3746.230712890625,
+              3475.4423828125
+            ],
+            "model": "firewatch",
+            "track_id": null
+          },
+          {
+            "label": "fire",
+            "confidence": 0.3589193522930145,
+            "box": [
+              5.910218715667725,
+              2504.682861328125,
+              1121.7066650390625,
+              3487.825927734375
+            ],
+            "model": "firewatch",
+            "track_id": null
+          }
+        ],
+        "events": []
+      },
+      {
+        "asset": "house-fire",
+        "provenance": "house-fire",
+        "sha256": "19bf7b8109ff065e36fa98e8031649f5956fbbc2251373bfbca2cb80a58c7fb3",
+        "width": 960,
+        "height": 1280,
+        "latency_ms": 430.8831249998093,
+        "model_latency_ms": {
+          "yolo11n-coco": 103.3426670001063,
+          "firewatch": 152.37866699999358,
+          "road-anomaly": 175.15654099997846
+        },
+        "detections": [
+          {
+            "label": "car",
+            "confidence": 0.881922721862793,
+            "box": [
+              278.7273864746094,
+              710.49755859375,
+              959.3575439453125,
+              1153.5809326171875
+            ],
+            "model": "yolo11n-coco",
+            "track_id": null
+          },
+          {
+            "label": "person",
+            "confidence": 0.8107472658157349,
+            "box": [
+              510.51409912109375,
+              663.1868896484375,
+              581.2537231445312,
+              848.4591064453125
+            ],
+            "model": "yolo11n-coco",
+            "track_id": null
+          },
+          {
+            "label": "person",
+            "confidence": 0.7161242961883545,
+            "box": [
+              303.07513427734375,
+              666.4808349609375,
+              408.55926513671875,
+              863.1102294921875
+            ],
+            "model": "yolo11n-coco",
+            "track_id": null
+          },
+          {
+            "label": "truck",
+            "confidence": 0.40930983424186707,
+            "box": [
+              0.994903564453125,
+              504.5166015625,
+              401.81512451171875,
+              828.585205078125
+            ],
+            "model": "yolo11n-coco",
+            "track_id": null
+          },
+          {
+            "label": "truck",
+            "confidence": 0.40399324893951416,
+            "box": [
+              578.2649536132812,
+              582.593994140625,
+              959.7050170898438,
+              788.630126953125
+            ],
+            "model": "yolo11n-coco",
+            "track_id": null
+          },
+          {
+            "label": "person",
+            "confidence": 0.37767624855041504,
+            "box": [
+              460.431640625,
+              609.2852783203125,
+              493.644775390625,
+              674.6314697265625
+            ],
+            "model": "yolo11n-coco",
+            "track_id": null
+          },
+          {
+            "label": "person",
+            "confidence": 0.33171364665031433,
+            "box": [
+              437.9681396484375,
+              606.8706665039062,
+              463.5389404296875,
+              674.9165649414062
+            ],
+            "model": "yolo11n-coco",
+            "track_id": null
+          }
+        ],
+        "events": []
+      },
+      {
+        "asset": "steam",
+        "provenance": "steam",
+        "sha256": "635c60d03c2c3465a34b41f8e9e9bbcc1f9a2815b92ebeafb055e802718c6d64",
+        "width": 6000,
+        "height": 3375,
+        "latency_ms": 360.97095900004206,
+        "model_latency_ms": {
+          "yolo11n-coco": 31.762750000098094,
+          "firewatch": 153.46470800000134,
+          "road-anomaly": 175.7366249998995
+        },
+        "detections": [],
+        "events": []
+      },
+      {
+        "asset": "fog",
+        "provenance": "fog",
+        "sha256": "ba6961b9b803299042aba2f4f77e25229b1621a8c1a79a0503952f257462264e",
+        "width": 960,
+        "height": 641,
+        "latency_ms": 364.5392079999965,
+        "model_latency_ms": {
+          "yolo11n-coco": 35.32733299994106,
+          "firewatch": 153.72462499999529,
+          "road-anomaly": 175.48141600013878
+        },
+        "detections": [
+          {
+            "label": "car",
+            "confidence": 0.9150578379631042,
+            "box": [
+              632.5484619140625,
+              318.32525634765625,
+              838.8623657226562,
+              463.8436584472656
+            ],
+            "model": "yolo11n-coco",
+            "track_id": null
+          },
+          {
+            "label": "smoke",
+            "confidence": 0.35692405700683594,
+            "box": [
+              11.056732177734375,
+              16.671695709228516,
+              959.1860961914062,
+              369.1981506347656
+            ],
+            "model": "firewatch",
+            "track_id": null
+          },
+          {
+            "label": "road_accident_moderate_candidate",
+            "confidence": 0.5484153628349304,
+            "box": [
+              629.1627197265625,
+              294.590576171875,
+              843.4423828125,
+              476.6578063964844
+            ],
+            "model": "road-anomaly",
+            "track_id": null
+          }
+        ],
+        "events": []
+      },
+      {
+        "asset": "traffic",
+        "provenance": "traffic",
+        "sha256": "ee183f6bd19fa24a9e18f86c8c05bdcc68969e10a4ce820e4ff611a6f66e07c7",
+        "width": 330,
+        "height": 220,
+        "latency_ms": 365.89474999982485,
+        "model_latency_ms": {
+          "yolo11n-coco": 36.699042000009285,
+          "firewatch": 153.15716700001758,
+          "road-anomaly": 176.03333399983967
+        },
+        "detections": [
+          {
+            "label": "car",
+            "confidence": 0.8362189531326294,
+            "box": [
+              148.32830810546875,
+              154.31494140625,
+              174.0879364013672,
+              174.06515502929688
+            ],
+            "model": "yolo11n-coco",
+            "track_id": null
+          },
+          {
+            "label": "car",
+            "confidence": 0.8307839035987854,
+            "box": [
+              187.0265350341797,
+              148.49925231933594,
+              238.00140380859375,
+              192.06228637695312
+            ],
+            "model": "yolo11n-coco",
+            "track_id": null
+          },
+          {
+            "label": "car",
+            "confidence": 0.7892448306083679,
+            "box": [
+              275.2206115722656,
+              155.89718627929688,
+              295.7480773925781,
+              170.90411376953125
+            ],
+            "model": "yolo11n-coco",
+            "track_id": null
+          },
+          {
+            "label": "car",
+            "confidence": 0.7815304398536682,
+            "box": [
+              0.16981691122055054,
+              154.41204833984375,
+              24.577621459960938,
+              166.61399841308594
+            ],
+            "model": "yolo11n-coco",
+            "track_id": null
+          },
+          {
+            "label": "car",
+            "confidence": 0.47003546357154846,
+            "box": [
+              295.1605529785156,
+              149.8076934814453,
+              323.1995544433594,
+              175.78013610839844
+            ],
+            "model": "yolo11n-coco",
+            "track_id": null
+          },
+          {
+            "label": "car",
+            "confidence": 0.346075177192688,
+            "box": [
+              234.92938232421875,
+              152.99893188476562,
+              251.17770385742188,
+              167.657958984375
+            ],
+            "model": "yolo11n-coco",
+            "track_id": null
+          },
+          {
+            "label": "car",
+            "confidence": 0.2745460569858551,
+            "box": [
+              118.10541534423828,
+              154.65419006347656,
+              130.69378662109375,
+              162.91561889648438
+            ],
+            "model": "yolo11n-coco",
+            "track_id": null
+          },
+          {
+            "label": "car",
+            "confidence": 0.2723873257637024,
+            "box": [
+              95.1498031616211,
+              155.6720428466797,
+              111.0498046875,
+              168.02105712890625
+            ],
+            "model": "yolo11n-coco",
+            "track_id": null
+          },
+          {
+            "label": "car",
+            "confidence": 0.2527455687522888,
+            "box": [
+              117.92169189453125,
+              154.50831604003906,
+              135.02171325683594,
+              168.3551025390625
+            ],
+            "model": "yolo11n-coco",
+            "track_id": null
+          },
+          {
+            "label": "road_accident_severe_candidate",
+            "confidence": 0.42012453079223633,
+            "box": [
+              187.18096923828125,
+              145.1783447265625,
+              255.57821655273438,
+              191.55682373046875
+            ],
+            "model": "road-anomaly",
+            "track_id": null
+          }
+        ],
+        "events": []
+      },
+      {
+        "asset": "parked",
+        "provenance": "parked",
+        "sha256": "696a1f7a6b683e68b47353f640cc9ca92701b347f6aff6baa63a0f5c660380ff",
+        "width": 1600,
+        "height": 1066,
+        "latency_ms": 366.3302919999296,
+        "model_latency_ms": {
+          "yolo11n-coco": 36.6506660000141,
+          "firewatch": 153.74487500002942,
+          "road-anomaly": 175.92945799992776
+        },
+        "detections": [
+          {
+            "label": "car",
+            "confidence": 0.9034912586212158,
+            "box": [
+              44.03419494628906,
+              390.7552795410156,
+              236.76356506347656,
+              487.2320556640625
+            ],
+            "model": "yolo11n-coco",
+            "track_id": null
+          },
+          {
+            "label": "car",
+            "confidence": 0.7634745836257935,
+            "box": [
+              309.98175048828125,
+              392.95050048828125,
+              615.1143798828125,
+              624.0633544921875
+            ],
+            "model": "yolo11n-coco",
+            "track_id": null
+          },
+          {
+            "label": "truck",
+            "confidence": 0.7583721876144409,
+            "box": [
+              585.8571166992188,
+              260.1920471191406,
+              1443.080322265625,
+              767.051513671875
+            ],
+            "model": "yolo11n-coco",
+            "track_id": null
+          },
+          {
+            "label": "car",
+            "confidence": 0.6188803911209106,
+            "box": [
+              0.0,
+              379.997802734375,
+              106.44790649414062,
+              441.45355224609375
+            ],
+            "model": "yolo11n-coco",
+            "track_id": null
+          },
+          {
+            "label": "car",
+            "confidence": 0.43514585494995117,
+            "box": [
+              263.8553161621094,
+              433.0086669921875,
+              337.58026123046875,
+              466.8240966796875
+            ],
+            "model": "yolo11n-coco",
+            "track_id": null
+          },
+          {
+            "label": "road_accident_moderate_candidate",
+            "confidence": 0.6516633033752441,
+            "box": [
+              292.9502868652344,
+              113.21331024169922,
+              1557.767333984375,
+              765.2791748046875
+            ],
+            "model": "road-anomaly",
+            "track_id": null
+          }
+        ],
+        "events": []
+      },
+      {
+        "asset": "reflections",
+        "provenance": "reflections",
+        "sha256": "8a0266f7d9afafa2210a59026ee889c55eec6a949c948cc2aa135f944c7c565b",
+        "width": 705,
+        "height": 503,
+        "latency_ms": 369.7319579998748,
+        "model_latency_ms": {
+          "yolo11n-coco": 38.40462500011199,
+          "firewatch": 156.2476249998781,
+          "road-anomaly": 175.06654199996774
+        },
+        "detections": [
+          {
+            "label": "person",
+            "confidence": 0.5431811213493347,
+            "box": [
+              0.06476739048957825,
+              334.2105407714844,
+              21.6640567779541,
+              389.9590759277344
+            ],
+            "model": "yolo11n-coco",
+            "track_id": null
+          },
+          {
+            "label": "car",
+            "confidence": 0.5121660828590393,
+            "box": [
+              1.608574390411377,
+              1.7752317190170288,
+              705.0,
+              495.3747863769531
+            ],
+            "model": "yolo11n-coco",
+            "track_id": null
+          },
+          {
+            "label": "car",
+            "confidence": 0.3634401261806488,
+            "box": [
+              0.22083020210266113,
+              117.24736785888672,
+              46.400001525878906,
+              143.2152099609375
+            ],
+            "model": "yolo11n-coco",
+            "track_id": null
+          },
+          {
+            "label": "car",
+            "confidence": 0.2654936909675598,
+            "box": [
+              0.06347313523292542,
+              117.52375793457031,
+              47.45702362060547,
+              212.59286499023438
+            ],
+            "model": "yolo11n-coco",
+            "track_id": null
+          }
+        ],
+        "events": []
+      },
+      {
+        "asset": "crash",
+        "provenance": "crash",
+        "sha256": "d2751611bcd9923e9cda31566359e825254837d94195f4d8e5b3fb84b60941d7",
+        "width": 330,
+        "height": 247,
+        "latency_ms": 401.3143750000836,
+        "model_latency_ms": {
+          "yolo11n-coco": 39.04195800009802,
+          "firewatch": 161.87545899992983,
+          "road-anomaly": 200.39112499989642
+        },
+        "detections": [
+          {
+            "label": "person",
+            "confidence": 0.8213901519775391,
+            "box": [
+              244.0541229248047,
+              64.1065902709961,
+              305.58697509765625,
+              204.79098510742188
+            ],
+            "model": "yolo11n-coco",
+            "track_id": null
+          },
+          {
+            "label": "car",
+            "confidence": 0.7968671917915344,
+            "box": [
+              0.14487004280090332,
+              29.77396011352539,
+              78.43620300292969,
+              117.93526458740234
+            ],
+            "model": "yolo11n-coco",
+            "track_id": null
+          },
+          {
+            "label": "person",
+            "confidence": 0.44945117831230164,
+            "box": [
+              22.265201568603516,
+              140.1787567138672,
+              95.41035461425781,
+              229.52740478515625
+            ],
+            "model": "yolo11n-coco",
+            "track_id": null
+          },
+          {
+            "label": "road_accident_severe_candidate",
+            "confidence": 0.7687455415725708,
+            "box": [
+              0.05745987966656685,
+              35.59081268310547,
+              275.47039794921875,
+              229.61968994140625
+            ],
+            "model": "road-anomaly",
+            "track_id": null
+          }
+        ],
+        "events": []
+      },
+      {
+        "asset": "smoke-1",
+        "provenance": "pyro/sdis-07_brison-290_2024-02-03T16-09-40.jpg",
+        "sha256": "b3027fcc78fce424a2b8d5fa4e384f65653c8e3452edc8851b2207f84e630d42",
+        "width": 1280,
+        "height": 720,
+        "latency_ms": 379.2260420000275,
+        "model_latency_ms": {
+          "yolo11n-coco": 32.78966700008823,
+          "firewatch": 168.44925000009425,
+          "road-anomaly": 177.98158300001887
+        },
+        "detections": [],
+        "events": []
+      },
+      {
+        "asset": "smoke-2",
+        "provenance": "pyro/adf_bonastre-999_2023-05-12T14-13-01.jpg",
+        "sha256": "32568c2443fff5e8db4ba3a847c9528147960daab51ae683aeeabc15cdd504d0",
+        "width": 1280,
+        "height": 720,
+        "latency_ms": 359.76783299997805,
+        "model_latency_ms": {
+          "yolo11n-coco": 31.24962499987305,
+          "firewatch": 152.24558399995658,
+          "road-anomaly": 176.267290999931
+        },
+        "detections": [
+          {
+            "label": "smoke",
+            "confidence": 0.5047390460968018,
+            "box": [
+              653.3935546875,
+              6.14630126953125,
+              1083.0576171875,
+              152.84042358398438
+            ],
+            "model": "firewatch",
+            "track_id": null
+          }
+        ],
+        "events": []
+      },
+      {
+        "asset": "smoke-3",
+        "provenance": "pyro/sdis-77_croix-augas-161_2024-07-25T14-18-32.jpg",
+        "sha256": "f884105a1bb62aa3ac97f909141dbb24c4b28fc8f333a78171ca2f7ffedba70f",
+        "width": 1280,
+        "height": 720,
+        "latency_ms": 357.4108749999141,
+        "model_latency_ms": {
+          "yolo11n-coco": 30.86950000010802,
+          "firewatch": 152.79666600008568,
+          "road-anomaly": 173.73974999986785
+        },
+        "detections": [
+          {
+            "label": "smoke",
+            "confidence": 0.4245333671569824,
+            "box": [
+              576.010498046875,
+              148.2979736328125,
+              828.4954223632812,
+              341.2391357421875
+            ],
+            "model": "firewatch",
+            "track_id": null
+          }
+        ],
+        "events": []
+      }
+    ]
+  }
+}

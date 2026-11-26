@@ -1,0 +1,48 @@
+
+> build
+> npm run build -w @vigilon/web
+
+
+> @vigilon/web@0.1.0 build
+> next build
+
+▲ Next.js 16.4.6 (Turbopack)
+✓ Running next.config.ts took 76ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 1394ms
+  Running TypeScript ...
+  Finished TypeScript in 2.3s ...
+  Collecting page data using 7 workers ...
+  Generating static pages using 7 workers (0/17) ...
+  Generating static pages using 7 workers (4/17)
+  Generating static pages using 7 workers (8/17)
+  Generating static pages using 7 workers (12/17)
+✓ Generating static pages using 7 workers (17/17) in 244ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ƒ /
+├ ○ /_not-found
+├ ○ /account
+├ ƒ /analytics
+├ ƒ /api/auth/[action]
+├ ƒ /api/monitor/[mode]
+├ ƒ /api/workspace/[...route]
+├ ƒ /audit-logs
+├ ƒ /camera-management
+├ ƒ /command-centre
+├ ƒ /digital-twin
+├ ƒ /emergency-response
+├ ƒ /incident-management
+├ ○ /live-monitor
+├ ○ /login
+├ ƒ /model-laboratory
+├ ƒ /notification-centre
+├ ○ /register
+├ ƒ /system-health
+└ ○ /video-investigation
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand

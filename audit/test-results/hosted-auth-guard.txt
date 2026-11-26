@@ -1,0 +1,2 @@
+login HTTP 200; server-rendered POST form and disabled submit verified
+register HTTP 200; server-rendered POST form and disabled submit verified

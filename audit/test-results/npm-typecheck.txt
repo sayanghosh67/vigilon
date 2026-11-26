@@ -1,0 +1,7 @@
+
+> typecheck
+> npm run typecheck -w @vigilon/web
+
+
+> @vigilon/web@0.1.0 typecheck
+> tsc --noEmit

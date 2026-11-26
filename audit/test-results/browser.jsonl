@@ -1,0 +1,37 @@
+{"env":"local","route":"/","status":200,"final":"/","h":"VIGILONIntelligence that never looks away.","ms":1923}
+{"env":"local","width":390,"overflow":true}
+{"env":"local","width":768,"overflow":false}
+{"env":"local","width":1024,"overflow":false}
+{"env":"local","width":1440,"overflow":false}
+{"env":"local","width":1920,"overflow":false}
+{"env":"local","width":3840,"overflow":false}
+{"env":"local","route":"/login","status":200,"final":"/login","h":"Sign in to VIGILON","ms":1289}
+{"env":"local","route":"/register","status":200,"final":"/register","h":"Create your VIGILON account","ms":1217}
+{"env":"local","route":"/audit-nonexistent","status":404,"final":"/audit-nonexistent","h":"404","ms":1629}
+{"env":"local","route":"/command-centre","status":200,"final":"/login","h":"Sign in to VIGILON","ms":1184}
+{"env":"local","route":"/account","status":200,"final":"/account","h":"Your account","ms":1235}
+{"env":"local","route":"/command-centre","status":200,"final":"/command-centre","h":"Command Centre","ms":1238}
+{"env":"local","route":"/camera-management","status":200,"final":"/camera-management","h":"Camera Management","ms":1892}
+{"env":"local","route":"/live-monitor","status":200,"final":"/live-monitor","h":"Live Monitor","ms":1245}
+{"env":"local","route":"/video-investigation","status":200,"final":"/video-investigation","h":"Video Investigation","ms":1787}
+{"env":"local","route":"/digital-twin","status":200,"final":"/digital-twin","h":"Digital Twin","ms":2172}
+{"env":"local","route":"/incident-management","status":200,"final":"/incident-management","h":"Incident Management","ms":1904}
+{"env":"local","route":"/notification-centre","status":200,"final":"/notification-centre","h":"Notification Centre","ms":1585}
+{"env":"local","route":"/emergency-response","status":200,"final":"/emergency-response","h":"Emergency Response","ms":1587}
+{"env":"local","route":"/model-laboratory","status":200,"final":"/model-laboratory","h":"Model Laboratory","ms":1926}
+{"env":"local","route":"/system-health","status":200,"final":"/system-health","h":"System Health","ms":1734}
+{"env":"local","route":"/analytics","status":200,"final":"/analytics","h":"Analytics","ms":1634}
+{"env":"local","route":"/audit-logs","status":200,"final":"/audit-logs","h":"Audit Logs","ms":1680}
+{"env":"local","pageErrors":[],"http5xx":[]}
+{"env":"hosted","route":"/","status":200,"final":"/","h":"VIGILONIntelligence that never looks away.","ms":4631}
+{"env":"hosted","width":390,"overflow":true}
+{"env":"hosted","width":768,"overflow":false}
+{"env":"hosted","width":1024,"overflow":false}
+{"env":"hosted","width":1440,"overflow":false}
+{"env":"hosted","width":1920,"overflow":false}
+{"env":"hosted","width":3840,"overflow":false}
+{"env":"hosted","route":"/login","status":200,"final":"/login","h":"Sign in to VIGILON","ms":1004}
+{"env":"hosted","route":"/register","status":200,"final":"/register","h":"Create your VIGILON account","ms":764}
+{"env":"hosted","route":"/audit-nonexistent","status":404,"final":"/audit-nonexistent","h":"404","ms":239}
+{"env":"hosted","route":"/command-centre","status":200,"final":"/login","h":"Sign in to VIGILON","ms":779}
+{"env":"hosted","pageErrors":[],"http5xx":[]}

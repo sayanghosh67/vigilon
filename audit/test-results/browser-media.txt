@@ -1,0 +1,2 @@
+smoke 0.59 smoke:1
+Webcam replay, stop, annotated upload and download control PASS

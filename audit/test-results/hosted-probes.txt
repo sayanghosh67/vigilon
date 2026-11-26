@@ -1,0 +1,7 @@
+https://vigilon-henna.vercel.app/ 200 2.252
+https://vigilon-henna.vercel.app/api/auth/me 401 1.527
+https://vigilon-api.onrender.com/health/ready 200 1.301
+{"status":"ready","checks":{"postgres":"ok","redis":"ok"}}
+https://vigilon-inference.onrender.com/health/ready 200 1.235
+Hosted inference one fire JPEG 200 43.565
+Hosted detections [('person', 0.34937241673469543), ('fire', 0.5529942512512207), ('fire', 0.3707846999168396)]

@@ -1,0 +1,19 @@
+
+> test
+> npm run test -w @vigilon/web
+
+
+> @vigilon/web@0.1.0 test
+> node --test ../../tests/web.test.mts
+
+✔ reports ready after fetching API readiness (16.812833ms)
+✔ reports dependency failures (0.153708ms)
+✔ handles network errors (0.121125ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 103.005542
