@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { authRequest } from "@/lib/auth";
@@ -9,10 +9,17 @@ import { Button } from "@/components/ui/button";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 
+const subscribe = () => () => {};
+
 export default function LoginPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const router = useRouter();
+  const ready = useSyncExternalStore(
+    subscribe,
+    () => true,
+    () => false,
+  );
   const [pending, setPending] = useState(false);
   const [error, setError] = useState("");
 
@@ -54,7 +61,11 @@ export default function LoginPage() {
             </p>
           )}
 
-          <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+          <form
+            method="post"
+            onSubmit={handleSubmit}
+            className="mt-6 space-y-4"
+          >
             <div>
               <label
                 htmlFor="login-email"
@@ -96,7 +107,7 @@ export default function LoginPage() {
             </div>
 
             <Button
-              disabled={pending}
+              disabled={!ready || pending}
               type="submit"
               variant="cyan"
               className="mt-2 w-full"

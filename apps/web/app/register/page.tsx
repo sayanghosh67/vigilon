@@ -1,6 +1,6 @@
 "use client";
 
-import { type FormEvent, useState } from "react";
+import { type FormEvent, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowLeft, UserPlus } from "lucide-react";
@@ -43,8 +43,15 @@ function Field({
   );
 }
 
+const subscribe = () => () => {};
+
 export default function RegisterPage() {
   const router = useRouter();
+  const ready = useSyncExternalStore(
+    subscribe,
+    () => true,
+    () => false,
+  );
   const [pending, setPending] = useState(false);
   const [error, setError] = useState("");
 
@@ -83,7 +90,11 @@ export default function RegisterPage() {
           <h1 className="mt-5 text-2xl font-semibold">
             Create your VIGILON account
           </h1>
-          <form onSubmit={handleSubmit} className="mt-5 space-y-4">
+          <form
+            method="post"
+            onSubmit={handleSubmit}
+            className="mt-5 space-y-4"
+          >
             <div className="grid gap-4 sm:grid-cols-2">
               <Field name="full_name" label="Full name" autoComplete="name" />
               <Field
@@ -109,7 +120,7 @@ export default function RegisterPage() {
             )}
             <Button
               type="submit"
-              disabled={pending}
+              disabled={!ready || pending}
               variant="cyan"
               className="w-full"
             >
