@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 
 const links = [
+  ["Quick Start", "/quick-start"],
   ["Command Centre", "/command-centre"],
   ["Live Monitor", "/live-monitor"],
   ["Cameras", "/camera-management"],

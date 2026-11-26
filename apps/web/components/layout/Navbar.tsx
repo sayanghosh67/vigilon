@@ -6,6 +6,7 @@ import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const NAV_LINKS = [
+  { href: "/quick-start", label: "Quick Start" },
   { href: "/#intelligence", label: "Intelligence" },
   { href: "/#safety", label: "Safety" },
   { href: "/#architecture", label: "Architecture" },
@@ -30,7 +31,7 @@ export function Navbar({ apiStatus }: { apiStatus?: string }) {
           <span>VIGILON</span>
         </Link>
 
-        <nav className="hidden items-center gap-7 md:flex" aria-label="Primary">
+        <nav className="hidden items-center gap-7 lg:flex" aria-label="Primary">
           {NAV_LINKS.map((link) => (
             <Link
               key={link.href}
@@ -42,7 +43,7 @@ export function Navbar({ apiStatus }: { apiStatus?: string }) {
           ))}
         </nav>
 
-        <div className="hidden items-center gap-3 md:flex">
+        <div className="hidden items-center gap-3 lg:flex">
           {apiStatus && (
             <span
               className="flex items-center gap-2 rounded-full border border-white/10 bg-[#151B26]/80 px-3 py-1 text-[11px] text-[#F5F5F7]/70"
@@ -70,7 +71,7 @@ export function Navbar({ apiStatus }: { apiStatus?: string }) {
 
         <button
           type="button"
-          className="rounded-lg p-2 text-[#F5F5F7]/80 hover:bg-white/10 md:hidden"
+          className="rounded-lg p-2 text-[#F5F5F7]/80 hover:bg-white/10 lg:hidden"
           onClick={() => setOpen((v) => !v)}
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
@@ -80,7 +81,7 @@ export function Navbar({ apiStatus }: { apiStatus?: string }) {
       </div>
 
       {open && (
-        <div className="border-t border-white/10 bg-[#080A0F]/95 px-6 py-5 backdrop-blur-2xl md:hidden">
+        <div className="border-t border-white/10 bg-[#080A0F]/95 px-6 py-5 backdrop-blur-2xl lg:hidden">
           <div className="flex flex-col gap-4">
             {NAV_LINKS.map((link) => (
               <Link

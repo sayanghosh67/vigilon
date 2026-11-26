@@ -55,7 +55,8 @@ const PIPELINE_STEPS = [
   {
     step: "02",
     title: "Temporal AI Inference",
-    detail: "Multi-frame bounding-box persistence suppresses single-frame noise.",
+    detail:
+      "Multi-frame bounding-box persistence suppresses single-frame noise.",
     accent: "text-[#34D399]",
   },
   {
@@ -67,7 +68,8 @@ const PIPELINE_STEPS = [
   {
     step: "04",
     title: "Location-Aware Routing",
-    detail: "Building & floor-matched alerts reach affected residents immediately.",
+    detail:
+      "Building & floor-matched alerts reach affected residents immediately.",
     accent: "text-[#FF453A]",
   },
 ];
@@ -183,7 +185,7 @@ export function VigilonExperience({ apiStatus }: { apiStatus: string }) {
               transition={{ duration: 0.85, delay: 0.24 }}
               className="mt-9 flex flex-wrap items-center gap-4"
             >
-              <Link href="/register">
+              <Link href="/quick-start">
                 <Button variant="cyan" size="lg">
                   Get Started <ArrowRight className="h-4 w-4" />
                 </Button>
@@ -247,7 +249,11 @@ export function VigilonExperience({ apiStatus }: { apiStatus: string }) {
               <div className="relative h-44 rounded-xl border border-white/10 bg-[#151B26]/70 p-4">
                 <motion.div
                   animate={{ x: [0, 14, 0], y: [0, -6, 0] }}
-                  transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+                  transition={{
+                    duration: 4,
+                    repeat: Infinity,
+                    ease: "easeInOut",
+                  }}
                   className="absolute top-6 left-8 h-24 w-32 rounded-lg border-2 border-[#36D6E7] bg-[#36D6E7]/10"
                 >
                   <span className=" -top-5 left-0 absolute rounded bg-[#36D6E7] px-1.5 py-0.5 text-[10px] font-semibold text-[#080A0F]">
@@ -256,7 +262,11 @@ export function VigilonExperience({ apiStatus }: { apiStatus: string }) {
                 </motion.div>
                 <motion.div
                   animate={{ opacity: [0.45, 0.95, 0.45] }}
-                  transition={{ duration: 2.8, repeat: Infinity, ease: "easeInOut" }}
+                  transition={{
+                    duration: 2.8,
+                    repeat: Infinity,
+                    ease: "easeInOut",
+                  }}
                   className="absolute right-8 bottom-6 h-16 w-28 rounded-lg border-2 border-[#FF453A] bg-[#FF453A]/10"
                 >
                   <span className="-top-5 left-0 absolute rounded bg-[#FF453A] px-1.5 py-0.5 text-[10px] font-semibold text-white">
@@ -275,7 +285,9 @@ export function VigilonExperience({ apiStatus }: { apiStatus: string }) {
             <div className="flex items-start gap-4">
               <Eye className="mt-1 h-5 w-5 shrink-0 text-[#36D6E7]" />
               <div>
-                <h3 className="text-base font-medium">Real-Time Bounding Boxes</h3>
+                <h3 className="text-base font-medium">
+                  Real-Time Bounding Boxes
+                </h3>
                 <p className="mt-1 text-sm text-[#F5F5F7]/60">
                   Class-level detection for fire, smoke, persons, and vehicles
                   streamed over WebSockets.
@@ -285,7 +297,9 @@ export function VigilonExperience({ apiStatus }: { apiStatus: string }) {
             <div className="flex items-start gap-4">
               <Layers className="mt-1 h-5 w-5 shrink-0 text-[#34D399]" />
               <div>
-                <h3 className="text-base font-medium">Restricted-Zone Polygons</h3>
+                <h3 className="text-base font-medium">
+                  Restricted-Zone Polygons
+                </h3>
                 <p className="mt-1 text-sm text-[#F5F5F7]/60">
                   Authorized boundary monitoring triggers alerts only when
                   tracked objects enter defined zones.
@@ -295,7 +309,9 @@ export function VigilonExperience({ apiStatus }: { apiStatus: string }) {
             <div className="flex items-start gap-4">
               <Lock className="mt-1 h-5 w-5 shrink-0 text-[#F5F5F7]/80" />
               <div>
-                <h3 className="text-base font-medium">Privacy by Architecture</h3>
+                <h3 className="text-base font-medium">
+                  Privacy by Architecture
+                </h3>
                 <p className="mt-1 text-sm text-[#F5F5F7]/60">
                   Strictly no facial recognition, biometric templates, or
                   criminal-intent profiling.
