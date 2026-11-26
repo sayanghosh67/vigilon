@@ -2,7 +2,7 @@ import type { NextRequest } from "next/server";
 
 const id = "[a-f0-9-]{36}";
 const writes = new RegExp(
-  `^(incidents/candidates/${id}/review|incidents/${id}/(manual-escalations|resolve)|notifications/${id}/(read|acknowledge))$`,
+  `^(incidents/candidates/${id}/review|incidents/${id}/(manual-escalations|resolve)|notifications/${id}/(read|acknowledge)|properties|properties/${id}/buildings|buildings/${id}/floors|floors/${id}/apartments)$`,
 );
 
 async function proxy(

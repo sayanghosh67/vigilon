@@ -6,12 +6,13 @@ The feature matrix is the current backlog. The independent audit reports describ
 
 - Self-service profile settings persist the signed-in user's full name and optional phone, with CSRF and audit logging.
 - Camera Management uses the permission-scoped camera API for search, registration status and type filters, and 25-row pagination.
+- The administrator can create and browse properties, buildings, floors and apartments through the new Properties workspace. Browser verification covered a three-floor building and a persisted apartment.
 - Unknown URLs display a branded 404 page with a home link.
 - See `audit/test-results/profile-cameras-implementation.md` for verification and deployment status.
 
 ## Resume here
 
-Implement the administrator property inventory UI against `services/api/vigilon_api/administration.py`. Start with a scoped workspace route and the existing `Shell`, `backend` helper and workspace proxy allowlist. Wire administrator actions for property creation, buildings, floors, apartments, residence requests and membership approval. The backend already exposes the mutation endpoints. Inspect list/read coverage before adding any missing endpoints. Preserve backend permission checks and CSRF-protected mutations. Seed a new apartment property in the isolated browser stack, add three floors and a flat, register a resident, then verify that matching and approval update only that user's membership. Update only the corresponding tested matrix entries.
+Extend the Properties workspace in `apps/web/app/property-management/` to surface residence requests and membership review. The FastAPI routes already exist in `services/api/vigilon_api/administration.py`. Add scoped list and action controls with a narrowly allowlisted workspace proxy and keep the existing administration, membership and CSRF checks. Reuse the browser fixture approach in `audit/test-results/property-inventory-implementation.md`. Register a separate resident against a newly created flat, then verify that matching and approval update only that resident's membership. The inventory batch supports creation and browsing. Editing, lifecycle management and review controls still need work.
 
 After that batch, prioritize incident evidence and notification delivery. The evidence metadata table is already present. Add private durable storage and authorized access before adding download and playback controls, then exercise retained evidence after restart. Keep automatic external dispatch disabled until there is explicit authorization and an approved test destination.
 

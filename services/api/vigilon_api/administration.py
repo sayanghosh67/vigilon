@@ -106,6 +106,41 @@ def list_properties(
     ]
 
 
+@router.get("/properties/{property_id}/inventory")
+def property_inventory(property_id: UUID, principal: Auth, db: DB):
+    require(db, principal, "administration")
+    property_ = db.get(Property, property_id)
+    if property_ is None:
+        raise HTTPException(404, "Property not found")
+    buildings = db.scalars(
+        select(Building).where(Building.property_id == property_id).order_by(Building.name)
+    ).all()
+    floors = db.scalars(
+        select(Floor).where(Floor.property_id == property_id).order_by(Floor.label)
+    ).all()
+    apartments = db.scalars(
+        select(Apartment)
+        .where(Apartment.property_id == property_id)
+        .order_by(Apartment.flat_number)
+    ).all()
+    return {
+        "property": {
+            "id": property_.id,
+            "identifier": property_.identifier,
+            "kind": property_.kind,
+        },
+        "buildings": [{"id": building.id, "name": building.name} for building in buildings],
+        "floors": [
+            {"id": floor.id, "building_id": floor.building_id, "label": floor.label}
+            for floor in floors
+        ],
+        "apartments": [
+            {"id": flat.id, "floor_id": flat.floor_id, "flat_number": flat.flat_number}
+            for flat in apartments
+        ],
+    }
+
+
 @router.post("/properties/{property_id}/buildings", status_code=201)
 def add_building(property_id: UUID, data: BuildingCreate, principal: Auth, db: DB):
     require(db, principal, "administration")
